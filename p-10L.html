@@ -1,0 +1,288 @@
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style><script>(function(){
+window.DZ_STATIC=true;
+var P=(location.pathname.split("/").pop()||"index").replace(/\.html$/,"");
+if(/^p-/.test(P)){var NS={"pt-v1":1,"mn-v1":1,"known-v2":1},S=Storage.prototype,g=S.getItem,s=S.setItem,r=S.removeItem;
+function k(x){return NS[x]?P+":"+x:x}
+S.getItem=function(x){return g.call(this,this===window.localStorage?k(x):x)};
+S.setItem=function(x,v){return s.call(this,this===window.localStorage?k(x):x,v)};
+S.removeItem=function(x){return r.call(this,this===window.localStorage?k(x):x)}}
+function dl(o){return new Promise(function(res,rej){try{var d=o.data,b=d instanceof Blob?d:new Blob([d],{type:o.type||"text/plain;charset=utf-8"}),u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=o.filename||"plik.txt";document.body.appendChild(a);a.click();setTimeout(function(){a.remove();URL.revokeObjectURL(u)},500);res({saved:true})}catch(e){rej({code:"error"})}})}
+function dict(){var SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return null;var rec=null,pc=[],fc=[],sc=[],endCbs=[];
+function st(x,y){sc.forEach(function(f){try{f({state:x,reason:y})}catch(e){}})}
+return{start:function(){return new Promise(function(res,rej){try{rec=new SR();rec.lang=window.DZ_DICT_LANG||"en-US";rec.interimResults=true;rec.continuous=true;
+rec.onresult=function(e){var fin="",part="";for(var i=e.resultIndex;i<e.results.length;i++){var t=e.results[i][0].transcript;if(e.results[i].isFinal)fin+=t;else part+=t}if(part)pc.forEach(function(f){f({text:part})});if(fin)fc.forEach(function(f){f({text:fin})})};
+rec.onstart=function(){st("listening");res()};rec.onend=function(){st("idle","stopped");endCbs.splice(0).forEach(function(f){f()})};
+rec.onerror=function(e){if(e.error==="not-allowed"||e.error==="service-not-allowed")rej({code:"not_granted"})};rec.start()}catch(e){rej({code:"error"})}})},
+stop:function(){return new Promise(function(res){if(!rec){res();return}endCbs.push(res);try{rec.stop()}catch(e){res()}setTimeout(res,1500)})},
+onPartial:function(f){pc.push(f)},onFinal:function(f){fc.push(f)},onState:function(f){sc.push(f)}}}
+var DS=null;
+window.claude=window.claude||{use:function(n){if(n==="downloads")return Promise.resolve({save:dl});if(n==="dictation"){if(!DS)DS=dict();return Promise.resolve(DS)}return Promise.resolve(null)}};
+})();</script></head><body><title>Opowieść z Angielskim</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root{--bg:#f5f7f3;--fg:#1d2420;--mut:#5f6a63;--card:#fff;--line:#d5dbd4;--acc:#2b6cb0;--accfg:#fff;--en:#1d5fb4;--hl:#fff3c4;--pl:#c2410c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#151a1a;--fg:#eceee9;--mut:#a4aea7;--card:#222829;--line:#38413e;--acc:#7aa2ff;--accfg:#10151c;--en:#8fb0ff;--hl:#4a4320;--pl:#fb923c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#151a1a;--fg:#eceee9;--mut:#a4aea7;--card:#222829;--line:#38413e;--acc:#7aa2ff;--accfg:#10151c;--en:#8fb0ff;--hl:#4a4320;--pl:#fb923c;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.55 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding-block:14px 120px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:720px;margin:0 auto}
+h1{font:700 24px/1.2 "Space Grotesk",Inter,system-ui,sans-serif;margin:4px 0;text-wrap:balance}
+.sub{color:var(--mut);margin:0 0 12px;font-size:14px}
+.note{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;color:var(--mut);font-size:13px;margin:0 0 12px}
+.s{display:block;width:100%;text-align:left;font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-left:5px solid var(--line);border-radius:10px;padding:8px 12px;margin:0 0 8px;cursor:pointer}
+.s.on{background:var(--hl);border-left-color:var(--pl)}
+.s .who{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+.s.k{border-left-color:#2e8b4a}.s.m{border-left-color:#c2410c}.s.n{border-left-color:var(--mut)}
+.en{color:var(--en);font-weight:700}
+.lv{display:grid;gap:6px;margin:0 0 12px}
+.lb{font:inherit;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:10px;padding:8px 12px;cursor:pointer}
+.lb[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc) inset}
+.lb small{display:block;color:var(--mut)}
+.w{border-bottom:2px dotted var(--en);cursor:pointer}
+.pop{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom,0px));width:min(92vw,420px);background:var(--card);border:2px solid var(--acc);border-radius:12px;padding:10px 14px;z-index:9;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+.pop i{color:var(--mut);font-style:normal}
+.pb{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.pb button{font:inherit;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:10px;padding:6px 12px;min-height:38px}
+.chk{display:block;font-size:14px;margin:0 0 12px;color:var(--mut)}
+.tr{display:block;font-size:13px;color:var(--pl);margin-top:3px}
+.pl2{color:var(--fg);font-weight:400}
+.g{display:block;font-size:13px;color:var(--mut);margin-top:4px}
+h2{font:600 18px/1.3 "Space Grotesk",Inter,sans-serif;margin:20px 0 8px}
+.v{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 12px;margin:0 0 6px;width:100%;text-align:left;font:inherit;color:var(--fg);cursor:pointer}
+.v.on{background:var(--hl)}
+.v b{color:var(--en)}.v i{color:var(--mut);font-style:normal;font-size:14px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;z-index:5}
+.bar button,.bar select{font:inherit;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:10px;padding:8px 12px;min-height:40px}
+.bar .main{background:var(--acc);color:var(--accfg);border-color:var(--acc);font-weight:700;min-width:120px}
+@media (max-width:420px){.bar .main{flex:1 1 100%}}
+</style>
+<main>
+<h1>📖 Opowieść z Angielskim</h1>
+<p class="sub">Ta sama historia na trzech poziomach: od polskiego z angielskimi słówkami, aż po całość po angielsku. Kliknij podkreślone angielskie słówko, żeby zobaczyć znaczenie, wymowę i je odsłuchać. Na końcu jest słowniczek.</p>
+<div class="lv" id="lv"></div>
+<div class="note" id="note"></div>
+<label class="chk"><input type="checkbox" id="trc" checked> Pokaż polskie tłumaczenie pod zdaniami</label>
+<div id="tx"></div>
+<h2>Słowniczek</h2>
+<p class="sub">Najpierw angielskie słowo, potem pauza na powtórzenie, potem polskie znaczenie.</p>
+<div id="vc"></div>
+</main>
+<div id="pop" class="pop" hidden></div>
+<div class="bar">
+<button class="main" id="play">▶ Odtwórz</button>
+<label><input type="checkbox" id="snd" checked> Dźwięki</label>
+<label>Tło <input type="range" id="vol" min="0" max="1" step="0.05" value="0.6"></label>
+<button id="stop" aria-label="Stop">■</button>
+<label>Tempo <select id="rate"><option value="0.8">0,8×</option><option value="1" selected>1×</option><option value="1.2">1,2×</option></select></label>
+<label>Czytanie <select id="mode"><option value="fluid" selected>całe zdanie naraz</option><option value="split">angielskie osobno</option></select></label>
+<label>Przerwa <select id="gap"><option value="1000">krótka</option><option value="2500" selected>na powtórzenie</option><option value="4000">długa</option></select></label>
+</div>
+<script>
+const TR=["Kasia wraca z pracy. W jednej ręce trzyma smycz, w drugiej ciężką torbę z zakupami. Jej pies Max ciągnie ją wzdłuż ruchliwej ulicy.", "Nagle dzwoni telefon. To mama. Kasia odbiera, ale przez ruch na ulicy prawie nic nie słychać.", "Halo? Kasiu? Co tam u ciebie? Strasznie dużo hałasu!", "Cześć, mamo! Poczekaj, jestem na spacerze z Maxem i idę tuż przy ulicy. Zaraz skręcę w boczną uliczkę, będzie ciszej.", "Kasia skręca w cichszą uliczkę. Samochody zostają za plecami.", "Uff... już. Teraz słychać? Max, no chodź, nie wąchaj każdego drzewa!", "Teraz lepiej. A byłaś w sklepie?", "Hmm... tak, kupiłam coś na obiad. Jakieś mięso na kotlety i gotową surówkę, żeby nie kombinować.", "No i dobrze. A jak w pracy?", "Oj, mamo, to był ciężki dzień. Od rana same spotkania, jedno za drugim. Nie miałam nawet kiedy wypić kawy.", "A ta koleżanka, co była chora, już wróciła?", "Jeszcze nie, więc przejęłam jej klientów. Dlatego taki dzień.", "A ten twój szef nadal cię męczy?", "Dziś było gorzej niż zwykle. Przyszedł o czwartej i mówi, że raport ma być gotowy na jutro rano. Termin, mamo, termin!", "I co, zostałaś po godzinach?", "Yyy... zostałam, ale tylko godzinę. Potem powiedziałam: przepraszam, ale muszę iść. A on na to: nie ma problemu, dokończę jutro.", "No proszę, jednak da się z nim dogadać.", "Ehh... czasami. Ale jestem tak zmęczona, że marzę tylko o tym, żeby usiąść. Max chyba też.", "Kasia dochodzi do kamienicy. Max wbiega pierwszy na schody, a Kasia wchodzi za nim z ciężką torbą na trzecie piętro.", "Kasia stoi pod drzwiami. Szuka w torbie kluczy. Nie ma ich w kieszeni. Nie ma ich w płaszczu.", "Eee... mamo, poczekaj chwilę, nie mogę znaleźć kluczy. Nie ma, nie ma... Mam! Były na dnie torby.", "Kasia otwiera drzwi, wchodzi do mieszkania i woła do pustego korytarza: jestem w domu!", "Postaw zakupy, daj Maxowi wody i usiądź na chwilę. Zjedz coś ciepłego, dobrze?", "Mhm... zjem, mamo, nie martw się. Zrobię te kotlety i będzie obiad jak z restauracji.", "To dobrze. A w weekend przyjedziesz do nas?", "Chyba tak. Zadzwonię jutro i zobaczymy.", "Dobranoc, kochanie.", "Dobranoc, mamo. Kocham cię. Pa!", "Kasia odkłada telefon, stawia torbę na stole, uśmiecha się i zaczyna gotować."];
+const SP=["n", "n", "m", "k", "n", "k", "m", "k", "m", "k", "m", "k", "m", "k", "m", "k", "m", "k", "n", "n", "k", "n", "m", "k", "m", "k", "m", "k", "n"];
+const LV=[null,["Kasia wraca z pracy. W jednej ręce trzyma {leash}, w drugiej {heavy bag} z zakupami. Jej {dog} Max ciągnie ją wzdłuż {busy street}.", "Nagle dzwoni {phone}. To {mom}. Kasia odbiera, ale przez {traffic} prawie nic nie słychać.", "{Hello}? Kasiu? {What's up}? Strasznie {noisy}!", "Cześć, mamo! {Hold on}, jestem na spacerze z Maxem i idę tuż przy ulicy. Zaraz skręcę w {side street}, będzie {quieter}.", "Kasia skręca w cichszą uliczkę. Samochody zostają za plecami.", "{Phew}... już. {Can you hear me now}? Max, {come on}, nie wąchaj każdego drzewa!", "{Much better}. A byłaś w {store}?", "Hmm... tak, kupiłam coś na {dinner}. Jakieś {meat} na {cutlets} i gotową {salad}, żeby nie kombinować.", "{Good}. A jak w {work}?", "Oj, mamo, to był {really busy day}. Od rana same {meetings}, jedno {after another}. Nie miałam nawet czasu na {coffee}.", "A ta {coworker}, co była {sick}, już wróciła?", "{Not yet}, więc przejęłam jej {clients}. Dlatego taki {hectic day}.", "A ten twój {boss} nadal cię męczy?", "Dziś było {worse than usual}. Przyszedł o {four o'clock} i mówi, że {report} ma być {ready} na {tomorrow morning}. {Deadline}, mamo, {deadline}!", "I co, zostałaś po godzinach?", "Yyy... zostałam, ale tylko {one hour}. Potem powiedziałam: {sorry}, ale muszę iść. A on: {no problem}, dokończę {tomorrow}.", "{See}? Jednak da się z nim dogadać.", "Ehh... czasami. Ale jestem {so tired}, że marzę tylko o tym, żeby {sit down}. Max chyba też.", "Kasia dochodzi do {building}. Max wbiega pierwszy na {stairs}, a Kasia wchodzi za nim na {third floor}.", "Kasia stoi pod {door}. Szuka w {bag} swoich {keys}. Nie ma ich w {pocket}. Nie ma ich w {coat}.", "Eee... mamo, {wait a second}, nie mogę znaleźć {my keys}. Nie ma, nie ma... {Got them}! Były na dnie {bag}.", "Kasia otwiera {door}, wchodzi do {apartment} i woła do pustego {hallway}: {I'm home}!", "{Put the groceries down}, daj Maxowi {water} i usiądź na chwilę. Zjedz coś {warm}, {okay}?", "Mhm... zjem, mamo, {don't worry}. Zrobię te {cutlets} i będzie {dinner} jak z {restaurant}.", "{Good}. A w {weekend} przyjedziesz do nas?", "{Maybe}. {I'll call you tomorrow} i zobaczymy.", "{Good night}, {honey}.", "{Good night}, {mom}. {Love you}. {Bye}!", "Kasia {puts her phone down}, stawia {bag} na {table}, {smiles} i zaczyna {cook}."],["Kasia is coming home «z pracy». She has a leash in one hand and a heavy «torba z zakupami» in the other. Her dog Max is pulling her along a busy street.", "Suddenly her phone rings. «To mama». Kasia answers, but the traffic is so loud she can barely hear.", "Hello? Kasia? What's up? «Strasznie dużo hałasu»!", "Hi, «mamo»! Hold on, I'm out walking Max and I'm right next to the street. I'll turn onto «boczną uliczkę» in a second, it'll be quieter.", "Kasia turns onto a quieter street. The cars stay «za jej plecami».", "Phew... okay. Can you hear me now? Max, come on, don't sniff every «drzewo»!", "Much better. Did you go «do sklepu»?", "Hmm... yeah, I got something for dinner. «Trochę mięsa na kotlety» and a ready-made «surówka», so I don't have to think too much.", "Good. How was work?", "Oh, Mom, it was a really busy day. Meetings all morning, one after another. I didn't even have time «na kawę».", "And that coworker who was sick, is she back yet?", "Not yet, so I took over her «klientów». That's why today was so hectic.", "Is your «szef» still giving you a hard time?", "Today was worse than usual. He came in «o czwartej» and said the report has to be ready by tomorrow «rano». Deadline, «mamo», deadline!", "So did you stay late?", "Um... I did, but only for an hour. Then I said, sorry, «ale muszę iść». And he said, no problem, I'll finish it tomorrow.", "See? «Jednak da się z nim dogadać».", "Ehh... sometimes. But I'm so tired, all I want is to sit down. «Max chyba też».", "Kasia gets to her building. Max runs up the stairs first, and Kasia follows him «na trzecie piętro» with the heavy bag.", "Kasia stands at the door. She looks for her keys «w torbie». They're not in her pocket. They're not in her coat.", "Uh... Mom, hold on a second, I can't find my keys. Nope, not here... Got them! «Były na dnie torby».", "Kasia opens the door, walks into her apartment and calls out: I'm home!", "Put the «zakupy» down, give Max some water and sit for a minute. Eat something warm, okay?", "Mm-hm, I will, «mamo», don't worry. I'll make those «kotlety», and it'll be dinner like at a restaurant.", "Good. Will you come see us «w weekend»?", "Maybe. I'll call you tomorrow and we'll see.", "Good night, «kochanie».", "Good night, «mamo». Love you. Bye!", "Kasia puts her phone down, sets the bag on the table, smiles and starts cooking."],["Kasia is coming home from work. She has a leash in one hand and a heavy bag of groceries in the other. Her dog Max is pulling her along a busy street.", "Suddenly her phone rings. It's her mom. Kasia answers, but the traffic is so loud she can barely hear.", "Hello? Kasia? What's up? It's so noisy!", "Hi, Mom! Hold on, I'm out walking Max and I'm right next to the street. I'll turn onto a side street in a second, it'll be quieter.", "Kasia turns onto a quieter street. The cars stay behind her.", "Phew... okay. Can you hear me now? Max, come on, don't sniff every tree!", "Much better. Did you go to the store?", "Hmm... yeah, I got something for dinner. Some meat for cutlets and a ready-made salad, so I don't have to think too much.", "Good. How was work?", "Oh, Mom, it was a really busy day. Meetings all morning, one after another. I didn't even have time for coffee.", "And that coworker who was sick, is she back yet?", "Not yet, so I took over her clients. That's why today was so hectic.", "Is your boss still giving you a hard time?", "Today was worse than usual. He came in at four o'clock and said the report has to be ready by tomorrow morning. Deadline, Mom, deadline!", "So did you stay late?", "Um... I did, but only for an hour. Then I said, sorry, but I have to go. And he said, no problem, I'll finish it tomorrow.", "See? You can get along with him after all.", "Ehh... sometimes. But I'm so tired, all I want is to sit down. I think Max is tired too.", "Kasia gets to her building. Max runs up the stairs first, and Kasia follows him up to the third floor with the heavy bag.", "Kasia stands at the door. She looks for her keys in her bag. They're not in her pocket. They're not in her coat.", "Uh... Mom, hold on a second, I can't find my keys. Nope, not here... Got them! They were at the bottom of the bag.", "Kasia opens the door, walks into her apartment and calls out to the empty hallway: I'm home!", "Put the groceries down, give Max some water and sit for a minute. Eat something warm, okay?", "Mm-hm, I will, Mom, don't worry. I'll make those cutlets, and it'll be dinner like at a restaurant.", "Good. Will you come see us this weekend?", "Maybe. I'll call you tomorrow and we'll see.", "Good night, honey.", "Good night, Mom. Love you. Bye!", "Kasia puts her phone down, sets the bag on the table, smiles and starts cooking."]];
+const VV={"evening": ["IWnin", "wieczór"], "heavy bags": ["HEwi begz", "ciężkie torby"], "phone": ["fołn", "telefon"], "mom": ["mom", "mama"], "Hello": ["heLOł", "halo, cześć"], "What's up": ["łots ap", "co słychać"], "on my way home": ["on maj łej hołm", "w drodze do domu"], "stairs": ["sterz", "schody"], "third floor": ["terd flor", "trzecie piętro"], "store": ["stor", "sklep"], "dinner": ["DIner", "obiad, kolacja"], "meat": ["mit", "mięso"], "cutlets": ["KAtlets", "kotlety"], "salad": ["SElad", "sałatka, surówka"], "work": ["łerk", "praca"], "really busy day": ["RIli BIzi dej", "naprawdę pracowity dzień"], "meetings": ["MItinz", "spotkania"], "after another": ["EFter eNAder", "jedno po drugim"], "coffee": ["KOfi", "kawa"], "coworker": ["KOłerker", "współpracownik"], "sick": ["sik", "chory"], "Not yet": ["not jet", "jeszcze nie"], "clients": ["KLAjents", "klienci"], "hectic day": ["HEktik dej", "szalony dzień"], "boss": ["bos", "szef"], "worse than usual": ["łers den JUżual", "gorzej niż zwykle"], "four o'clock": ["for oKLAK", "czwarta"], "report": ["riPORT", "raport"], "ready": ["REdi", "gotowy"], "tomorrow morning": ["tuMOroł MORnin", "jutro rano"], "Deadline": ["DEDlajn", "termin"], "one hour": ["łan AUer", "jedna godzina"], "sorry": ["SOri", "przepraszam"], "no problem": ["noł PROblem", "nie ma problemu"], "tomorrow": ["tuMOroł", "jutro"], "so tired": ["soł TAjerd", "tak zmęczony"], "sit down": ["sit daun", "usiąść"], "door": ["dor", "drzwi"], "bag": ["beg", "torba"], "keys": ["kiz", "klucze"], "pocket": ["POkit", "kieszeń"], "coat": ["kołt", "płaszcz"], "wait a second": ["łejt e SEkend", "poczekaj chwilę"], "Got them": ["got dem", "mam je"], "apartment": ["eAPartment", "mieszkanie"], "hallway": ["HOLłej", "korytarz"], "I'm home": ["ajm hołm", "jestem w domu"], "Put the groceries down": ["put de GROserijz daun", "postaw zakupy"], "warm": ["łorm", "ciepły"], "okay": ["oKEJ", "dobrze"], "don't worry": ["dont WERi", "nie martw się"], "restaurant": ["RESterant", "restauracja"], "weekend": ["ŁIkend", "weekend"], "Maybe": ["MEjbi", "może"], "I'll call you tomorrow": ["ajl kol ju tuMOroł", "zadzwonię jutro"], "Good night": ["gud najt", "dobranoc"], "honey": ["HAni", "kochanie"], "Love you": ["law ju", "kocham cię"], "Bye": ["baj", "pa"], "smiles": ["smajlz", "uśmiecha się"], "cook": ["kuk", "gotować"], "table": ["TEjbl", "stół"], "puts her phone down": ["puts her fołn daun", "odkłada telefon"], "bags": ["begz", "torby"], "See": ["si", "widzisz"], "Good": ["gud", "dobrze"], "leash": ["lisz", "smycz"], "heavy bag": ["HEwi beg", "ciężka torba"], "busy street": ["BIzi strit", "ruchliwa ulica"], "traffic": ["TRAfik", "ruch uliczny"], "noisy": ["NOjzi", "hałaśliwie"], "Hold on": ["hołld on", "poczekaj"], "side street": ["sajd strit", "boczna uliczka"], "quieter": ["KŁAjeter", "ciszej"], "Phew": ["fju", "uff"], "Can you hear me now": ["ken ju hir mi nał", "słyszysz mnie teraz"], "come on": ["kam on", "no chodź"], "Much better": ["macz BEter", "znacznie lepiej"], "dog": ["dog", "pies"], "building": ["BILdin", "budynek, kamienica"], "water": ["WOter", "woda"]};
+const NAMES=["","Poziom 1: więcej polskiego, ale dużo angielskich słówek","Poziom 2: głównie angielski, z polskimi słowami","Poziom 3: całość po angielsku"];
+const SUB=["","łatwy","średni","trudny"];
+const VOICE={n:"buttery",k:"airy",m:"rounded"},WHO={n:"Narrator",k:"Kasia",m:"Mama"};
+const $=s=>document.querySelector(s);
+let level=1,playing=false,paused=false,rate=1,T=null,usingTTS=false,tok=0,idx=0;
+try{level=+localStorage.getItem("st-lv")||1}catch(e){}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function parts(raw,lv){
+ if(lv===1)return raw.split(/\{([^}]*)\}/).map((x,i)=>[i%2?"e":"p",x]).filter(p=>p[1]);
+ if(lv===2)return raw.split(/«([^»]*)»/).map((x,i)=>[i%2?"p":"e",x]).filter(p=>p[1]);
+ return [["e",raw]]}
+function baseLang(lv){return lv===1?"pl":"en"}
+function drawLv(){$("#lv").innerHTML=[1,2,3].map(n=>`<button class="lb" data-l="${n}" aria-pressed="${n===level}">${esc(NAMES[n])}<small>${SUB[n]}</small></button>`).join("")}
+function drawS(){const lv=level;$("#tx").innerHTML=LV[lv].map((raw,i)=>{const ps=parts(raw,lv);const h=ps.map(p=>{if(p[0]==="p")return lv===1?esc(p[1]):'<span class="pl2">'+esc(p[1])+"</span>";return lv===1?'<span class="en">'+wrap(esc(p[1]))+"</span>":wrap(esc(p[1]))}).join("");
+ return `<button class="s ${SP[i]}" data-i="${i}"><span class="who">${WHO[SP[i]]}</span>${h}${$("#trc").checked&&lv>1?'<span class="tr">= '+esc(TR[i])+"</span>":""}</button>`}).join("");drawV()}
+function drawV(){const txt=LV[level].join(" ").replace(/[{}«»]/g,"").toLowerCase();const keys=Object.keys(VV).filter(k=>txt.includes(k.toLowerCase()));VK=keys;$("#vc").innerHTML=keys.map((w,i)=>`<button class="v" data-v="${i}"><b>${esc(w)}</b><i>[${esc(VV[w][0])}]</i><span>= ${esc(VV[w][1])}</span></button>`).join("")}
+let VK=[];
+function mark(sel,i){document.querySelectorAll(".on").forEach(x=>x.classList.remove("on"));if(i<0)return;const el=document.querySelector(sel+'[data-'+(sel===".s"?"i":"v")+'="'+i+'"]');if(el){el.classList.add("on");el.scrollIntoView({block:"center",behavior:"smooth"})}}
+
+const KL={};Object.keys(VV).forEach(k=>KL[k.toLowerCase()]=k);
+const KRE=new RegExp("(^|[^A-Za-z'])("+Object.keys(VV).sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|")+")(?![A-Za-z'])","gi");
+function wrap(s){return s.replace(KRE,(m,pre,w)=>pre+'<span class="w" data-k="'+esc(KL[w.toLowerCase()])+'" role="button" tabindex="0">'+w+"</span>")}
+function sayWord(k,slow){stopAll();const o={text:k,voice:"airy",language:"en",rate:slow?0.65:1};
+ if(usingTTS){T.speak([o]).catch(()=>{})}
+ else{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(k);u.lang="en-US";const v=pickVoice("en-US");if(v)u.voice=v;u.rate=o.rate;speechSynthesis.speak(u)}catch(e){}}}
+let popK=null;
+function showPop(k){popK=k;const v=VV[k];$("#pop").innerHTML=`<div><b class="en">${esc(k)}</b> <i>[${esc(v[0])}]</i></div><div>= ${esc(v[1])}</div><div class="pb"><button data-a="say">🔊 Posłuchaj</button><button data-a="slow">🐢 Wolno</button><button data-a="x" aria-label="Zamknij">✕</button></div>`;$("#pop").hidden=false;sayWord(k,false)}
+$("#pop").onclick=e=>{const a=e.target.closest("button");if(!a)return;if(a.dataset.a==="x"){$("#pop").hidden=true;return}sayWord(popK,a.dataset.a==="slow")};
+
+let AC=null,MG=null,AMB=null,fxTimers=[],scene="street",walkT=null,carT=null;
+function ac(){if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;AC=new C();MG=AC.createGain();MG.gain.value=+$("#vol").value;MG.connect(AC.destination)}if(AC.state==="suspended")AC.resume();return AC}
+function nbuf(sec){const n=Math.floor(AC.sampleRate*sec),b=AC.createBuffer(1,n,AC.sampleRate),d=b.getChannelData(0);let l=0;for(let i=0;i<n;i++){l=(l+0.02*(Math.random()*2-1))/1.02;d[i]=l*3.5}return b}
+function wbuf(sec){const n=Math.floor(AC.sampleRate*sec),b=AC.createBuffer(1,n,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;return b}
+function on(){return $("#snd").checked}
+function sceneFor(i){return i<4?"street":i<18?"side":i<21?"stairs":"in"}
+const SC={street:{rum:0.5,car:[1800,3500],cv:0.5,horn:0.3,walk:1},side:{rum:0.16,car:[8000,13000],cv:0.16,horn:0,walk:1},stairs:{rum:0.03,car:null,walk:0},in:{rum:0,car:null,walk:0}};
+function env(node,t,a,peak,d){node.gain.setValueAtTime(0.0001,t);node.gain.exponentialRampToValueAtTime(peak,t+a);node.gain.exponentialRampToValueAtTime(0.0001,t+a+d)}
+function startAmb(sc){if(!on()||!ac())return;stopAmb(true);AMB={};
+ const out=AC.createGain();out.gain.value=1;out.connect(MG);AMB.out=out;
+ const r=AC.createBufferSource();r.buffer=nbuf(6);r.loop=true;const lp=AC.createBiquadFilter();lp.type="lowpass";lp.frequency.value=140;const rg=AC.createGain();rg.gain.value=0;r.connect(lp);lp.connect(rg);rg.connect(out);r.start();AMB.rg=rg;
+ const hum=AC.createOscillator();hum.frequency.value=55;const hg=AC.createGain();hg.gain.value=0;hum.connect(hg);hg.connect(out);hum.start();AMB.hg=hg;AMB.srcs=[r,hum];
+ setScene(sc);if(sc==="street")setTimeout(()=>{if(AMB)car(0.5,3)},500)}
+function setScene(sc){scene=sc;if(!AMB)return;const c=SC[sc],t=AC.currentTime;AMB.rg.gain.setTargetAtTime(c.rum,t,0.8);AMB.hg.gain.setTargetAtTime(sc==="in"?0.015:0,t,0.8);schedCar();schedWalk()}
+function schedCar(){clearTimeout(carT);if(!AMB)return;const c=SC[scene];if(!c.car)return;const d=c.car[0]+Math.random()*(c.car[1]-c.car[0]);carT=setTimeout(()=>{if(!AMB)return;car(c.cv,2.5+Math.random()*2);if(Math.random()<c.horn)setTimeout(horn,700+Math.random()*1200);schedCar()},d)}
+function schedWalk(){clearInterval(walkT);if(!AMB||!SC[scene].walk)return;let k=0;walkT=setInterval(()=>{if(!AMB||!SC[scene].walk){clearInterval(walkT);return}step(0.1);if(k++%2===0)jingle(0.05)},560)}
+function stopAmb(quick){clearTimeout(carT);clearInterval(walkT);fxTimers.forEach(clearTimeout);fxTimers=[];if(!AMB)return;const a=AMB;AMB=null;try{a.out.gain.setTargetAtTime(0,AC.currentTime,quick?0.05:0.4)}catch(e){}setTimeout(()=>{a.srcs.forEach(s=>{try{s.stop()}catch(e){}});try{a.out.disconnect()}catch(e){}},quick?300:1800)}
+function car(v,dur){if(!AC||!MG)return;const t=AC.currentTime,dir=Math.random()<0.5?-1:1,g=AC.createGain();
+ if(AC.createStereoPanner){const p=AC.createStereoPanner();p.pan.setValueAtTime(-0.9*dir,t);p.pan.linearRampToValueAtTime(0.9*dir,t+dur);g.connect(p);p.connect(MG)}else g.connect(MG);
+ const f=58+Math.random()*30;
+ [1,2,3].forEach((h,k)=>{const o=AC.createOscillator();o.type="sawtooth";o.frequency.setValueAtTime(f*h*1.18,t);o.frequency.linearRampToValueAtTime(f*h*0.86,t+dur);const hg=AC.createGain();hg.gain.value=0.5/(k+1);const lp=AC.createBiquadFilter();lp.type="lowpass";lp.frequency.value=380;o.connect(lp);lp.connect(hg);hg.connect(g);o.start(t);o.stop(t+dur+0.2)});
+ const s=AC.createBufferSource();s.buffer=nbuf(dur+0.5);const bp=AC.createBiquadFilter();bp.type="bandpass";bp.frequency.value=700;bp.Q.value=0.6;const ng=AC.createGain();ng.gain.value=0.5;s.connect(bp);bp.connect(ng);ng.connect(g);s.start(t);s.stop(t+dur+0.2);
+ g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(v,t+dur*0.5);g.gain.exponentialRampToValueAtTime(0.0001,t+dur)}
+function horn(){if(!AC||!MG||!on())return;const t=AC.currentTime;[0,0.45].forEach(d=>[420,530].forEach(fq=>{const o=AC.createOscillator();o.type="square";o.frequency.value=fq;const lp=AC.createBiquadFilter();lp.type="lowpass";lp.frequency.value=1600;const g=AC.createGain();o.connect(lp);lp.connect(g);g.connect(MG);env(g,t+d,0.02,0.06,0.3);o.start(t+d);o.stop(t+d+0.5)}))}
+function thump(t,v){const o=AC.createOscillator(),g=AC.createGain();o.frequency.setValueAtTime(90,t);o.frequency.exponentialRampToValueAtTime(40,t+0.12);o.connect(g);g.connect(MG);env(g,t,0.01,v,0.18);o.start(t);o.stop(t+0.3)}
+function step(v){if(!AC||!MG)return;const t=AC.currentTime;thump(t,v);const s=AC.createBufferSource();s.buffer=wbuf(0.1);const hp=AC.createBiquadFilter();hp.type="highpass";hp.frequency.value=1800;const g=AC.createGain();s.connect(hp);hp.connect(g);g.connect(MG);env(g,t,0.003,v*0.25,0.05);s.start(t);s.stop(t+0.12)}
+function jingle(v){if(!AC||!MG)return;const t=AC.currentTime;for(let i=0;i<4;i++){const o=AC.createOscillator(),g=AC.createGain();o.type="triangle";o.frequency.value=3200+Math.random()*1800;o.connect(g);g.connect(MG);const s=t+i*0.05+Math.random()*0.02;env(g,s,0.003,v,0.15);o.start(s);o.stop(s+0.25)}}
+function bark(n){if(!on()||!ac())return;const t=AC.currentTime+0.1;for(let i=0;i<n;i++){const s=t+i*0.32;const o=AC.createOscillator();o.type="sawtooth";o.frequency.setValueAtTime(430,s);o.frequency.exponentialRampToValueAtTime(240,s+0.14);const bp=AC.createBiquadFilter();bp.type="bandpass";bp.frequency.value=1100;bp.Q.value=2;const g=AC.createGain();o.connect(bp);bp.connect(g);g.connect(MG);env(g,s,0.01,0.22,0.16);o.start(s);o.stop(s+0.3)}}
+function steps(n,gap,v){if(!on()||!ac())return;const t=AC.currentTime+0.1;for(let i=0;i<n;i++)thump(t+i*gap,v||0.5)}
+function keys(){if(!on()||!ac())return;const t=AC.currentTime+0.05;for(let i=0;i<9;i++){const o=AC.createOscillator(),g=AC.createGain();o.type="triangle";o.frequency.value=2200+Math.random()*2400;o.connect(g);g.connect(MG);const s=t+i*0.07+Math.random()*0.03;env(g,s,0.004,0.12,0.25);o.start(s);o.stop(s+0.4)}}
+function door(){if(!on()||!ac())return;const t=AC.currentTime+0.1;const o=AC.createOscillator(),g=AC.createGain(),f=AC.createBiquadFilter();o.type="sawtooth";o.frequency.setValueAtTime(180,t+0.15);o.frequency.linearRampToValueAtTime(330,t+1.0);f.type="bandpass";f.frequency.value=700;f.Q.value=3;o.connect(f);f.connect(g);g.connect(MG);env(g,t+0.15,0.3,0.12,0.9);o.start(t+0.15);o.stop(t+1.4);thump(t,0.5);thump(t+1.35,0.45)}
+function ring(){if(!on()||!ac())return;const t=AC.currentTime+0.3;[0,0.9].forEach(d=>[440,480].forEach(fq=>{const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=fq;o.connect(g);g.connect(MG);env(g,t+d,0.03,0.16,0.7);o.start(t+d);o.stop(t+d+0.9)}))}
+function pant(n){return new Promise(res=>{if(!on()||!ac())return res();const t=AC.currentTime+0.05;for(let i=0;i<n;i++){const s=AC.createBufferSource();s.buffer=wbuf(1);const bp=AC.createBiquadFilter();bp.type="bandpass";bp.frequency.value=1500;bp.Q.value=0.8;const g=AC.createGain();s.connect(bp);bp.connect(g);g.connect(MG);const st=t+i*0.7;env(g,st,0.18,0.3,0.35);s.start(st);s.stop(st+0.8)}setTimeout(res,n*700)})}
+function putdown(){if(!on()||!ac())return;thump(AC.currentTime+0.1,0.35)}
+const PRE={5:()=>pant(2)},FX={1:ring,3:horn,5:()=>bark(2),13:()=>{fxTimers.push(setTimeout(()=>bark(1),2500))},18:()=>steps(10,0.5,0.45),20:keys,21:door,28:putdown};
+function fxFor(i){try{FX[i]&&FX[i]()}catch(e){}}
+function setPlay(){$("#play").textContent=playing&&!paused?"⏸ Pauza":(paused?"▶ Wznów":"▶ Odtwórz")}
+function stopAll(){stopAmb();tok++;playing=false;paused=false;try{T&&T.stop&&T.stop()}catch(e){}try{speechSynthesis.cancel()}catch(e){}setPlay()}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function hold(my){while(paused&&my===tok)await wait(150)}
+function pickVoice(l){const vs=speechSynthesis.getVoices();return vs.find(v=>v.lang.replace("_","-").toLowerCase()===l.toLowerCase())||vs.find(v=>v.lang.toLowerCase().startsWith(l.slice(0,2)))}
+function sayOne(text,voice,lang,my){
+ if(my!==tok)return Promise.resolve();
+ if(usingTTS){const o={text,voice,rate};if(lang)o.language=lang;return T.speak([o]).catch(()=>{})}
+ return new Promise(res=>{const u=new SpeechSynthesisUtterance(text);u.lang=lang==="pl"?"pl-PL":"en-US";const v=pickVoice(u.lang);if(v)u.voice=v;u.rate=rate;u.onend=res;u.onerror=res;speechSynthesis.speak(u)})}
+async function pause(ms,my){const end=Date.now()+ms;while(Date.now()<end&&my===tok){await wait(100);await hold(my)}}
+async function run(from,vfrom){const my=++tok;playing=true;paused=false;setPlay();
+ if(vfrom===undefined){
+  startAmb(sceneFor(from));
+  for(let i=from;i<LV[level].length&&my===tok;i++){idx=i;mark(".s",i);const ps=parts(LV[level][i],level),sp=SP[i];
+   {const sc=sceneFor(i);if(sc!==scene)setScene(sc)}
+   fxFor(i);if(PRE[i])await PRE[i]();
+   if(usingTTS&&$("#mode").value==="fluid"){await hold(my);await sayOne(ps.map(p=>p[1]).join(""),VOICE[sp],level===3?"en":undefined,my)}
+   else for(const p of ps){if(my!==tok)return;await hold(my);await sayOne(p[1],VOICE[sp],p[0]==="p"?"pl":"en",my);await pause(30,my)}
+   await pause(sp==="n"?700:900,my)}}
+ if(my===tok){await pause(800,my);
+  for(let k=vfrom||0;k<VK.length&&my===tok;k++){mark(".v",k);await hold(my);
+   await sayOne(VK[k],"airy","en",my);await pause(+$("#gap").value,my);
+   await sayOne(VV[VK[k]][1],"buttery","pl",my);await pause(900,my)}}
+ if(my===tok){playing=false;paused=false;setPlay();mark(".s",-1);stopAmb()}}
+function restart(fn){stopAll();setTimeout(fn,300)}
+$("#play").onclick=()=>{
+ if(playing&&!paused){paused=true;try{usingTTS?T.pause():speechSynthesis.pause()}catch(e){}setPlay();return}
+ if(paused){paused=false;try{usingTTS?T.resume():speechSynthesis.resume()}catch(e){}setPlay();return}
+ run(0)};
+$("#stop").onclick=()=>{stopAll();mark(".s",-1)};
+$("#vol").oninput=e=>{if(MG)MG.gain.value=+e.target.value};
+$("#snd").onchange=e=>{if(!e.target.checked)stopAmb()};
+$("#rate").onchange=e=>{rate=+e.target.value;try{T&&T.setRate&&T.setRate(rate)}catch(x){}};
+$("#trc").onchange=drawS;
+$("#lv").onclick=e=>{const b=e.target.closest(".lb");if(!b)return;stopAll();level=+b.dataset.l;try{localStorage.setItem("st-lv",level)}catch(x){}drawLv();drawS()};
+$("#tx").onclick=e=>{const w=e.target.closest(".w");if(w){e.stopPropagation();showPop(w.dataset.k);return}const b=e.target.closest(".s");if(!b)return;restart(()=>run(+b.dataset.i))};
+$("#vc").onclick=e=>{const b=e.target.closest(".v");if(!b)return;restart(()=>run(0,+b.dataset.v))};
+drawLv();drawS();
+(async()=>{
+ try{T=await claude.use("tts")}catch(e){T=null}
+ if(T){usingTTS=true;$("#note").textContent="Trzy głosy (narrator, Kasia, mama). Tryb „całe zdanie naraz” czyta zdanie jednym głosem bez przeskoków, ale angielskie słowa mogą mieć polski akcent. „Angielskie osobno” czyta każdy język osobno, ale robi przerwy. Wybierz, co brzmi lepiej."}
+ else{const ok="speechSynthesis" in window;$("#note").textContent=ok?"Czytam głosem Twojego urządzenia, osobno po polsku i po angielsku. Brzmi mniej naturalnie niż głos Claude.":"Na tym urządzeniu nie ma głosu. Możesz czytać tekst.";if(ok)speechSynthesis.getVoices()}
+})();
+</script><style id="fb26css">
+#fb26b{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(86px + env(safe-area-inset-bottom,0px));z-index:1000;width:50px;height:50px;border-radius:50%;border:0;background:#f2b705;color:#222;font-size:24px;box-shadow:0 8px 18px -6px rgba(0,0,0,.45);cursor:pointer;display:flex;align-items:center;justify-content:center}
+#fb26b b{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;border-radius:10px;background:#d33;color:#fff;font:700 12px/20px system-ui;text-align:center;padding:0 4px}
+#fb26{position:fixed;inset:0;z-index:1100;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}
+#fb26[hidden]{display:none}
+#fb26 .fs{width:min(560px,100%);max-height:92vh;overflow:auto;background:var(--card,#fff);color:var(--fg,#1b1f1c);border-radius:24px 24px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom,0px));font:15px/1.4 system-ui,sans-serif;box-sizing:border-box}
+#fb26 h3{margin:0 0 6px;font-size:20px}#fb26 small,#fb26 .fm{color:var(--mut,#667)}
+#fb26 .fw{font-size:13px;background:rgba(127,127,127,.12);border-radius:12px;padding:8px 10px;margin:8px 0;word-break:break-word}
+#fb26 .fk{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#fb26 .fk button{padding:9px 12px;border-radius:20px;border:2px solid var(--line,#ccd);background:transparent;color:inherit;font:600 14px system-ui;cursor:pointer}
+#fb26 .fk button.on{border-color:#f2b705;background:rgba(242,183,5,.22)}
+#fb26 textarea,#fb26 input[type=text]{width:100%;box-sizing:border-box;border-radius:14px;border:2px solid var(--line,#ccd);background:var(--bg,#fff);color:inherit;font:16px system-ui;padding:12px}
+#fb26 textarea{min-height:96px;resize:vertical}
+#fb26 .fb{display:block;width:100%;margin:8px 0 0;padding:13px;border-radius:14px;border:0;background:#2e8b4a;color:#fff;font:700 16px system-ui;cursor:pointer;text-align:center;text-decoration:none;box-sizing:border-box}
+#fb26 .fb.sec{background:transparent;color:inherit;border:2px solid var(--line,#ccd)}
+#fb26 .fl{margin:10px 0 0;padding:0;list-style:none}#fb26 .fl li{padding:8px 10px;border-radius:12px;background:rgba(127,127,127,.1);margin:6px 0;font-size:14px;display:flex;gap:8px;align-items:flex-start}#fb26 .fl li span{flex:1;min-width:0;word-break:break-word}#fb26 .fl button{border:0;background:none;font-size:16px;cursor:pointer;color:inherit}
+#fb26 .fx{float:right;border:0;background:none;font-size:24px;color:inherit;cursor:pointer}
+#fb26 pre{white-space:pre-wrap;word-break:break-word;font:12.5px/1.4 ui-monospace,monospace;background:rgba(127,127,127,.12);border-radius:12px;padding:10px;max-height:40vh;overflow:auto;margin:8px 0}
+#fb26t{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(150px + env(safe-area-inset-bottom,0px));z-index:1200;background:#222;color:#fff;padding:10px 16px;border-radius:14px;font:14px system-ui;max-width:86vw}
+</style>
+<script id="fb26js">(function(){
+var HUB="index.html",K="dzfb26",NK="dzfb26name",isHub=!!document.getElementById("opt"),last="",kind="bug",root=null,btn=null;
+var KD={bug:"🐞 Błąd",look:"🎨 Wygląd",lang:"🔊 Tłumaczenie / wymowa",idea:"💡 Pomysł",unclear:"😕 Niejasne"};
+function ld(){try{return JSON.parse(localStorage.getItem(K)||"[]")}catch(e){return[]}}
+function sv(a){try{localStorage.setItem(K,JSON.stringify(a))}catch(e){}}
+function nm(){try{var n=localStorage.getItem(NK);if(n)return n;var p=JSON.parse(localStorage.getItem("dz26prof")||"null");return p&&p.name||""}catch(e){return""}}
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function tx(el,n){return((el.getAttribute&&el.getAttribute("aria-label"))||el.textContent||"").replace(/\s+/g," ").trim().slice(0,n||60)}
+document.addEventListener("click",function(e){var t=e.target;if(!t.closest||t.closest("#fb26,#fb26b"))return;var c=t.closest("button,a,[role=button],.tile,.flip,.pc,.fc,input,label,summary,li,h1,h2,h3,p")||t,card=t.closest(".cw,.wg,.lr"),s=tx(c);if(card&&card!==c)s+=" (karta: "+tx(card,40)+")";last=s},true);
+function vis(el){return el&&el.offsetParent!==null}
+function ctx(){var p=[document.title.replace(/ – karty do nauki/,"").replace(/^Drzewko angielsko-hiszpańskie$/,"Menu główne")],seen={};
+ ["#cat h1","#cat h2","#ppn .vname b","#ppn .vh b","#ppn h2","main h1","h1"].forEach(function(q){var e=document.querySelector(q);if(vis(e)){var t=tx(e,50);if(t&&!seen[t]&&p.indexOf(t)<0){seen[t]=1;p.push(t)}}});
+ var h=(location.hash||"").replace("#","").split("-").filter(function(x){return/^(en|es|de)$/.test(x)});if(h.length)p.push("języki: "+h.join("+"));
+ if(vis(document.getElementById("lw")))p.push("widok: lista");
+ return p.join(" › ")}
+function toast(t){var o=document.getElementById("fb26t");if(o)o.remove();o=document.createElement("div");o.id="fb26t";o.textContent=t;document.body.appendChild(o);setTimeout(function(){o.remove()},3200)}
+function pg(){var t=document.title.replace(/ – karty do nauki/,"");return isHub?"Menu główne":t}
+function rid(){return Math.random().toString(16).slice(2,10)}
+function hex(s){var b=new TextEncoder().encode(s),o="";for(var i=0;i<b.length;i++)o+=("0"+b[i].toString(16)).slice(-2);return o}
+function unhex(h){var b=new Uint8Array(h.length/2);for(var i=0;i<b.length;i++)b[i]=parseInt(h.substr(i*2,2),16);return new TextDecoder().decode(b)}
+function pack(a){var out=[],i,tok;for(i=0;i<a.length;i++){var t=out.concat([a[i]]);tok=hex(JSON.stringify(t.map(function(n){return[n.id,n.t,n.who,n.page,n.where,n.el,n.kind,n.text]})));if(tok.length>7000&&out.length)break;out=t}return{n:out,tok:hex(JSON.stringify(out.map(function(n){return[n.id,n.t,n.who,n.page,n.where,n.el,n.kind,n.text]})))}}
+function importHash(){var m=/(?:^|[#-])fbx([0-9a-f]+)/.exec(location.hash||"");if(!m)return;try{var arr=JSON.parse(unhex(m[1])),a=ld(),have={};a.forEach(function(x){have[x.id]=1});var n=0;arr.forEach(function(r){if(have[r[0]])return;a.push({id:r[0],t:r[1],who:r[2],page:r[3],where:r[4],el:r[5],kind:r[6],text:r[7],sent:0,from:1});n++});sv(a);if(n)toast("📝 Odebrano "+n+" uwag ze strony, na której byłeś/aś");try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}refresh()}catch(e){}}
+function rep(a,title){var g={},who={};a.forEach(function(n){var k=(n.page||"?")+" › "+((n.where||"").split(" › ").slice(1,3).join(" › ")||"");(g[k]=g[k]||[]).push(n);who[n.who||"?"]=1});var ks=Object.keys(g).sort(),o="RAPORT UWAG – Drzewo Słów"+(title?" ("+title+")":"")+"\nWygenerowano: "+new Date().toLocaleString("pl-PL")+" · uwag: "+a.length+" · osoby: "+Object.keys(who).join(", ")+"\n",i=0;
+ ks.forEach(function(k){o+="\n=== "+k.replace(/ › $/,"")+" ("+g[k].length+") ===\n";g[k].sort(function(x,y){return x.t-y.t}).forEach(function(n){i++;o+=i+". ["+(KD[n.kind]||n.kind)+"] "+(n.who||"?")+", "+new Date(n.t).toLocaleString("pl-PL",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})+"\n   Gdzie: "+(n.where||"")+"\n   Element: "+(n.el||"–")+"\n   Treść: "+n.text.replace(/\n/g,"\n          ")+"\n"})});if(window.MS26)try{o+="\n"+window.MS26.summary()}catch(e){}return o}
+function copy(t,ok){try{navigator.clipboard.writeText(t).then(function(){toast(ok||"Skopiowano")},function(){toast("Nie udało się skopiować. Zaznacz tekst ręcznie.")})}catch(e){toast("Nie udało się skopiować. Zaznacz tekst ręcznie.")}}
+function dl(t,name){try{claude.use("downloads").then(function(d){if(!d)throw 0;return d.save({filename:name,data:t})}).then(function(){toast("✅ Plik zapisany")},function(){copy(t,"Zapis pliku niedostępny – skopiowano tekst")})}catch(e){copy(t,"Zapis pliku niedostępny – skopiowano tekst")}}
+var DBH=null;function cloud(){if(DBH)return Promise.resolve(DBH);if(!window.claude||!claude.use)return Promise.resolve(null);return claude.use("db").then(function(d){DBH=d;return d}).catch(function(){return null})}
+function sendAll(){var a=ld().filter(function(n){return!n.dbsent});if(!a.length){toast("Wszystko już wysłane");return}cloud().then(function(db){if(!db)throw 0;return Promise.all(a.map(function(n){return db.collection("feedback").doc(n.id).set({id:n.id,t:n.t,who:n.who,page:n.page,where:n.where,el:n.el,kind:n.kind,text:n.text})}))}).then(function(){var all=ld();all.forEach(function(n){n.dbsent=1});sv(all);toast("📤 Wysłano "+a.length+" uwag do autora");refresh()},function(){toast("Nie mogę wysłać (brak dostępu do chmury). Użyj „Skopiuj raport” i wyślij go wiadomością.")})}
+function allCloud(){return cloud().then(function(db){if(!db)throw 0;return db.collection("feedback").get()}).then(function(q){return q.docs.map(function(x){return x.data()})})}
+function build(){if(root)return;root=document.createElement("div");root.id="fb26";root.hidden=true;root.innerHTML='<div class="fs"></div>';document.body.appendChild(root);root.addEventListener("click",function(e){if(e.target===root)close()})}
+function close(){root.hidden=true}
+function open(){build();var a=ld(),mine=a.filter(function(n){return!n.from}),w=ctx(),h="";
+ h+='<button class="fx" data-a="x" aria-label="Zamknij">✕</button><h3>📝 Dodaj uwagę</h3><small>Napisz, co jest nie tak albo co poprawić. Zapamiętam, gdzie jesteś.</small>';
+ h+='<div class="fw"><b>Gdzie:</b> '+esc(w)+'<br><b>Ostatnio dotknięto:</b> '+esc(last||"–")+'</div>';
+ h+='<div class="fk">'+Object.keys(KD).map(function(k){return'<button data-k="'+k+'" class="'+(k===kind?"on":"")+'">'+KD[k]+'</button>'}).join("")+'</div>';
+ h+='<textarea id="fbt" placeholder="Np. klocki źle się schodzą / animacja czasownika wygląda słabo / zła wymowa słowa…"></textarea>';
+ if(!nm())h+='<input type="text" id="fbn" maxlength="30" placeholder="Twoje imię (żeby było wiadomo, od kogo)" style="margin-top:8px">';
+ h+='<button class="fb" data-a="save">💾 Zapisz uwagę</button>';
+ if(mine.length){h+='<h3 style="margin-top:16px">Moje uwagi na tym urządzeniu ('+mine.length+')</h3><ul class="fl">'+mine.slice().reverse().map(function(n){return'<li><span>'+(KD[n.kind]||"")+' <b>'+esc(n.page)+'</b><br>'+esc(n.text).slice(0,140)+'</span><button data-d="'+n.id+'" aria-label="Usuń">🗑</button></li>'}).join("")+'</ul>'}
+ if(isHub){h+='<button class="fb sec" data-a="rep">📄 Pokaż / skopiuj raport z uwag</button>'}
+ else{var p=pack(a.filter(function(n){return!n.sent}));h+='<a class="fb sec" id="fbback" href="'+HUB+(p.n.length?"#fbx"+p.tok:"")+'" target="_blank" rel="noopener">⬅ Menu główne'+(p.n.length?" (przekaż uwagi: "+p.n.length+")":"")+'</a><button class="fb sec" data-a="rep">📄 Skopiuj moje uwagi jako tekst</button>'}
+ h+='<p class="fm" style="margin:10px 0 0;font-size:12.5px">Uwagi zostają w tej przeglądarce. Do autora trafiają dopiero, gdy je wyślesz albo skopiujesz raport.</p><div id="fbo"></div>';
+ root.firstChild.innerHTML=h;root.hidden=false;var t=root.querySelector("#fbt");if(t)setTimeout(function(){try{t.focus()}catch(e){}},50);bind()}
+function bind(){var s=root.firstChild;s.onclick=function(e){var b=e.target.closest("button,a");if(!b)return;
+ if(b.dataset.k){kind=b.dataset.k;s.querySelectorAll(".fk button").forEach(function(x){x.classList.toggle("on",x===b)});return}
+ if(b.dataset.d){sv(ld().filter(function(n){return n.id!==b.dataset.d}));refresh();open();return}
+ if(b.id==="fbback"){var a=ld();a.forEach(function(n){if(!n.from)n.sent=1});setTimeout(function(){sv(a);refresh()},50);return}
+ var act=b.dataset.a;if(act==="x")close();
+ else if(act==="save"){var t=s.querySelector("#fbt").value.trim();if(!t){toast("Wpisz treść uwagi");return}var ni=s.querySelector("#fbn");if(ni&&ni.value.trim())try{localStorage.setItem(NK,ni.value.trim())}catch(e){}
+  var a=ld();a.push({id:rid(),t:Date.now(),who:nm()||"?",page:pg(),where:ctx(),el:last,kind:kind,text:t,sent:0});sv(a);refresh();toast("✅ Zapisano. Dziękuję!");open()}
+ else if(act==="send")sendAll();
+ else if(act==="rep"){var t2=rep(ld().filter(function(n){return!n.from||isHub}),nm());var o=s.querySelector("#fbo");o.innerHTML='<pre></pre><button class="fb" data-a="cp">📋 Kopiuj</button>'+(isHub?'<button class="fb sec" data-a="dl">⬇ Pobierz .txt</button>':"");o.querySelector("pre").textContent=t2;o._t=t2}
+ else if(act==="cp")copy(s.querySelector("#fbo")._t,"Skopiowano raport");
+ else if(act==="dl")dl(s.querySelector("#fbo")._t,"uwagi-drzewo-"+new Date().toISOString().slice(0,10)+".txt")}}
+function refresh(){if(!btn)return;var n=ld().filter(function(x){return!x.sent&&!x.dbsent}).length;btn.innerHTML="📝"+(n?"<b>"+n+"</b>":"");try{var c=document.getElementById("fbcount");if(c)c.textContent=ld().length}catch(e){}}
+window.FB26={open:function(c){last=c||last;open()}};
+function init(){if(btn)return;btn=document.createElement("button");btn.id="fb26b";btn.type="button";btn.setAttribute("aria-label","Dodaj uwagę");btn.onclick=open;document.body.appendChild(btn);refresh();importHash()}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+window.addEventListener("hashchange",importHash);
+/* hub: sekcja w Opcjach (raport wszystkich uwag dla właściciela) */
+if(isHub){function addSec(){var r=document.getElementById("oreset");if(!r||document.getElementById("fbsec"))return;var d=document.createElement("div");d.className="oc";d.id="fbsec";
+ d.innerHTML='<h2>📋 Uwagi testowe</h2><p style="color:var(--mut);margin:0 0 8px;font-size:14px">Żółty przycisk 📝 jest na każdej stronie. Tu zbierasz wszystko w jeden plik tekstowy.</p><p style="margin:0 0 6px">Uwagi na tym urządzeniu: <b id="fbcount">'+ld().length+'</b></p><button type="button" class="bb" id="fbmine">📄 Raport z moich uwag</button><div id="fbres"></div>';
+  r.parentNode.insertBefore(d,r);d.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var o=d.querySelector("#fbres");
+   function show(t){o.innerHTML='<pre></pre><button type="button" class="bb" id="fbcp">📋 Kopiuj</button><button type="button" class="bb" id="fbdl">⬇ Pobierz .txt</button>';o.querySelector("pre").textContent=t;o._t=t}
+   if(b.id==="fbmine"){var a=ld();show(a.length?rep(a,nm()):"Brak uwag.")}
+   else if(b.id==="fball"){o.textContent="Pobieram…";allCloud().then(function(c){var m={};c.forEach(function(n){m[n.id]=n});ld().forEach(function(n){m[n.id]=m[n.id]||n});var a=Object.keys(m).map(function(k){return m[k]});show(a.length?rep(a,"wszyscy"):"Brak uwag.")},function(){o.textContent="Nie mogę pobrać uwag od wszystkich (tylko właściciel strony ma do nich dostęp)."})}
+   else if(b.id==="fbcp")copy(o._t,"Skopiowano raport");else if(b.id==="fbdl")dl(o._t,"uwagi-drzewo-"+new Date().toISOString().slice(0,10)+".txt")})}
+ addSec();new MutationObserver(addSec).observe(document.body,{childList:true,subtree:true})}
+})();</script>
+<script>(function(){
+var A=String.fromCharCode(82,111,98,101,114,116,46,122,105,111,108,107,111,119,115,107,105,45,57,51,64,119,112,46,112,108);
+function url(t){var short=t.length>1500?t.slice(0,1500)+"\n[…raport ucięty – pełny jest w schowku, wklej go tutaj]":t;return "mailto:"+A+"?subject="+encodeURIComponent("Uwagi z testu Drzewa Słów")+"&body="+encodeURIComponent(short)}
+window.DZ_MAILURL=url;
+function add(box){if(!box||box.querySelector(".dzmail"))return;var pre=box.querySelector("pre");if(!pre)return;var b=document.createElement("button");b.type="button";b.className="bb fb sec dzmail";b.textContent="✉️ Wyślij e-mailem";b.onclick=function(){var t=pre.textContent;try{navigator.clipboard.writeText(t)}catch(e){}location.href=url(t)};box.appendChild(b)}
+new MutationObserver(function(){add(document.getElementById("fbo"));add(document.getElementById("fbres"))}).observe(document.documentElement,{childList:true,subtree:true});
+})();</script></body></html>

@@ -1,0 +1,391 @@
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style><script>(function(){
+window.DZ_STATIC=true;
+var P=(location.pathname.split("/").pop()||"index").replace(/\.html$/,"");
+if(/^p-/.test(P)){var NS={"pt-v1":1,"mn-v1":1,"known-v2":1},S=Storage.prototype,g=S.getItem,s=S.setItem,r=S.removeItem;
+function k(x){return NS[x]?P+":"+x:x}
+S.getItem=function(x){return g.call(this,this===window.localStorage?k(x):x)};
+S.setItem=function(x,v){return s.call(this,this===window.localStorage?k(x):x,v)};
+S.removeItem=function(x){return r.call(this,this===window.localStorage?k(x):x)}}
+function dl(o){return new Promise(function(res,rej){try{var d=o.data,b=d instanceof Blob?d:new Blob([d],{type:o.type||"text/plain;charset=utf-8"}),u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=o.filename||"plik.txt";document.body.appendChild(a);a.click();setTimeout(function(){a.remove();URL.revokeObjectURL(u)},500);res({saved:true})}catch(e){rej({code:"error"})}})}
+function dict(){var SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return null;var rec=null,pc=[],fc=[],sc=[],endCbs=[];
+function st(x,y){sc.forEach(function(f){try{f({state:x,reason:y})}catch(e){}})}
+return{start:function(){return new Promise(function(res,rej){try{rec=new SR();rec.lang=window.DZ_DICT_LANG||"en-US";rec.interimResults=true;rec.continuous=true;
+rec.onresult=function(e){var fin="",part="";for(var i=e.resultIndex;i<e.results.length;i++){var t=e.results[i][0].transcript;if(e.results[i].isFinal)fin+=t;else part+=t}if(part)pc.forEach(function(f){f({text:part})});if(fin)fc.forEach(function(f){f({text:fin})})};
+rec.onstart=function(){st("listening");res()};rec.onend=function(){st("idle","stopped");endCbs.splice(0).forEach(function(f){f()})};
+rec.onerror=function(e){if(e.error==="not-allowed"||e.error==="service-not-allowed")rej({code:"not_granted"})};rec.start()}catch(e){rej({code:"error"})}})},
+stop:function(){return new Promise(function(res){if(!rec){res();return}endCbs.push(res);try{rec.stop()}catch(e){res()}setTimeout(res,1500)})},
+onPartial:function(f){pc.push(f)},onFinal:function(f){fc.push(f)},onState:function(f){sc.push(f)}}}
+var DS=null;
+window.claude=window.claude||{use:function(n){if(n==="downloads")return Promise.resolve({save:dl});if(n==="dictation"){if(!DS)DS=dict();return Promise.resolve(DS)}return Promise.resolve(null)}};
+})();</script></head><body><title>Podcast Gramatyczny</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root{--bg:#f5f7f3;--fg:#1d2420;--mut:#5f6a63;--card:#fff;--line:#d5dbd4;--acc:#2b6cb0;--accfg:#fff;--en:#3b6fbe;--hl:#fff3c4;--pl:#c2410c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#151a1a;--fg:#eceee9;--mut:#a4aea7;--card:#222829;--line:#38413e;--acc:#7aa2ff;--accfg:#10151c;--en:#8fb0ff;--hl:#4a4320;--pl:#fb923c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#151a1a;--fg:#eceee9;--mut:#a4aea7;--card:#222829;--line:#38413e;--acc:#7aa2ff;--accfg:#10151c;--en:#8fb0ff;--hl:#4a4320;--pl:#fb923c;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding-block:14px 120px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:720px;margin:0 auto}
+h1{font:700 24px/1.2 "Space Grotesk",Inter,system-ui,sans-serif;margin:4px 0 4px;text-wrap:balance}
+.sub{color:var(--mut);margin:0 0 14px;font-size:14px}
+.eps{display:grid;gap:8px;margin-bottom:14px}
+.ep{display:flex;gap:10px;align-items:center;text-align:left;width:100%;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;cursor:pointer;min-width:0}
+.ep[aria-current=true]{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc) inset}
+.ep b{display:block}.ep small{color:var(--mut)}
+.num{flex:none;width:32px;height:32px;border-radius:50%;background:var(--acc);color:var(--accfg);display:grid;place-items:center;font-weight:700}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;z-index:5}
+.bar button,.bar select{font:inherit;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:10px;padding:8px 12px;min-height:40px}
+.bar .main{background:var(--acc);color:var(--accfg);border-color:var(--acc);font-weight:700;min-width:120px}
+.note{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;color:var(--mut);font-size:13px;margin:0 0 12px}
+.line{display:block;width:100%;text-align:left;font:inherit;color:var(--fg);background:transparent;border:0;border-left:4px solid transparent;padding:6px 10px;border-radius:6px;cursor:pointer}
+.line.n{color:var(--fg)}
+.line.e{color:var(--en);font-weight:600}
+.line.a,.line.b{color:var(--en)}
+.line .who{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em;margin-right:6px}
+.line .p{display:block;font-weight:400;font-size:13px;color:var(--mut)}
+.line .t{display:block;font-weight:400;font-size:14px;color:var(--pl)}
+.line.on{background:var(--hl);border-left-color:var(--pl)}
+.part{font:700 17px/1.3 "Space Grotesk",Inter,sans-serif;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:18px 0 8px;cursor:pointer;color:var(--acc)}
+h2{font:600 18px/1.3 "Space Grotesk",Inter,sans-serif;margin:16px 0 6px;text-wrap:balance}
+@media (max-width:420px){.bar .main{flex:1 1 100%}}
+</style>
+<main>
+<h1>🎧 Podcast Gramatyczny</h1>
+<p class="sub">Angielska gramatyka od zera. Lektor mówi po polsku, a przykłady czyta po angielsku (amerykańsku). Kliknij dowolne zdanie, żeby odtworzyć od tego miejsca.</p>
+<div class="note" id="note"></div>
+<div class="eps" id="eps"></div>
+<div id="tx"></div>
+</main>
+<div class="bar">
+<button id="prev" aria-label="Poprzedni odcinek">⏮</button>
+<button class="main" id="play">▶ Odtwórz</button>
+<button id="stop" aria-label="Stop">■</button>
+<label>Tempo <select id="rate"><option value="0.8">0,8×</option><option value="1" selected>1×</option><option value="1.2">1,2×</option></select></label>
+<label>Przerwa <select id="gap"><option value="800">krótka</option><option value="2200" selected>na powtórzenie</option><option value="4000">długa</option></select></label>
+<button id="next" aria-label="Następny odcinek">⏭</button>
+</div>
+<script>
+const EP=[
+{t:"To be: jestem, jesteś, jest",s:"Dwie części: twierdzenia oraz przeczenia i pytania",L:[
+["h","Część 1: twierdzenia, czyli jestem, jesteś, jest"],
+["n","Cześć! To lekcja pierwsza. Zaczynamy od najważniejszego słowa w angielskim: to be, czyli być. Odcinek ma dwie części. W pierwszej twierdzenia, w drugiej przeczenia i pytania."],
+["n","W polskim mówimy: jestem, jesteś, jest. W angielskim są trzy formy: am, is i are. Pełna wersja wygląda tak: I am, you are, he is, she is, it is, we are, they are. Zwróć uwagę, że you znaczy zarówno ty, jak i wy. Nie ma różnicy."],
+["e","I am a worker.","aj em e ŁOrker"],
+["e","You are my friend.","ju ar maj frend"],
+["n","W prawdziwej rozmowie Amerykanie prawie tak nie mówią. Pełne I am brzmi sztywno, jak z podręcznika. Na co dzień mówią skrótami, więc od razu ich się ucz. Przejdziemy po wszystkich osobach, jedna po drugiej."],
+["n","Ja: I am, czyli I'm. Wymawiamy ajm."],
+["e","I'm Tom.","ajm tom"],
+["e","I'm at work.","ajm et łerk"],
+["e","I'm tired.","ajm TAjerd"],
+["n","Ty, czyli you. You are skraca się do you're, mniej więcej jor."],
+["e","You're my friend.","jor maj frend"],
+["e","You're late.","jor lejt"],
+["n","To samo you mówisz też do kilku osób, czyli wy. Wtedy dodajemy czasem you guys."],
+["e","You're all here.","jor ol hir"],
+["e","You guys are great.","ju gajz ar grejt"],
+["n","On, ona, ono. He is to he's, hiz. She is to she's, szyz. It is to it's, its. Pamiętaj, że it to rzecz, zwierzę albo pogoda."],
+["e","He's my brother.","hiz maj BRAder"],
+["e","She's at home.","szyz et hołm"],
+["e","It's cold today.","its kold tuDEJ"],
+["e","It's a hammer.","its e HAmer"],
+["n","My, czyli we. We are to we're, czyli łir."],
+["e","We're ready.","łir REdi"],
+["e","We're friends.","łir frendz"],
+["n","Oni, czyli they. They are to they're, dejr. Dobrze wymawiane brzmi jak niemal jedno słowo."],
+["e","They're at the store.","dejr et de stor"],
+["e","They're late.","dejr lejt"],
+["n","Skracamy też po imionach i rzeczach. Tom is to Tom's. My phone is to my phone's."],
+["e","Tom's here.","tomz hir"],
+["e","My phone's dead.","maj fołnz ded"],
+["n","Krótka rozmowa, żeby to poczuć."],
+["a","Hey! How are you?","hej hał ar ju"],
+["b","I'm good. You?","ajm gud ju"],
+["a","I'm tired. It's Monday.","ajm TAjerd its MANdej"],
+["b","Yeah, it is.","jea it iz"],
+["n","Zadanie: powiedz na głos po jednym zdaniu o każdej osobie: o sobie, o koledze, o koleżance, o pogodzie, o was i o nich. Teraz przejdźmy do części drugiej."],
+["h","Część 2: przeczenia, pytania i krótkie odpowiedzi"],
+["n","Część druga o słowie to be. Teraz przeczenia, pytania i krótkie odpowiedzi, dla wszystkich osób."],
+["n","Przeczenie budujemy dodając not. Są dwa naturalne sposoby: skrócić czasownik, na przykład you're not, albo skrócić not, na przykład you aren't. Oba brzmią dobrze."],
+["n","Zacznijmy od ja. Tu jest tylko jedna opcja: I'm not. Nie ma formy amn't."],
+["e","I'm not hungry.","ajm not HANgri"],
+["e","I'm not at work today.","ajm not et łerk tuDEJ"],
+["n","Ty albo wy: you're not albo you aren't, czyli arnt."],
+["e","You're not late.","jor not lejt"],
+["e","You aren't ready.","ju arnt REdi"],
+["n","On, ona, ono: he isn't, she isn't, it isn't. Wymawiamy IZnt. Albo he's not, she's not, it's not."],
+["e","He isn't here.","hi IZnt hir"],
+["e","She's not at home.","szyz not et hołm"],
+["e","It isn't cold.","it IZnt kold"],
+["n","My: we aren't albo we're not."],
+["e","We aren't late.","łi arnt lejt"],
+["e","We're not ready yet.","łir not REdi jet"],
+["n","Oni: they aren't albo they're not."],
+["e","They aren't here.","dej arnt hir"],
+["e","They're not at the store.","dejr not et de stor"],
+["n","Teraz pytania. Wystarczy odwrócić kolejność: czasownik na początek, potem osoba. Zamiast I am, mówimy am I."],
+["e","Am I late?","em aj lejt"],
+["e","Am I in the right place?","em aj in de rajt plejs"],
+["n","Ty, wy: are you."],
+["e","Are you ready?","ar ju REdi"],
+["e","Are you guys okay?","ar ju gajz oKEJ"],
+["n","On, ona, ono: is he, is she, is it."],
+["e","Is he at work?","iz hi et łerk"],
+["e","Is she okay?","iz szi oKEJ"],
+["e","Is it open?","iz it OUpen"],
+["n","My: are we. Oni: are they."],
+["e","Are we late?","ar łi lejt"],
+["e","Are they here?","ar dej hir"],
+["n","Pytania ze słówkami: where, who, what, how. Słówko idzie na początek, a potem odwrócony szyk."],
+["e","Where are you?","łer ar ju"],
+["e","Who is he?","hu iz hi"],
+["e","What's this?","łots dis"],
+["e","How are they?","hał ar dej"],
+["n","Teraz krótkie odpowiedzi. Twierdzące nigdy się nie skracają na końcu: yes, I am, yes, you are, yes, he is. A przeczące możesz skrócić."],
+["e","Yes, I am.","jes aj em"],
+["e","No, I'm not.","noł ajm not"],
+["e","Yes, you are.","jes ju ar"],
+["e","No, you aren't.","noł ju arnt"],
+["e","Yes, she is.","jes szi iz"],
+["e","No, he isn't.","noł hi IZnt"],
+["e","Yes, we are.","jes łi ar"],
+["e","No, they aren't.","noł dej arnt"],
+["n","I jeszcze jedna rzecz, bardzo potoczna. Pytanie sprawdzające: aren't I. Mówimy tak, gdy chcemy potwierdzenia."],
+["e","I'm right, aren't I?","ajm rajt arnt aj"],
+["n","Posłuchaj dwóch krótkich rozmów."],
+["a","Are you okay? You look tired.","ar ju oKEJ ju luk TAjerd"],
+["b","I'm fine. I'm not tired. Is it late?","ajm fajn ajm not TAjerd iz it lejt"],
+["a","Yeah, it is. Are we ready to go?","jea it iz ar łi REdi tu goł"],
+["b","Yes, we are. Let's go.","jes łi ar lets goł"],
+["n","To koniec odcinka o to be. Zadanie: weź po jednej osobie z listy i zrób z niej trzy zdania: twierdzące, przeczące i pytanie. Na przykład: She's at work. She isn't at work. Is she at work? Do usłyszenia!"]
+]},
+{t:"This, that, it, there",s:"Kiedy które słowo",L:[
+["n","Cześć! W tym odcinku rozprawiamy się z czterema małymi słowami, które mylą wszystkich: this, that, it i there."],
+["n","Zacznijmy od this i that. This znaczy: to tutaj, blisko mnie. That znaczy: tamto, dalej ode mnie."],
+["e","This is my phone.","dis iz maj fołn"],
+["e","That is my car, over there.","det iz maj kar OUwer der"],
+["n","W liczbie mnogiej this zmienia się w these, a that w those. Wymawiamy: diz i dołz."],
+["e","These are my tools.","diz ar maj tulz"],
+["e","Those are your boots.","dołz ar jor buts"],
+["n","W mowie zwykle skracamy: that is to that's, czyli dets. This is zostaje this is, bo skrót byłby trudny do wymówienia."],
+["e","That's great!","dets grejt"],
+["n","Teraz it. It oznacza rzecz, zwierzę, pogodę, godzinę. Nie mówimy he ani she o przedmiocie. Mówimy it."],
+["e","It's raining.","its REjnin"],
+["e","It's five o'clock.","its fajw oKLAK"],
+["e","It's a hammer.","its e HAmer"],
+["n","Typowa para pytanie i odpowiedź: What is this? A odpowiadamy: It's a, i nazwa rzeczy."],
+["a","What's this?","łots dis"],
+["b","It's a wrench.","its e rencz"],
+["n","Teraz there. Po pierwsze there znaczy: tam. To miejsce."],
+["e","Your keys are there, on the table.","jor kiz ar der on de TEjbl"],
+["e","Is that your truck over there?","iz det jor trak OUwer der"],
+["n","Uwaga na wymowę. There to der, z miękkim d. A their, czyli czyjeś, wymawia się tak samo. Różnica jest tylko w pisowni."],
+["n","W następnym odcinku zobaczysz, że there ma jeszcze drugą rolę: there is i there are, czyli jest, są. Ale o tym za chwilę."],
+["n","Podsumujmy. This: blisko. That: daleko. It: rzecz, pogoda, godzina. There: tam."],
+["a","Is that your truck over there?","iz det jor trak OUwer der"],
+["b","Yeah, it is. It's new.","jea it iz its nju"],
+["n","Zadanie: rozejrzyj się po pokoju i nazwij na głos pięć rzeczy, używając this is, that is i it's."]
+]},
+{t:"There is, there are",s:"Jest, są, i jak o to pytać",L:[
+["n","Cześć! Dziś lekcja trzecia: there is i there are. Używamy ich, kiedy mówimy, że coś jest albo czegoś jest kilka."],
+["n","There is mówimy o jednej rzeczy albo o czymś, czego nie da się policzyć. There are mówimy o kilku rzeczach."],
+["e","There is a store near here.","der iz e stor nir hir"],
+["e","There are two bathrooms.","der ar tu BETrumz"],
+["e","There is some water on the floor.","der iz sam WOter on de flor"],
+["n","W rozmowie prawie zawsze skracamy: there is to there's, czyli derz."],
+["e","There's a problem.","derz e PRObłem"],
+["e","There's a lot of work today.","derz e lot of łerk tuDEJ"],
+["n","Przeczenie: there isn't i there aren't. Zwykle dokładamy słowo any, czyli jakiś."],
+["e","There isn't any milk.","der IZnt ENi mylk"],
+["e","There aren't any hoses left.","der arnt ENi HOłzyz left"],
+["n","Pytanie: odwracamy. Is there. Are there. A w krótkich odpowiedziach mówimy yes, there is, albo no, there aren't."],
+["e","Is there a restroom here?","iz der e RESTrum hir"],
+["e","Are there any hoses?","ar der ENi HOłzyz"],
+["e","Yes, there is.","jes der iz"],
+["e","No, there aren't.","noł der arnt"],
+["n","Częsty błąd to there is two, bo w polskim jest dwa. Poprawnie jest there are two. Choć uwaga: Amerykanie w luźnej rozmowie czasem mówią there's two. Ty na razie ucz się poprawnie."],
+["n","Zobaczmy to w sklepie."],
+["a","Excuse me, is there a restroom here?","ekSKJUZ mi iz der e RESTrum hir"],
+["b","Yeah, it's in the back.","jea its in de bek"],
+["a","And are there any garden hoses?","end ar der ENi GARdn HOłzyz"],
+["b","There are a few, aisle five.","der ar e fju ajl fajw"],
+["n","Zadanie: opisz swój pokój albo swoje stanowisko w pracy, używając there's i there are, na przykład: there's a table, there are two chairs."]
+]},
+{t:"Present continuous",s:"Co robię teraz: I'm working",L:[
+["n","Cześć! Lekcja czwarta. Dziś opowiem o czasie, którym mówimy, co dzieje się teraz. Po angielsku to present continuous."],
+["n","Budujemy go z trzech elementów: czasownik to be, czyli am, is albo are, plus czasownik z końcówką -ing. Znasz już am, is i are z pierwszej lekcji, więc masz połowę roboty z głowy."],
+["e","I'm working.","ajm ŁERkin"],
+["e","She's talking on the phone.","szyz TOkin on de fołn"],
+["e","They're waiting outside.","dejr ŁEjtin autSAJD"],
+["n","W szybkiej mowie końcówka -ing brzmi jak in. Nie ing z wyraźnym g na końcu. Workin, talkin, waitin."],
+["n","Pisownia. Zazwyczaj po prostu dodajesz -ing: work, working. Jeśli czasownik kończy się na e, e odpada: make, making. Jeśli jest krótki, z jedną samogłoską i jedną spółgłoską, spółgłoska się podwaja: run, running; sit, sitting."],
+["e","He's making coffee.","hiz MEjkin KOfi"],
+["e","We're running late.","łir RAnin lejt"],
+["n","Przeczenie: dodajemy not. I'm not working. He isn't working. They aren't working."],
+["e","I'm not working today.","ajm not ŁERkin tuDEJ"],
+["e","It isn't raining now.","it IZnt REjnin nał"],
+["n","Pytanie: odwracamy am, is, are z podmiotem. What are you doing? Is he coming?"],
+["e","What are you doing?","łot ar ju DUin"],
+["e","Is he coming today?","iz hi KAmin tuDEJ"],
+["n","Teraz porównanie, bo często się to miesza. Present simple mówi o nawykach: I work at a store. Present continuous mówi o tym, co dzieje się teraz albo w tym tygodniu: I'm working today."],
+["e","I work at a store.","aj łerk et e stor"],
+["e","I'm working at a store this week.","ajm ŁERkin et e stor dis łik"],
+["n","Jeszcze ciekawostka. Present continuous służy też do planów na najbliższą przyszłość: I'm meeting him tomorrow. A tak zwane going to w mowie brzmi gonna. I'm gonna call you later."],
+["e","I'm gonna call you later.","ajm GOna kol ju LEjter"],
+["a","Hey, what are you doing?","hej łot ar ju DUin"],
+["b","Nothing much. I'm just hanging out. You?","NAsin macz ajm dżast HENgin aut ju"],
+["a","I'm working. I'm finishing a report.","ajm ŁERkin ajm FInisin e riPORT"],
+["n","Zadanie: opisz na głos, co robisz w tej chwili i co robią ludzie wokół ciebie. Następnym razem: czas przeszły, past simple. Cześć!"]
+]}
+];
+const PLT={"I am a worker.": "Jestem pracownikiem.", "You are my friend.": "Jesteś moim przyjacielem.", "I'm Tom.": "Jestem Tom.", "I'm at work.": "Jestem w pracy.", "I'm tired.": "Jestem zmęczony.", "You're my friend.": "Jesteś moim przyjacielem.", "You're late.": "Spóźniłeś się. (Jesteś spóźniony.)", "You're all here.": "Jesteście tu wszyscy.", "You guys are great.": "Jesteście świetni.", "He's my brother.": "On jest moim bratem.", "She's at home.": "Ona jest w domu.", "It's cold today.": "Dziś jest zimno.", "It's a hammer.": "To jest młotek.", "We're ready.": "Jesteśmy gotowi.", "We're friends.": "Jesteśmy przyjaciółmi.", "They're at the store.": "Oni są w sklepie.", "They're late.": "Oni się spóźniają.", "Tom's here.": "Tom jest tutaj.", "My phone's dead.": "Mój telefon jest rozładowany.", "Hey! How are you?": "Hej! Jak się masz?", "I'm good. You?": "Dobrze. A ty?", "I'm tired. It's Monday.": "Jestem zmęczony. To poniedziałek.", "Yeah, it is.": "Tak, jest.", "I'm not hungry.": "Nie jestem głodny.", "I'm not at work today.": "Nie ma mnie dziś w pracy.", "You're not late.": "Nie spóźniłeś się.", "You aren't ready.": "Nie jesteś gotowy.", "He isn't here.": "Jego tu nie ma.", "She's not at home.": "Jej nie ma w domu.", "It isn't cold.": "Nie jest zimno.", "We aren't late.": "Nie spóźniamy się.", "We're not ready yet.": "Jeszcze nie jesteśmy gotowi.", "They aren't here.": "Ich tu nie ma.", "They're not at the store.": "Nie ma ich w sklepie.", "Am I late?": "Czy się spóźniłem?", "Am I in the right place?": "Czy jestem w dobrym miejscu?", "Are you ready?": "Czy jesteś gotowy?", "Are you guys okay?": "Czy wszystko u was w porządku?", "Is he at work?": "Czy on jest w pracy?", "Is she okay?": "Czy ona jest w porządku?", "Is it open?": "Czy jest otwarte?", "Are we late?": "Czy się spóźniamy?", "Are they here?": "Czy oni są tutaj?", "Where are you?": "Gdzie jesteś?", "Who is he?": "Kim on jest?", "What's this?": "Co to jest?", "How are they?": "Jak oni się mają?", "Yes, I am.": "Tak, jestem.", "No, I'm not.": "Nie, nie jestem.", "Yes, you are.": "Tak, jesteś.", "No, you aren't.": "Nie, nie jesteś.", "Yes, she is.": "Tak, jest.", "No, he isn't.": "Nie, nie jest.", "Yes, we are.": "Tak, jesteśmy.", "No, they aren't.": "Nie, nie są.", "I'm right, aren't I?": "Mam rację, prawda?", "Are you okay? You look tired.": "Wszystko w porządku? Wyglądasz na zmęczonego.", "I'm fine. I'm not tired. Is it late?": "Jest dobrze. Nie jestem zmęczony. Czy już późno?", "Yeah, it is. Are we ready to go?": "Tak, jest. Jesteśmy gotowi do wyjścia?", "Yes, we are. Let's go.": "Tak, jesteśmy. Chodźmy.", "This is my phone.": "To jest mój telefon.", "That is my car, over there.": "To jest mój samochód, tam.", "These are my tools.": "To są moje narzędzia.", "Those are your boots.": "To są twoje buty.", "That's great!": "To świetnie!", "It's raining.": "Pada deszcz.", "It's five o'clock.": "Jest piąta.", "It's a wrench.": "To jest klucz.", "Your keys are there, on the table.": "Twoje klucze są tam, na stole.", "Is that your truck over there?": "Czy to twoja ciężarówka tam?", "Yeah, it is. It's new.": "Tak. Jest nowa.", "There is a store near here.": "W pobliżu jest sklep.", "There are two bathrooms.": "Są dwie łazienki.", "There is some water on the floor.": "Na podłodze jest trochę wody.", "There's a problem.": "Jest problem.", "There's a lot of work today.": "Dziś jest dużo pracy.", "There isn't any milk.": "Nie ma mleka.", "There aren't any hoses left.": "Nie zostały żadne węże.", "Is there a restroom here?": "Czy jest tu toaleta?", "Are there any hoses?": "Czy są jakieś węże?", "Yes, there is.": "Tak, jest.", "No, there aren't.": "Nie, nie ma.", "Excuse me, is there a restroom here?": "Przepraszam, czy jest tu toaleta?", "Yeah, it's in the back.": "Tak, z tyłu.", "And are there any garden hoses?": "A czy są węże ogrodowe?", "There are a few, aisle five.": "Kilka jest, alejka piąta.", "I'm working.": "Pracuję (teraz).", "She's talking on the phone.": "Ona rozmawia przez telefon.", "They're waiting outside.": "Oni czekają na zewnątrz.", "He's making coffee.": "On robi kawę.", "We're running late.": "Spóźniamy się.", "I'm not working today.": "Dziś nie pracuję.", "It isn't raining now.": "Teraz nie pada.", "What are you doing?": "Co robisz?", "Is he coming today?": "Czy on dziś przyjdzie?", "I work at a store.": "Pracuję w sklepie.", "I'm working at a store this week.": "W tym tygodniu pracuję w sklepie.", "I'm gonna call you later.": "Zadzwonię do ciebie później.", "Hey, what are you doing?": "Hej, co robisz?", "Nothing much. I'm just hanging out. You?": "Nic specjalnego. Po prostu się obijam. A ty?", "I'm working. I'm finishing a report.": "Pracuję. Kończę raport."};
+const VO={n:["buttery","pl"],e:["glassy","en"],a:["glassy","en"],b:["airy","en"]};
+const $=s=>document.querySelector(s);
+let cur=0,idx=0,T=null,playing=false,paused=false,rate=1,usingTTS=false,tok=0;
+try{cur=+localStorage.getItem("pg-ep")||0}catch(e){}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function drawEps(){$("#eps").innerHTML=EP.map((e,i)=>`<button class="ep" data-i="${i}" aria-current="${i===cur}"><span class="num">${i+1}</span><span><b>${esc(e.t)}</b><small>${esc(e.s)}</small></span></button>`).join("")}
+function drawTx(){const e=EP[cur];$("#tx").innerHTML="<h2>"+esc(e.t)+"</h2>"+e.L.map((l,i)=>l[0]==="h"?`<div class="part" data-i="${i}" role="button" tabindex="0">${esc(l[1])}</div>`:`<button class="line ${l[0]}" data-i="${i}">${l[0]==="a"||l[0]==="b"?'<span class="who">'+(l[0]==="a"?"A":"B")+'</span>':""}${esc(l[1])}${l[2]?'<span class="p">['+esc(l[2])+']</span>':""}${PLT[l[1]]?'<span class="t">= '+esc(PLT[l[1]])+'</span>':""}</button>`).join("")}
+function mark(i){document.querySelectorAll(".line.on").forEach(x=>x.classList.remove("on"));const el=document.querySelector('.line[data-i="'+i+'"]');if(el){el.classList.add("on");el.scrollIntoView({block:"center",behavior:"smooth"})}}
+function setPlay(){$("#play").textContent=playing&&!paused?"⏸ Pauza":(paused?"▶ Wznów":"▶ Odtwórz")}
+function stopAll(){tok++;playing=false;paused=false;try{T&&T.stop&&T.stop()}catch(e){}try{speechSynthesis.cancel()}catch(e){}setPlay()}
+function mk(l,i){const v=VO[l[0]];return {id:String(i),text:l[1],voice:v[0],language:v[1],rate:rate}}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+function gap(k){const g=+$("#gap").value;return k==="e"?g:k==="n"?500:(k==="a"||k==="b")?900:400}
+async function holdIfPaused(my){while(paused&&my===tok)await wait(150)}
+async function startTTS(from){const my=++tok;playing=true;paused=false;setPlay();
+ const L=EP[cur].L;
+ for(let i=from;i<L.length&&my===tok;i++){
+  idx=i;mark(i);
+  if(L[i][0]==="h")continue;
+  try{await T.speak([mk(L[i],i)])}catch(e){if(my!==tok)break}
+  if(my!==tok)break;
+  await holdIfPaused(my);
+  let ms=gap(L[i][0]);const end=Date.now()+ms;
+  while(Date.now()<end&&my===tok){await wait(100);await holdIfPaused(my)}
+ }
+ if(my===tok){playing=false;paused=false;setPlay()}}
+function pickVoice(lang){const vs=speechSynthesis.getVoices();return vs.find(v=>v.lang.replace("_","-").toLowerCase()===lang.toLowerCase())||vs.find(v=>v.lang.toLowerCase().startsWith(lang.slice(0,2)))}
+function startSS(from){const my=++tok;playing=true;paused=false;setPlay();
+ const L=EP[cur].L;
+ (function next(i){if(my!==tok)return;if(i>=L.length){playing=false;setPlay();return}
+  idx=i;mark(i);const l=L[i],pl=l[0]==="n";if(l[0]==="h"){next(i+1);return}const u=new SpeechSynthesisUtterance(l[1]);u.lang=pl?"pl-PL":"en-US";const v=pickVoice(u.lang);if(v)u.voice=v;u.rate=rate;
+  if(l[0]==="b"){u.pitch=1.2}
+  u.onend=()=>setTimeout(()=>next(i+1),gap(l[0]));u.onerror=()=>next(i+1);speechSynthesis.speak(u)})(from)}
+function startAt(i){stopAll();setTimeout(()=>{usingTTS?startTTS(i):startSS(i)},50)}
+$("#play").onclick=()=>{
+ if(playing&&!paused){paused=true;try{usingTTS?T.pause():speechSynthesis.pause()}catch(e){}setPlay();return}
+ if(paused){paused=false;try{usingTTS?T.resume():speechSynthesis.resume()}catch(e){}setPlay();return}
+ startAt(idx>=EP[cur].L.length?0:idx)};
+$("#stop").onclick=()=>{stopAll();idx=0;mark(-1)};
+$("#rate").onchange=e=>{rate=+e.target.value;try{T&&T.setRate&&T.setRate(rate)}catch(x){}};
+$("#eps").onclick=e=>{const b=e.target.closest(".ep");if(!b)return;sel(+b.dataset.i)};
+$("#tx").onclick=e=>{const b=e.target.closest(".line,.part");if(!b)return;startAt(+b.dataset.i)};
+$("#prev").onclick=()=>sel(Math.max(0,cur-1));$("#next").onclick=()=>sel(Math.min(EP.length-1,cur+1));
+function sel(i){stopAll();cur=i;idx=0;try{localStorage.setItem("pg-ep",i)}catch(e){}drawEps();drawTx();window.scrollTo({top:0,behavior:"smooth"})}
+drawEps();drawTx();
+(async()=>{
+ try{T=await claude.use("tts")}catch(e){T=null}
+ if(T){usingTTS=true;try{T.onLine(({id})=>{idx=+id;mark(idx)});T.onState(({state})=>{if(state==="idle"){playing=false;paused=false;setPlay()}})}catch(e){}
+  $("#note").textContent="Głos: lektor Claude. Pierwsze odtworzenie może poprosić o zgodę. Angielskie przykłady czyta osobny głos."}
+ else{
+  const ok="speechSynthesis" in window;
+  $("#note").textContent=ok?"Czytam głosem Twojego urządzenia. Brzmi mniej naturalnie niż głos Claude, ale działa. Jeśli nie słychać angielskiego, zainstaluj w ustawieniach telefonu głos English (US).":"Na tym urządzeniu nie ma głosu. Możesz czytać transkrypt.";
+  if(ok)speechSynthesis.getVoices()}
+})();
+</script>
+<style id="fb26css">
+#fb26b{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(86px + env(safe-area-inset-bottom,0px));z-index:1000;width:50px;height:50px;border-radius:50%;border:0;background:#f2b705;color:#222;font-size:24px;box-shadow:0 8px 18px -6px rgba(0,0,0,.45);cursor:pointer;display:flex;align-items:center;justify-content:center}
+#fb26b b{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;border-radius:10px;background:#d33;color:#fff;font:700 12px/20px system-ui;text-align:center;padding:0 4px}
+#fb26{position:fixed;inset:0;z-index:1100;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}
+#fb26[hidden]{display:none}
+#fb26 .fs{width:min(560px,100%);max-height:92vh;overflow:auto;background:var(--card,#fff);color:var(--fg,#1b1f1c);border-radius:24px 24px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom,0px));font:15px/1.4 system-ui,sans-serif;box-sizing:border-box}
+#fb26 h3{margin:0 0 6px;font-size:20px}#fb26 small,#fb26 .fm{color:var(--mut,#667)}
+#fb26 .fw{font-size:13px;background:rgba(127,127,127,.12);border-radius:12px;padding:8px 10px;margin:8px 0;word-break:break-word}
+#fb26 .fk{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#fb26 .fk button{padding:9px 12px;border-radius:20px;border:2px solid var(--line,#ccd);background:transparent;color:inherit;font:600 14px system-ui;cursor:pointer}
+#fb26 .fk button.on{border-color:#f2b705;background:rgba(242,183,5,.22)}
+#fb26 textarea,#fb26 input[type=text]{width:100%;box-sizing:border-box;border-radius:14px;border:2px solid var(--line,#ccd);background:var(--bg,#fff);color:inherit;font:16px system-ui;padding:12px}
+#fb26 textarea{min-height:96px;resize:vertical}
+#fb26 .fb{display:block;width:100%;margin:8px 0 0;padding:13px;border-radius:14px;border:0;background:#2e8b4a;color:#fff;font:700 16px system-ui;cursor:pointer;text-align:center;text-decoration:none;box-sizing:border-box}
+#fb26 .fb.sec{background:transparent;color:inherit;border:2px solid var(--line,#ccd)}
+#fb26 .fl{margin:10px 0 0;padding:0;list-style:none}#fb26 .fl li{padding:8px 10px;border-radius:12px;background:rgba(127,127,127,.1);margin:6px 0;font-size:14px;display:flex;gap:8px;align-items:flex-start}#fb26 .fl li span{flex:1;min-width:0;word-break:break-word}#fb26 .fl button{border:0;background:none;font-size:16px;cursor:pointer;color:inherit}
+#fb26 .fx{float:right;border:0;background:none;font-size:24px;color:inherit;cursor:pointer}
+#fb26 pre{white-space:pre-wrap;word-break:break-word;font:12.5px/1.4 ui-monospace,monospace;background:rgba(127,127,127,.12);border-radius:12px;padding:10px;max-height:40vh;overflow:auto;margin:8px 0}
+#fb26t{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(150px + env(safe-area-inset-bottom,0px));z-index:1200;background:#222;color:#fff;padding:10px 16px;border-radius:14px;font:14px system-ui;max-width:86vw}
+</style>
+<script id="fb26js">(function(){
+var HUB="index.html",K="dzfb26",NK="dzfb26name",isHub=!!document.getElementById("opt"),last="",kind="bug",root=null,btn=null;
+var KD={bug:"🐞 Błąd",look:"🎨 Wygląd",lang:"🔊 Tłumaczenie / wymowa",idea:"💡 Pomysł",unclear:"😕 Niejasne"};
+function ld(){try{return JSON.parse(localStorage.getItem(K)||"[]")}catch(e){return[]}}
+function sv(a){try{localStorage.setItem(K,JSON.stringify(a))}catch(e){}}
+function nm(){try{var n=localStorage.getItem(NK);if(n)return n;var p=JSON.parse(localStorage.getItem("dz26prof")||"null");return p&&p.name||""}catch(e){return""}}
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function tx(el,n){return((el.getAttribute&&el.getAttribute("aria-label"))||el.textContent||"").replace(/\s+/g," ").trim().slice(0,n||60)}
+document.addEventListener("click",function(e){var t=e.target;if(!t.closest||t.closest("#fb26,#fb26b"))return;var c=t.closest("button,a,[role=button],.tile,.flip,.pc,.fc,input,label,summary,li,h1,h2,h3,p")||t,card=t.closest(".cw,.wg,.lr"),s=tx(c);if(card&&card!==c)s+=" (karta: "+tx(card,40)+")";last=s},true);
+function vis(el){return el&&el.offsetParent!==null}
+function ctx(){var p=[document.title.replace(/ – karty do nauki/,"").replace(/^Drzewko angielsko-hiszpańskie$/,"Menu główne")],seen={};
+ ["#cat h1","#cat h2","#ppn .vname b","#ppn .vh b","#ppn h2","main h1","h1"].forEach(function(q){var e=document.querySelector(q);if(vis(e)){var t=tx(e,50);if(t&&!seen[t]&&p.indexOf(t)<0){seen[t]=1;p.push(t)}}});
+ var h=(location.hash||"").replace("#","").split("-").filter(function(x){return/^(en|es|de)$/.test(x)});if(h.length)p.push("języki: "+h.join("+"));
+ if(vis(document.getElementById("lw")))p.push("widok: lista");
+ return p.join(" › ")}
+function toast(t){var o=document.getElementById("fb26t");if(o)o.remove();o=document.createElement("div");o.id="fb26t";o.textContent=t;document.body.appendChild(o);setTimeout(function(){o.remove()},3200)}
+function pg(){var t=document.title.replace(/ – karty do nauki/,"");return isHub?"Menu główne":t}
+function rid(){return Math.random().toString(16).slice(2,10)}
+function hex(s){var b=new TextEncoder().encode(s),o="";for(var i=0;i<b.length;i++)o+=("0"+b[i].toString(16)).slice(-2);return o}
+function unhex(h){var b=new Uint8Array(h.length/2);for(var i=0;i<b.length;i++)b[i]=parseInt(h.substr(i*2,2),16);return new TextDecoder().decode(b)}
+function pack(a){var out=[],i,tok;for(i=0;i<a.length;i++){var t=out.concat([a[i]]);tok=hex(JSON.stringify(t.map(function(n){return[n.id,n.t,n.who,n.page,n.where,n.el,n.kind,n.text]})));if(tok.length>7000&&out.length)break;out=t}return{n:out,tok:hex(JSON.stringify(out.map(function(n){return[n.id,n.t,n.who,n.page,n.where,n.el,n.kind,n.text]})))}}
+function importHash(){var m=/(?:^|[#-])fbx([0-9a-f]+)/.exec(location.hash||"");if(!m)return;try{var arr=JSON.parse(unhex(m[1])),a=ld(),have={};a.forEach(function(x){have[x.id]=1});var n=0;arr.forEach(function(r){if(have[r[0]])return;a.push({id:r[0],t:r[1],who:r[2],page:r[3],where:r[4],el:r[5],kind:r[6],text:r[7],sent:0,from:1});n++});sv(a);if(n)toast("📝 Odebrano "+n+" uwag ze strony, na której byłeś/aś");try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}refresh()}catch(e){}}
+function rep(a,title){var g={},who={};a.forEach(function(n){var k=(n.page||"?")+" › "+((n.where||"").split(" › ").slice(1,3).join(" › ")||"");(g[k]=g[k]||[]).push(n);who[n.who||"?"]=1});var ks=Object.keys(g).sort(),o="RAPORT UWAG – Drzewo Słów"+(title?" ("+title+")":"")+"\nWygenerowano: "+new Date().toLocaleString("pl-PL")+" · uwag: "+a.length+" · osoby: "+Object.keys(who).join(", ")+"\n",i=0;
+ ks.forEach(function(k){o+="\n=== "+k.replace(/ › $/,"")+" ("+g[k].length+") ===\n";g[k].sort(function(x,y){return x.t-y.t}).forEach(function(n){i++;o+=i+". ["+(KD[n.kind]||n.kind)+"] "+(n.who||"?")+", "+new Date(n.t).toLocaleString("pl-PL",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})+"\n   Gdzie: "+(n.where||"")+"\n   Element: "+(n.el||"–")+"\n   Treść: "+n.text.replace(/\n/g,"\n          ")+"\n"})});if(window.MS26)try{o+="\n"+window.MS26.summary()}catch(e){}return o}
+function copy(t,ok){try{navigator.clipboard.writeText(t).then(function(){toast(ok||"Skopiowano")},function(){toast("Nie udało się skopiować. Zaznacz tekst ręcznie.")})}catch(e){toast("Nie udało się skopiować. Zaznacz tekst ręcznie.")}}
+function dl(t,name){try{claude.use("downloads").then(function(d){if(!d)throw 0;return d.save({filename:name,data:t})}).then(function(){toast("✅ Plik zapisany")},function(){copy(t,"Zapis pliku niedostępny – skopiowano tekst")})}catch(e){copy(t,"Zapis pliku niedostępny – skopiowano tekst")}}
+var DBH=null;function cloud(){if(DBH)return Promise.resolve(DBH);if(!window.claude||!claude.use)return Promise.resolve(null);return claude.use("db").then(function(d){DBH=d;return d}).catch(function(){return null})}
+function sendAll(){var a=ld().filter(function(n){return!n.dbsent});if(!a.length){toast("Wszystko już wysłane");return}cloud().then(function(db){if(!db)throw 0;return Promise.all(a.map(function(n){return db.collection("feedback").doc(n.id).set({id:n.id,t:n.t,who:n.who,page:n.page,where:n.where,el:n.el,kind:n.kind,text:n.text})}))}).then(function(){var all=ld();all.forEach(function(n){n.dbsent=1});sv(all);toast("📤 Wysłano "+a.length+" uwag do autora");refresh()},function(){toast("Nie mogę wysłać (brak dostępu do chmury). Użyj „Skopiuj raport” i wyślij go wiadomością.")})}
+function allCloud(){return cloud().then(function(db){if(!db)throw 0;return db.collection("feedback").get()}).then(function(q){return q.docs.map(function(x){return x.data()})})}
+function build(){if(root)return;root=document.createElement("div");root.id="fb26";root.hidden=true;root.innerHTML='<div class="fs"></div>';document.body.appendChild(root);root.addEventListener("click",function(e){if(e.target===root)close()})}
+function close(){root.hidden=true}
+function open(){build();var a=ld(),mine=a.filter(function(n){return!n.from}),w=ctx(),h="";
+ h+='<button class="fx" data-a="x" aria-label="Zamknij">✕</button><h3>📝 Dodaj uwagę</h3><small>Napisz, co jest nie tak albo co poprawić. Zapamiętam, gdzie jesteś.</small>';
+ h+='<div class="fw"><b>Gdzie:</b> '+esc(w)+'<br><b>Ostatnio dotknięto:</b> '+esc(last||"–")+'</div>';
+ h+='<div class="fk">'+Object.keys(KD).map(function(k){return'<button data-k="'+k+'" class="'+(k===kind?"on":"")+'">'+KD[k]+'</button>'}).join("")+'</div>';
+ h+='<textarea id="fbt" placeholder="Np. klocki źle się schodzą / animacja czasownika wygląda słabo / zła wymowa słowa…"></textarea>';
+ if(!nm())h+='<input type="text" id="fbn" maxlength="30" placeholder="Twoje imię (żeby było wiadomo, od kogo)" style="margin-top:8px">';
+ h+='<button class="fb" data-a="save">💾 Zapisz uwagę</button>';
+ if(mine.length){h+='<h3 style="margin-top:16px">Moje uwagi na tym urządzeniu ('+mine.length+')</h3><ul class="fl">'+mine.slice().reverse().map(function(n){return'<li><span>'+(KD[n.kind]||"")+' <b>'+esc(n.page)+'</b><br>'+esc(n.text).slice(0,140)+'</span><button data-d="'+n.id+'" aria-label="Usuń">🗑</button></li>'}).join("")+'</ul>'}
+ if(isHub){h+='<button class="fb sec" data-a="rep">📄 Pokaż / skopiuj raport z uwag</button>'}
+ else{var p=pack(a.filter(function(n){return!n.sent}));h+='<a class="fb sec" id="fbback" href="'+HUB+(p.n.length?"#fbx"+p.tok:"")+'" target="_blank" rel="noopener">⬅ Menu główne'+(p.n.length?" (przekaż uwagi: "+p.n.length+")":"")+'</a><button class="fb sec" data-a="rep">📄 Skopiuj moje uwagi jako tekst</button>'}
+ h+='<p class="fm" style="margin:10px 0 0;font-size:12.5px">Uwagi zostają w tej przeglądarce. Do autora trafiają dopiero, gdy je wyślesz albo skopiujesz raport.</p><div id="fbo"></div>';
+ root.firstChild.innerHTML=h;root.hidden=false;var t=root.querySelector("#fbt");if(t)setTimeout(function(){try{t.focus()}catch(e){}},50);bind()}
+function bind(){var s=root.firstChild;s.onclick=function(e){var b=e.target.closest("button,a");if(!b)return;
+ if(b.dataset.k){kind=b.dataset.k;s.querySelectorAll(".fk button").forEach(function(x){x.classList.toggle("on",x===b)});return}
+ if(b.dataset.d){sv(ld().filter(function(n){return n.id!==b.dataset.d}));refresh();open();return}
+ if(b.id==="fbback"){var a=ld();a.forEach(function(n){if(!n.from)n.sent=1});setTimeout(function(){sv(a);refresh()},50);return}
+ var act=b.dataset.a;if(act==="x")close();
+ else if(act==="save"){var t=s.querySelector("#fbt").value.trim();if(!t){toast("Wpisz treść uwagi");return}var ni=s.querySelector("#fbn");if(ni&&ni.value.trim())try{localStorage.setItem(NK,ni.value.trim())}catch(e){}
+  var a=ld();a.push({id:rid(),t:Date.now(),who:nm()||"?",page:pg(),where:ctx(),el:last,kind:kind,text:t,sent:0});sv(a);refresh();toast("✅ Zapisano. Dziękuję!");open()}
+ else if(act==="send")sendAll();
+ else if(act==="rep"){var t2=rep(ld().filter(function(n){return!n.from||isHub}),nm());var o=s.querySelector("#fbo");o.innerHTML='<pre></pre><button class="fb" data-a="cp">📋 Kopiuj</button>'+(isHub?'<button class="fb sec" data-a="dl">⬇ Pobierz .txt</button>':"");o.querySelector("pre").textContent=t2;o._t=t2}
+ else if(act==="cp")copy(s.querySelector("#fbo")._t,"Skopiowano raport");
+ else if(act==="dl")dl(s.querySelector("#fbo")._t,"uwagi-drzewo-"+new Date().toISOString().slice(0,10)+".txt")}}
+function refresh(){if(!btn)return;var n=ld().filter(function(x){return!x.sent&&!x.dbsent}).length;btn.innerHTML="📝"+(n?"<b>"+n+"</b>":"");try{var c=document.getElementById("fbcount");if(c)c.textContent=ld().length}catch(e){}}
+window.FB26={open:function(c){last=c||last;open()}};
+function init(){if(btn)return;btn=document.createElement("button");btn.id="fb26b";btn.type="button";btn.setAttribute("aria-label","Dodaj uwagę");btn.onclick=open;document.body.appendChild(btn);refresh();importHash()}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+window.addEventListener("hashchange",importHash);
+/* hub: sekcja w Opcjach (raport wszystkich uwag dla właściciela) */
+if(isHub){function addSec(){var r=document.getElementById("oreset");if(!r||document.getElementById("fbsec"))return;var d=document.createElement("div");d.className="oc";d.id="fbsec";
+ d.innerHTML='<h2>📋 Uwagi testowe</h2><p style="color:var(--mut);margin:0 0 8px;font-size:14px">Żółty przycisk 📝 jest na każdej stronie. Tu zbierasz wszystko w jeden plik tekstowy.</p><p style="margin:0 0 6px">Uwagi na tym urządzeniu: <b id="fbcount">'+ld().length+'</b></p><button type="button" class="bb" id="fbmine">📄 Raport z moich uwag</button><div id="fbres"></div>';
+  r.parentNode.insertBefore(d,r);d.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var o=d.querySelector("#fbres");
+   function show(t){o.innerHTML='<pre></pre><button type="button" class="bb" id="fbcp">📋 Kopiuj</button><button type="button" class="bb" id="fbdl">⬇ Pobierz .txt</button>';o.querySelector("pre").textContent=t;o._t=t}
+   if(b.id==="fbmine"){var a=ld();show(a.length?rep(a,nm()):"Brak uwag.")}
+   else if(b.id==="fball"){o.textContent="Pobieram…";allCloud().then(function(c){var m={};c.forEach(function(n){m[n.id]=n});ld().forEach(function(n){m[n.id]=m[n.id]||n});var a=Object.keys(m).map(function(k){return m[k]});show(a.length?rep(a,"wszyscy"):"Brak uwag.")},function(){o.textContent="Nie mogę pobrać uwag od wszystkich (tylko właściciel strony ma do nich dostęp)."})}
+   else if(b.id==="fbcp")copy(o._t,"Skopiowano raport");else if(b.id==="fbdl")dl(o._t,"uwagi-drzewo-"+new Date().toISOString().slice(0,10)+".txt")})}
+ addSec();new MutationObserver(addSec).observe(document.body,{childList:true,subtree:true})}
+})();</script>
+<script>(function(){
+var A=String.fromCharCode(82,111,98,101,114,116,46,122,105,111,108,107,111,119,115,107,105,45,57,51,64,119,112,46,112,108);
+function url(t){var short=t.length>1500?t.slice(0,1500)+"\n[…raport ucięty – pełny jest w schowku, wklej go tutaj]":t;return "mailto:"+A+"?subject="+encodeURIComponent("Uwagi z testu Drzewa Słów")+"&body="+encodeURIComponent(short)}
+window.DZ_MAILURL=url;
+function add(box){if(!box||box.querySelector(".dzmail"))return;var pre=box.querySelector("pre");if(!pre)return;var b=document.createElement("button");b.type="button";b.className="bb fb sec dzmail";b.textContent="✉️ Wyślij e-mailem";b.onclick=function(){var t=pre.textContent;try{navigator.clipboard.writeText(t)}catch(e){}location.href=url(t)};box.appendChild(b)}
+new MutationObserver(function(){add(document.getElementById("fbo"));add(document.getElementById("fbres"))}).observe(document.documentElement,{childList:true,subtree:true});
+})();</script></body></html>

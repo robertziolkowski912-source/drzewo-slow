@@ -1,0 +1,383 @@
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style><script>(function(){
+window.DZ_STATIC=true;
+var P=(location.pathname.split("/").pop()||"index").replace(/\.html$/,"");
+if(/^p-/.test(P)){var NS={"pt-v1":1,"mn-v1":1,"known-v2":1},S=Storage.prototype,g=S.getItem,s=S.setItem,r=S.removeItem;
+function k(x){return NS[x]?P+":"+x:x}
+S.getItem=function(x){return g.call(this,this===window.localStorage?k(x):x)};
+S.setItem=function(x,v){return s.call(this,this===window.localStorage?k(x):x,v)};
+S.removeItem=function(x){return r.call(this,this===window.localStorage?k(x):x)}}
+function dl(o){return new Promise(function(res,rej){try{var d=o.data,b=d instanceof Blob?d:new Blob([d],{type:o.type||"text/plain;charset=utf-8"}),u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=o.filename||"plik.txt";document.body.appendChild(a);a.click();setTimeout(function(){a.remove();URL.revokeObjectURL(u)},500);res({saved:true})}catch(e){rej({code:"error"})}})}
+function dict(){var SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return null;var rec=null,pc=[],fc=[],sc=[],endCbs=[];
+function st(x,y){sc.forEach(function(f){try{f({state:x,reason:y})}catch(e){}})}
+return{start:function(){return new Promise(function(res,rej){try{rec=new SR();rec.lang=window.DZ_DICT_LANG||"en-US";rec.interimResults=true;rec.continuous=true;
+rec.onresult=function(e){var fin="",part="";for(var i=e.resultIndex;i<e.results.length;i++){var t=e.results[i][0].transcript;if(e.results[i].isFinal)fin+=t;else part+=t}if(part)pc.forEach(function(f){f({text:part})});if(fin)fc.forEach(function(f){f({text:fin})})};
+rec.onstart=function(){st("listening");res()};rec.onend=function(){st("idle","stopped");endCbs.splice(0).forEach(function(f){f()})};
+rec.onerror=function(e){if(e.error==="not-allowed"||e.error==="service-not-allowed")rej({code:"not_granted"})};rec.start()}catch(e){rej({code:"error"})}})},
+stop:function(){return new Promise(function(res){if(!rec){res();return}endCbs.push(res);try{rec.stop()}catch(e){res()}setTimeout(res,1500)})},
+onPartial:function(f){pc.push(f)},onFinal:function(f){fc.push(f)},onState:function(f){sc.push(f)}}}
+var DS=null;
+window.claude=window.claude||{use:function(n){if(n==="downloads")return Promise.resolve({save:dl});if(n==="dictation"){if(!DS)DS=dict();return Promise.resolve(DS)}return Promise.resolve(null)}};
+})();</script></head><body><title>Metody Nauki</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root{--bg:#f5f7f3;--fg:#1d2420;--mut:#5f6a63;--card:#fff;--line:#d5dbd4;--acc:#2b6cb0;--ok:#2e8b4a;--okbg:#dff3e5;--mid:#8a6d00;--midbg:#fff3c4;--lo:#b3261e;--lobg:#fde7e5;--blue:#1d5fb4;--blbg:#e3edfb}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#151a1a;--fg:#eceee9;--mut:#a4aea7;--card:#222829;--line:#38413e;--acc:#7aa2ff;--ok:#6fd08c;--okbg:#1f3a2a;--mid:#e6b422;--midbg:#4a4320;--lo:#ff8a80;--lobg:#4a2220;--blue:#8fb0ff;--blbg:#1d2c47;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#151a1a;--fg:#eceee9;--mut:#a4aea7;--card:#222829;--line:#38413e;--acc:#7aa2ff;--ok:#6fd08c;--okbg:#1f3a2a;--mid:#e6b422;--midbg:#4a4320;--lo:#ff8a80;--lobg:#4a2220;--blue:#8fb0ff;--blbg:#1d2c47;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding-block:14px 50px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:720px;margin:0 auto}
+h1{font:700 26px/1.2 "Space Grotesk",Inter,system-ui,sans-serif;margin:4px 0 6px;text-wrap:balance}
+h2{font:700 20px/1.3 "Space Grotesk",Inter,sans-serif;margin:24px 0 8px}
+.sub{color:var(--mut);margin:0 0 14px;font-size:15px}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:0 0 10px;overflow:hidden}
+summary{list-style:none;cursor:pointer;padding:12px 14px;display:flex;gap:10px;align-items:center;min-width:0}
+summary::-webkit-details-marker{display:none}
+summary .n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--acc);color:var(--bg);display:grid;place-items:center;font-weight:700;font-size:15px}
+summary b{flex:1;min-width:0;font-size:17px}
+summary::after{content:"▾";color:var(--mut)}
+details[open] summary::after{content:"▴"}
+.body{padding:2px 14px 14px;border-top:1px solid var(--line)}
+.body p{margin:8px 0}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px;margin:6px 6px 0 0}
+.t-ok{background:var(--okbg);color:var(--ok)}.t-mid{background:var(--midbg);color:var(--mid)}.t-lo{background:var(--lobg);color:var(--lo)}.t-bl{background:var(--blbg);color:var(--blue)}
+.k{color:var(--mut);font-size:13px;text-transform:uppercase;letter-spacing:.05em;margin-top:10px}
+ul{margin:4px 0 4px 18px;padding:0}li{margin:3px 0}
+a{color:var(--acc)}
+.tbl{display:grid;grid-template-columns:minmax(0,70px) 1fr;gap:6px 10px;font-size:15px}
+.tbl b{color:var(--acc)}
+.note{background:var(--midbg);color:var(--fg);border-radius:10px;padding:8px 12px;font-size:14px;margin:8px 0}
+.src li{font-size:14px;overflow-wrap:anywhere}
+</style>
+<main>
+<h1>🧠 Metody nauki</h1>
+<p class="sub">Jak uczyć się języka tak, żeby zostawało w głowie. Każda metoda ma opis, sposób użycia w tej aplikacji i uczciwą ocenę, jak mocne są dowody. Rozwiń po kolei.</p>
+
+<details open><summary><span class="n">1</span><b>Powtórki rozłożone w czasie</b></summary><div class="body">
+<span class="tag t-ok">Silne dowody</span>
+<p>Zamiast uczyć się 2 godziny w jeden wieczór, uczysz się mało, ale wracasz do tego samego po dniu, po kilku dniach, po tygodniu. Między powtórkami zapominasz trochę, a przypominanie sobie tego wzmacnia pamięć.</p>
+<div class="k">Jak</div>
+<div class="tbl"><b>Dzień 0</b><span>poznajesz nowe słówka</span><b>+1 dzień</b><span>pierwsza powtórka (pudełko 1)</span><b>+3 dni</b><span>druga (pudełko 2)</span><b>+7 dni</b><span>trzecia (pudełko 3)</span><b>+14 dni</b><span>czwarta (pudełko 4)</span><b>+30 dni</b><span>piąta (pudełko 5), potem „Umiem”</span></div><p class="sub">To odstępy użyte w aplikacji. Pomyłka cofa słówko do pudełka 1. Dokładne dni to praktyczna konwencja systemu Leitnera, nie jedyna słuszna wartość.</p>
+<div class="k">W aplikacji</div>
+<p>W opcjach, w sekcji Trening, włączasz powtórki w pudełkach. Po otwarciu aplikacji widzisz, ile słówek jest na dziś, a wolne miejsce w dziennej puli same wypełniają się nowymi. Słowo, które znasz, wraca rzadziej, a to, które sprawia kłopot, częściej.</p>
+<div class="k">Źródło</div>
+<p>W przeglądzie 10 technik uczenia się (Dunlosky i in., 2013) rozłożone w czasie ćwiczenie dostało najwyższą ocenę użyteczności. Przegląd z 2022 r. w Nature Reviews Psychology też opisuje je jako jedną z najlepiej poznanych strategii.</p>
+</div></details>
+
+<details><summary><span class="n">2</span><b>Przypominanie zamiast czytania (testuj się)</b></summary><div class="body">
+<span class="tag t-ok">Silne dowody</span>
+<p>Najpierw próbujesz sobie przypomnieć, a dopiero potem sprawdzasz. Nawet jeśli się mylisz, sama próba wzmacnia pamięć bardziej niż wielokrotne czytanie tego samego.</p>
+<div class="k">Jak</div>
+<ul><li>Zakryj odpowiedź, powiedz ją na głos, dopiero wtedy sprawdź.</li><li>Nie przeglądaj całej listy z góry na dół. Mieszaj kolejność.</li><li>Odpowiadaj z pamięci, zanim zajrzysz do podpowiedzi.</li></ul>
+<div class="k">W aplikacji</div>
+<p><a href="p-10F.html" target="_blank" rel="noopener">Kartkówka</a> (pisownia), <a href="p-10I.html" target="_blank" rel="noopener">Pisownia i Wymowa</a> i <a href="p-10G.html" target="_blank" rel="noopener">Miks gier</a>.</p>
+<div class="k">Źródło</div>
+<p>Dunlosky i in. (2013): „practice testing", czyli testowanie się, dostało najwyższą ocenę razem z rozłożoną nauką. Szczegóły i link niżej w źródłach.</p>
+</div></details>
+
+<details><summary><span class="n">3</span><b>Fiszki: dobre, jeśli używasz ich do przypominania</b></summary><div class="body">
+<span class="tag t-bl">Narzędzie</span><span class="tag t-mid">Zależy jak użyjesz</span>
+<p>Fiszka sama w sobie niczego nie robi. Działa, bo zmusza do przypominania (metoda 2) i można ją powtarzać co jakiś czas (metoda 1). Jeśli tylko przewracasz fiszki i „kiwasz głową, że znasz", to jest to zwykłe czytanie.</p>
+<div class="k">Zasady dobrych fiszek</div>
+<ul><li>Jedna fiszka, jedna rzecz.</li><li>Najpierw przypomnij sobie i powiedz na głos, potem odwróć.</li><li>Ucz się w obie strony: z polskiego na angielski i odwrotnie.</li><li>Dodawaj całe zdanie, nie tylko słowo.</li></ul>
+<div class="k">W aplikacji</div>
+<p>Karty w kategoriach mają słowo, zdanie, wymowę i dźwięk. Używaj ich razem z pudełkami powtórek.</p>
+</div></details>
+
+<details><summary><span class="n">4</span><b>Zmieniaj metodę przy każdej powtórce</b></summary><div class="body">
+<span class="tag t-bl">Teza autora książki</span><span class="tag t-mid">Nie sprawdzałem badań</span>
+<p>W wywiadzie o książce „Włam się do mózgu" Radek Kotarski (kanał Polimaty) mówi, że materiał poznajesz raz, a potem powtarzasz w 2–3 krótkich sesjach i za każdym razem inną techniką. Według niego mózg lepiej zapamiętuje, kiedy jest czymś zaskakiwany. Twierdzi też, że nie potrzeba do tego wielu godzin.</p>
+<div class="k">Przykładowy plan jednego zestawu słówek</div>
+<div class="tbl"><b>Dzień 1</b><span>karty: zobacz, posłuchaj, powtórz</span><b>Dzień 2</b><span>Kartkówka z pisowni</span><b>Dzień 4</b><span>Miks gier</span><b>Dzień 8</b><span>Szyk zdania i Opowieść</span><b>Dzień 14</b><span>Kartkówka: pisownia i wymowa</span></div>
+<p class="note">Autor opisuje to jako własne doświadczenie, m.in. szwedzki przez pół roku (ok. 90 godz. nauki własnej) i egzamin na sędziego piwnego BJCP. To jedna osoba, więc traktuj to jako dobry pomysł, a nie udowodnioną regułę.</p>
+</div></details>
+
+<details><summary><span class="n">5</span><b>Pałac pamięci</b></summary><div class="body">
+<span class="tag t-ok">Obiecujące</span><span class="tag t-mid">Wymaga wysiłku na start</span>
+<p>Wyobrażasz sobie znane miejsce, np. swoje mieszkanie, i „kładziesz" każde słówko w innym jego kącie jako wyrazisty obraz. Przypominając sobie, idziesz po tej trasie w głowie.</p>
+<div class="k">Jak</div>
+<ul><li>Wybierz trasę, którą znasz na pamięć: drzwi, przedpokój, kuchnia, łazienka, pokój.</li><li>Na każdym miejscu połóż jedno słowo jako dziwny, mocny obraz. Np. <b>bag</b> (torba) wisi na klamce drzwi i jest ogromna.</li><li>Na końcu przejdź trasę w myślach i wypowiedz słowa po angielsku.</li><li>Wróć do niej po dniu i po kilku dniach (metoda 1).</li></ul>
+<div class="k">Źródło</div>
+<p>W badaniu UCL i Memrise (ponad 10 000 uczestników, 80 obcych słówek w godzinę, test po tygodniu) zespół z Radboud University wygrał z metodą połączoną z pałacem pamięci i późniejszymi powtórkami. Wynik był ponad dwa razy lepszy niż zwykłe powtarzanie, a ludzie uznali tę metodę za najprzyjemniejszą.</p>
+<p class="note">Uwaga: wygrała kombinacja pałacu pamięci z powtórkami dopasowanymi do wyników, a nie sam pałac. Najlepiej działa na konkretne, łatwe do wyobrażenia rzeczy.</p>
+<div class="k">Jak się nastawić (praktyka, bez badań)</div>
+<ul><li>Nie musisz medytować ani się całkiem wyciszać. Wystarczy spokojna minuta: usiądź, weź kilka wolnych oddechów, zamknij oczy albo patrz w jeden punkt.</li><li>Zacznij od 3 miejsc i 3 słówek. Dopiero potem dokładaj kolejne.</li><li>Obrazy mają być dziwne, ruchome i z Tobą w środku. Spokojny, nudny obraz łatwo uciec z głowy.</li><li>Nie oceniaj, czy obraz jest „dobry". Liczy się, że go widzisz choć trochę, nawet jako niewyraźny zarys.</li><li>Pierwsze próby bywają wolne i trochę dziwne. To normalne. Oceń metodę dopiero po kilku podejściach.</li></ul>
+<div class="k">Czy to dla każdego?</div>
+<p>Nie. Niektórzy łatwo widzą obrazy w głowie, inni słabo albo wcale. Jeśli do Ciebie należy to drugie, to nie znaczy, że robisz coś źle ani że masz słabą pamięć. Wypróbuj wtedy wersję „na żywo": naprawdę przejdź po mieszkaniu i przy każdym miejscu głośno powiedz słowo, dotykając przedmiotu. Albo narysuj trasę na kartce. Jeśli nadal nie pasuje, wybierz inną metodę z tej listy.</p>
+</div></details>
+
+<details><summary><span class="n">6</span><b>Skojarzenia z podobnym brzmieniem</b></summary><div class="body">
+<span class="tag t-mid">Popularna metoda</span><span class="tag t-mid">Nie sprawdzałem tu źródeł</span>
+<p>Szukasz polskiego słowa, które brzmi podobnie do angielskiego, i robisz z nich obraz. Pomaga zapamiętać brzmienie na starcie.</p>
+<div class="k">Przykłady</div>
+<ul><li><b>heavy</b> (ciężki) brzmi jak „hewi" z „heavy metal".</li><li><b>wrench</b> (klucz) brzmi jak „rencz"; wyobraź sobie klucz, który „rwie" śruby.</li></ul>
+<p class="note">Uwaga: skojarzenie może podsunąć złą wymowę. Zawsze sprawdź słowo w nagraniu native speakera.</p>
+</div></details>
+
+<details><summary><span class="n">7</span><b>Ciekawość: pytaj „dlaczego?"</b></summary><div class="body">
+<span class="tag t-ok">Dobre dowody z laboratorium</span>
+<p>Kiedy naprawdę chcesz poznać odpowiedź, zapamiętujesz ją lepiej. Badanie z UC Davis (Gruber i in., 2014, Neuron) pokazało, że im większa ciekawość, tym lepiej uczestnicy pamiętali odpowiedzi, także po 24 godzinach. Zapamiętywali nawet nieistotne rzeczy, które widzieli w tym samym czasie (twarze). Ciekawość uruchamia układ nagrody i hipokamp.</p>
+<div class="k">Jak to wykorzystać</div>
+<ul><li>Zanim sprawdzisz słowo, zapytaj siebie: <i>„Jak to będzie po angielsku?"</i> i zgadnij.</li><li>Pytaj „dlaczego?": dlaczego „a bag", ale „bags"? Dlaczego „I'm", a nie „I am"?</li><li>Wybieraj słowa z własnego życia: pracy w ogrodzie, sklepu, rozmów z rodziną. To, co Cię interesuje, zostaje.</li><li>Oglądaj i słuchaj rzeczy, które Cię bawią (seriale, kanały), a nie tylko „obowiązkowe" lekcje.</li></ul>
+<p class="note">Ograniczenie: badanie było laboratoryjne, na pytaniach z wiedzy ogólnej, więc przeniesienie na słówka to rozsądny wniosek, a nie wynik wprost.</p>
+</div></details>
+
+<details><summary><span class="n">8</span><b>Zdania i historie zamiast pojedynczych słów</b></summary><div class="body">
+<span class="tag t-mid">Praktyka</span><span class="tag t-mid">Nie sprawdzałem tu badań</span>
+<p>Słowo w zdaniu i w historii łatwiej odzyskać z pamięci, bo ma kontekst. Dlatego karty w aplikacji mają zdania, a Opowieść pokazuje słówka w prawdziwej rozmowie.</p>
+<div class="k">W aplikacji</div>
+<p><a href="p-10L.html" target="_blank" rel="noopener">Opowieść z Angielskim</a> (trzy poziomy) i <a href="p-10K.html" target="_blank" rel="noopener">Podcast Gramatyczny</a>.</p>
+</div></details>
+
+<details><summary><span class="n">9</span><b>Mów na głos i powtarzaj za nagraniem</b></summary><div class="body">
+<span class="tag t-mid">Praktyka</span><span class="tag t-mid">Nie sprawdzałem tu badań</span>
+<p>Posłuchaj zdania, powiedz je zaraz po lektorze, w tym samym rytmie, a potem nagraj siebie i porównaj. Ćwiczy wymowę, rytm i płynność.</p>
+<div class="k">Jak</div>
+<ul><li>Najpierw wolno (🐢), potem normalnie.</li><li>Krótkie zdania, po 3–5 razy.</li><li>Porównaj swoje nagranie ze wzorem ze słownika lub Forvo.</li></ul>
+<div class="k">W aplikacji</div>
+<p><a href="p-10I.html" target="_blank" rel="noopener">Pisownia i Wymowa</a> i <a href="p-10E.html" target="_blank" rel="noopener">Dźwięki IPA</a>.</p>
+</div></details>
+
+<details><summary><span class="n">10</span><b>Czego nie robić: czytanie w kółko i zaznaczanie</b></summary><div class="body">
+<span class="tag t-lo">Niska użyteczność</span><span class="tag t-ok">Sprawdzone w źródle</span>
+<p>W przeglądzie Dunlosky'ego i współpracowników (2013) zaznaczanie i podkreślanie tekstu oraz wielokrotne czytanie tego samego dostały ocenę niskiej użyteczności. Autorzy piszą, że dają minimalne korzyści dla nauki i wyników. Streszczanie też trafiło do tej grupy. Dają wrażenie pracy, ale słabo wzmacniają pamięć. Zamiast wielokrotnego czytania autorzy sugerują przypominanie z opóźnieniem.</p>
+<div class="k">Zamiast tego</div>
+<ul><li>Nie czytaj w kółko jednego zdania ani tej samej listy słówek. Zakryj ją i spróbuj odtworzyć z pamięci.</li><li>Zamiast zaznaczać ważne słowa w tekście, powiedz zdanie własnymi słowami albo ułóż z tym słowem własne zdanie.</li><li>Wracaj do materiału po przerwie (jutro, za 3 dni), a nie pięć razy z rzędu w jeden wieczór.</li></ul>
+<div class="k">Uczciwa uwaga</div>
+<p>Opis, na którym się opieram, nie podaje wyjątków (np. czy zaznaczanie pomaga w jakichś szczególnych sytuacjach). Wiadomo tylko, że jako główna metoda nauki jest słabe. Kotarski w wywiadzie też mówi, że czytanie tekstu przed sprawdzianem w kółko jest mało skuteczne.</p>
+</div></details>
+
+<h2>🌊 Zanurzenie w języku: praktyczne tipy</h2>
+<p class="sub">Rzeczy, które robisz poza aplikacją, a które mocno wzmacniają naukę. To praktyczne wskazówki, nie streszczenia badań.</p>
+<details><summary><span class="n">11</span><b>Nazywaj rzeczy dookoła (na głos albo na kartce)</b></summary><div class="body">
+<span class="tag t-mid">Praktyka, nie sprawdzałem tu badań</span>
+<p>Siedzisz w fotelu? Rozejrzyj się i nazwij po angielsku wszystko, co widzisz: lampa, koc, okno, kubek. Na głos albo w głowie. Tam, gdzie zabraknie Ci słowa, zapisz po polsku „brakujące” rzeczy na kartce i dopiero potem sprawdź, jak się to mówi.</p><div class="k">Jak</div><ul><li>Dwie minuty dziennie, w różnych pokojach.</li><li>Lista brakujących słówek to Twoja własna, najtrafniejsza lista do nauki.</li><li>Potem ułóż z każdym słowem jedno krótkie zdanie.</li></ul><div class="k">W aplikacji</div><p>Gra „Nazwij rzeczy w pokoju” robi to samo ze zdjęciem mieszkania. Własne słówka dopisz w Treningu, w „Moje słówka”.</p>
+</div></details>
+
+<details><summary><span class="n">12</span><b>Zamień mowę codzienną na język docelowy</b></summary><div class="body">
+<span class="tag t-mid">Praktyka, nie sprawdzałem tu badań</span>
+<p>W ciągu dnia łap w głowie swoje zwykłe polskie zdania i próbuj je powiedzieć po angielsku: „Gdzie położyłem klucze?”, „Jestem głodny”, „Chodź, bo się spóźnimy”. To najlepsze ćwiczenie, bo uczy zdań, które naprawdę mówisz.</p><div class="k">Jak</div><ul><li>Pomysł: nagraj (za zgodą) swoją zwykłą rozmowę z kolegą i spisz z niej 5–10 swoich zdań. Spróbuj je przetłumaczyć i sprawdź, czego nie umiesz powiedzieć.</li><li>Nie szukaj idealnego zdania. Lepsze proste i poprawne niż skomplikowane i nieznane.</li></ul><div class="k">W aplikacji</div><p>Ćwiczenie „Napisz zdanie” i gra „Sytuacje” (w przygotowaniu) ćwiczą dokładnie to.</p>
+</div></details>
+
+<details><summary><span class="n">13</span><b>Zmień język w telefonie i w aplikacjach</b></summary><div class="body">
+<span class="tag t-mid">Praktyka, nie sprawdzałem tu badań</span>
+<p>Przełącz telefon, ulubione aplikacje albo media społecznościowe na język, którego się uczysz. Przyciski i komunikaty, które widzisz codziennie, powtarzają się same, bez dodatkowego czasu.</p><div class="k">Jak</div><ul><li>Zacznij od jednej aplikacji, którą dobrze znasz i wiesz, gdzie co jest.</li><li>Ustaw sobie, że wiesz, jak wrócić do polskiego w ustawieniach, zanim zmienisz.</li><li>Dopiero po kilku tygodniach zmień cały telefon.</li></ul>
+</div></details>
+
+<details><summary><span class="n">14</span><b>Seriale i filmy: jak to robić, żeby naprawdę działało</b></summary><div class="body">
+<span class="tag t-mid">Praktyka, nie sprawdzałem tu badań</span>
+<p>Oglądanie serialu po angielsku z polskimi napisami to w praktyce czytanie po polsku. Oko idzie na napisy, a ucho odpuszcza. Żeby uczyć się języka, trzeba słuchać.</p><div class="k">Jak</div><ul><li><b>Krok 1:</b> wybierz serial lub film, który już znasz po polsku. Fabuła jest znana, więc łatwiej zrozumieć, co się mówi.</li><li><b>Krok 2:</b> oglądaj z angielskimi napisami, nie z polskimi. Słyszysz słowo i widzisz je napisane.</li><li><b>Krok 3:</b> gdy poczujesz się pewniej, oglądaj bez napisów albo tylko z napisami w trudnych miejscach.</li><li>Oglądaj kawałkami po 10–20 minut. Zatrzymaj, gdy usłyszysz zdanie, które chcesz zapamiętać. Powtórz je na głos, w tym samym rytmie.</li><li>Nie rozumiesz wszystkiego, i to jest normalne. Liczy się, że łapiesz sens, a nie każde słowo.</li><li>Wybierz coś lekkiego z prostym, codziennym językiem (sitcom, serial rodzinny), nie kryminał z wojskowym żargonem.</li></ul>
+</div></details>
+
+<details><summary><span class="n">15</span><b>Czytanie książek po angielsku bez zniechęcenia</b></summary><div class="body">
+<span class="tag t-mid">Praktyka, nie sprawdzałem tu badań</span>
+<p>Nie musisz rozumieć każdego słowa. Jeśli zatrzymujesz się przy każdym nieznanym słowie, czytanie szybko męczy i zniechęca.</p><div class="k">Jak</div><ul><li>Wybierz książkę <b>o jeden poziom łatwiejszą</b>, niż myślisz, że potrzebujesz. Dobre są wersje uproszczone dla uczących się (graded readers) lub książki dla dzieci i młodzieży.</li><li>Orientacyjna zasada: jeśli na stronie nieznanych słów jest tyle, że tracisz sens, książka jest za trudna. Weź łatwiejszą.</li><li>Czytaj fragmentami, 10–15 minut dziennie. Regularnie, nie maratonami.</li><li>Pierwsze czytanie: nie sprawdzaj nic, łap sens. Przy kolejnym fragmencie zaznacz tylko 3–5 słów, które powtarzają się najczęściej, i sprawdź je.</li><li>Na początek dobre są krótkie opowiadania, dialogi i książki przygodowe z prostą fabułą. Dialogi uczą mowy potocznej.</li><li>Książka, która Cię nudzi, nie działa. Zmień ją bez wyrzutów sumienia.</li></ul>
+</div></details>
+
+<details><summary><span class="n">16</span><b>Słuchaj, nawet gdy nie rozumiesz wszystkiego</b></summary><div class="body">
+<span class="tag t-mid">Praktyka, nie sprawdzałem tu badań</span>
+<p>Podcasty, piosenki i audiobooki w tle oswajają ucho z rytmem i melodią języka. Efekt jest większy, gdy czasem słuchasz uważnie: jedno krótkie nagranie kilka razy, z transkrypcją.</p><div class="k">Jak</div><ul><li>Codzienne dojazdy i spacery to dobry czas na słuchanie.</li><li>Raz na jakiś czas weź jedno krótkie nagranie (2–3 minuty), posłuchaj bez tekstu, potem z tekstem, potem znowu bez.</li></ul>
+</div></details>
+
+<details><summary><span class="n">17</span><b>Rozmawiaj, nawet do siebie</b></summary><div class="body">
+<span class="tag t-mid">Praktyka, nie sprawdzałem tu badań</span>
+<p>Mówienie ćwiczysz mówiąc. Opowiedz na głos, co dziś robiłeś, albo komentuj to, co robisz („Teraz nalewam kawę”). Brak rozmówcy nie jest przeszkodą.</p><div class="k">Jak</div><ul><li>Dwie minuty dziennie.</li><li>Nagraj się raz w tygodniu i posłuchaj po miesiącu: usłyszysz postęp.</li><li>Przy pracy w sklepie: przećwicz po angielsku to, co mówisz klientom, np. „Czy mogę w czymś pomóc?”.</li></ul>
+</div></details>
+
+<details><summary><span class="n">18</span><b>Błędy są częścią nauki</b></summary><div class="body">
+<span class="tag t-mid">Praktyka, nie sprawdzałem tu badań</span>
+<p>Mózg zapamiętuje lepiej to, co próbował przypomnieć, nawet jeśli odpowiedź była błędna. Nie czekaj, aż będziesz mówić doskonale. Mów od razu, popełniaj błędy i poprawiaj je.</p>
+</div></details>
+
+<details><summary><span class="n">19</span><b>Zmieniaj miejsca i pory nauki</b></summary><div class="body">
+<span class="tag t-mid">Praktyka, nie sprawdzałem tu badań</span>
+<p>Ucz się raz w kuchni, raz w fotelu, raz w tramwaju, raz rano, raz wieczorem. Słówka łączą się wtedy z wieloma sytuacjami, a nie z jednym biurkiem.</p><div class="k">Uwaga</div><p>Dowody na ten efekt są niejednoznaczne, więc traktuj to jako tani eksperyment, a nie pewnik. Nie szkodzi, a urozmaica naukę.</p>
+</div></details>
+
+<details><summary><span class="n">20</span><b>Ucz się też w hałasie, nie tylko w ciszy</b></summary><div class="body">
+<span class="tag t-mid">Praktyka, nie sprawdzałem tu badań</span>
+<p>Języka będziesz używać w warunkach nieidealnych: w gwarze, na ulicy, przy kilku osobach naraz, z różnymi akcentami. Dlatego warto ćwiczyć słuchanie z zakłóceniami, zaczynając od pojedynczych słów, potem zdań, potem dialogów.</p><div class="k">W aplikacji</div><p>Gra „Hałas” ma trzy poziomy zakłóceń, kilka rodzajów hałasu i różne akcenty.</p>
+</div></details>
+
+<details><summary><span class="n">21</span><b>Ten sam temat pod różnymi kątami</b></summary><div class="body">
+<span class="tag t-mid">Praktyka, nie sprawdzałem tu badań</span>
+<p>Zamiast powtarzać to samo ćwiczenie, wracaj do tematu na różne sposoby. Dzisiaj fiszki, jutro krótkie zdanie napisane od siebie, pojutrze gra, potem dialog w sklepie albo rozpoznawanie w hałasie.</p><div class="k">Przykład: słowo „kettle” (czajnik)</div><ul><li>Fiszka z wymową.</li><li>Zdanie: „Put the kettle on.”</li><li>Nazwanie czajnika w kuchni na głos.</li><li>Test pisowni następnego dnia.</li><li>Scenka: prosisz kogoś o czajnik.</li></ul><p>Jedno słowo trafia do pamięci kilkoma drogami, a nie jedną wydeptaną ścieżką. To praktyczna wskazówka, nie streszczenie badania.</p>
+</div></details>
+
+<details><summary><span class="n">22</span><b>Notatki po swojemu, nie przepisywane</b></summary><div class="body">
+<span class="tag t-mid">Praktyka, nie sprawdzałem tu badań</span>
+<p>Ucząc się części ciała, narysuj człowieka i sam podpisz słówka. Używaj strzałek, gwiazdek, kolorów i własnych wzorów. Rób to po swojemu, na własnych zasadach. Nie kopiuj 1:1 z aplikacji ani z książki. Im więcej wysiłku i własnych pomysłów włożysz, tym łatwiej zapamiętasz.</p><div class="k">Jak</div><ul><li>Rysunek lub mapa myśli zamiast listy.</li><li>Strzałki od słówka do obrazka, gwiazdka przy tym, co Ci ucieka.</li><li>Własne kolory i znaczki, np. czerwony = trudne.</li></ul>
+</div></details>
+
+<details><summary><span class="n">23</span><b>Łącz słówka z własnym życiem</b></summary><div class="body">
+<span class="tag t-mid">Praktyka, nie sprawdzałem tu badań</span>
+<p>Uczysz się słówek z reklamacji? Przypomnij sobie sytuację ze sklepu, kiedy chciałeś oddać buty, a pani nie chciała ich przyjąć. Zastanów się, jak byś powiedział, że chcesz zwrot pieniędzy, i zbuduj z tego własne zdania.</p><div class="k">Przykład po angielsku</div><ul><li>I'd like to return these shoes.</li><li>Can I get a refund?</li><li>I have the receipt.</li><li>They're too small. Can I exchange them for another size?</li><li>Could I speak to the manager?</li></ul><div class="k">Przykład po hiszpańsku</div><ul><li>Quiero devolver estos zapatos.</li><li>¿Me pueden devolver el dinero?</li><li>Tengo el ticket.</li></ul><p>Najlepiej zapisz zdania z TWOJEJ prawdziwej sytuacji, a nie z podręcznika.</p>
+</div></details>
+
+<details><summary><span class="n">24</span><b>Emocje i śmieszne wspomnienia pomagają pamiętać</b></summary><div class="body">
+<span class="tag t-mid">Praktyka, nie sprawdzałem tu badań</span>
+<p>Często zapamiętujemy to, co wiąże się z mocną emocją: wstydem, śmiechem, zaskoczeniem. Możesz to wykorzystać, tworząc dziwne, zabawne albo wręcz absurdalne skojarzenia z trudnym słowem. Jedno zdanie, które Cię kiedyś zawstydziło albo rozśmieszyło, zostaje na lata.</p><div class="k">W aplikacji</div><p>Gra „Historyjki” zamienia trudne słowa w dziwne obrazy, a przy długich słówkach na kartach możesz włączyć „💡 Jak zapamiętać”.</p>
+</div></details>
+
+<details><summary><span class="n">25</span><b>Długie słowa: podziel na kawałki i połącz</b></summary><div class="body">
+<span class="tag t-mid">Praktyka, nie sprawdzałem tu badań</span>
+<p>Długie słowo podziel na krótkie kawałki. Do każdego kawałka znajdź polskie słowo albo obraz, który brzmi podobnie. Potem połącz obrazy w jedną scenkę z Tobą w roli głównej. To starsza, znana technika skojarzeń; tu opisuję ją jako praktykę.</p><div class="k">Przykład</div><p>confident = KON-fi-dent: koń siedzi spokojnie na fotelu u dentysty i wcale się nie boi. Pewny siebie.</p>
+</div></details>
+
+<details><summary><span class="n">26</span><b>Notatki: nie słowo w słowo, a potem uzupełnij</b></summary><div class="body">
+<span class="tag t-mid">Praktyka, nie sprawdzałem tu badań</span>
+<p>Notuj kluczowe rzeczy własnymi słowami, zamiast przepisywać wszystko. Po zajęciach wróć do notatek, gdy temat jest jeszcze świeży, i uzupełnij braki.</p><div class="k">Metoda Cornella</div><p>Kartkę dziel na trzy części. Po prawej szeroka część na notatki z zajęć. Po lewej wąska kolumna na hasła i pytania, które dopisujesz po zajęciach. Na dole pasek na krótkie podsumowanie własnymi słowami. Potem zasłaniasz prawą stronę i odpowiadasz na pytania z lewej, co jest powtórką z przypominaniem.</p><div class="k">Przykład</div><p>Prawa: „present perfect: have + 3. forma, łączy przeszłość z teraźniejszością”. Lewa: „Kiedy present perfect?”. Dół: „Używam go, gdy skutek jest ważny teraz”.</p>
+</div></details>
+
+<h2>🌱 Zanurzenie i dorosły uczeń</h2>
+<p class="sub">Najpierw wyjaśnienie pojęć, potem pomysły na lekkie zanurzenie w codzienności, na końcu o tym, czym dorosły różni się od dziecka.</p>
+<details><summary><span class="n">27</span><b>Imersja, submersja i „częściowe zanurzenie”</b></summary><div class="body">
+<span class="tag t-ok">Sprawdzone w źródle</span>
+<p>W programach szkolnych <b>imersja</b> to nauka przedmiotów w języku docelowym, z pomocą języka ojczystego. <b>Submersja</b> to „utonąć albo popłynąć”: wszystko w nowym języku, bez wsparcia. <b>Częściowa imersja</b> w szkole to podział czasu mniej więcej po połowie między oba języki.</p><p class="note">Uwaga: czytałem, że w programach szkolnych częściowa imersja bywa <b>mniej</b> skuteczna niż pełna, a nie bardziej. Źródło (Wikipedia) samo zaznacza, że część tych twierdzeń jest słabo potwierdzona. Nie mam więc dowodu, że „częściowe zanurzenie jest skuteczniejsze”.</p><div class="k">Co z tego dla Ciebie</div><p>Ty nie jesteś w szkole z programem imersyjnym, więc nie ma sensu rzucać się na głęboką wodę. Sensowne jest świadome, kontrolowane zanurzanie w małych dawkach, z możliwością cofnięcia się do polskiego, gdy się zgubisz. Tak ułożone są poniższe pomysły.</p>
+</div></details>
+
+<details><summary><span class="n">28</span><b>Lekkie zanurzenie: pomysły na co dzień</b></summary><div class="body">
+<span class="tag t-mid">Praktyka, nie sprawdzałem tu badań</span>
+<p>Zasada: język obcy w rzeczach, które i tak robisz, w małej dawce, z zachowaną możliwością zerknięcia na polski.</p><ul><li><b>Zakupy i lista:</b> pisz listę zakupów po angielsku albo hiszpańsku. W sklepie czytaj nazwy produktów w obcym języku.</li><li><b>Praca w sklepie:</b> w głowie nazywaj towary i czynności, które masz przed oczami, po angielsku, czasem po hiszpańsku. Zapisz 5 słów dziennie z tego, czego zabrakło.</li><li><b>Wyszukiwarka i mapy:</b> wpisuj część zapytań po angielsku. Ustaw w Google Maps lub nawigacji język obcy.</li><li><b>Asystent głosowy:</b> daj mu komendy po angielsku („set a timer for ten minutes”).</li><li><b>Muzyka:</b> raz dziennie jedna piosenka z tekstem na ekranie. Wybierz jedną linijkę i wyśpiewaj ją na głos.</li><li><b>Podcast w dojazdach:</b> 10 minut dla początkujących, wolniejsze tempo. Nie musisz rozumieć wszystkiego.</li><li><b>Gry i aplikacje:</b> przestaw język w grze, którą znasz na pamięć. Wiesz, co się dzieje, więc łatwiej zgadywać słowa.</li><li><b>Przepisy i filmy instruktażowe:</b> obejrzyj coś, co już umiesz zrobić (np. praca w ogrodzie, gotowanie), ale po angielsku, z napisami.</li><li><b>Social media:</b> obserwuj 3–5 kont w obcym języku na tematy, które Cię interesują.</li><li><b>Dziennik:</b> jedno zdanie dziennie o dniu. Nie musi być poprawne.</li><li><b>Pory dnia:</b> „godzina angielska”, na przykład przy kawie rano, kiedy w głowie i w mowie próbujesz używać tylko obcego języka.</li></ul><div class="k">Jak nie przesadzić</div><p>Jeśli po 10 minutach czujesz zmęczenie albo frustrację, przełącz się na polski. Lepiej krócej i codziennie niż długo i raz.</p>
+</div></details>
+
+<details><summary><span class="n">29</span><b>Dorosły uczy się inaczej niż dziecko</b></summary><div class="body">
+<span class="tag t-ok">Sprawdzone w źródle</span>
+<p>Z omówienia artykułu przeglądowego (Marinova-Todd i in., 2000): starsi uczniowie są zwykle <b>szybsi i sprawniejsi na początku nauki</b>, a dzieci uczą się „wolno i z wysiłkiem”. Wiek ma znaczenie głównie przez czynniki takie jak motywacja, czas, wsparcie i otoczenie, a nie przez to, że dorosły „już nie potrafi”. Autorzy nazywają przekonanie, że młodszy zawsze lepszy, nieporozumieniem.</p><div class="k">Co robić jako dorosły</div><ul><li><b>Ucz się świadomie.</b> Zwracaj uwagę na formę: dlaczego tu jest „have”, a nie „has”. Dorosły może to wykorzystać, dziecko uczy się głównie z kontaktu.</li><li><b>Porównuj z polskim.</b> Szukaj, co jest podobne, a co inne, i zapisuj te różnice.</li><li><b>Ustaw cel i plan.</b> Mały cel na tydzień (np. 30 słów i 3 rozmowy), zamiast „chcę znać język”.</li><li><b>Wykorzystaj to, co wiesz o życiu.</b> Łącz słowa z własnymi doświadczeniami i pracą (metoda 23).</li><li><b>Zadbaj o wymowę osobno.</b> To miejsce, gdzie dorośli częściej potrzebują dodatkowego treningu: słuchaj, nagrywaj się, porównuj.</li><li><b>Nie wstydź się błędów.</b> Lęk i brak pewności siebie wg tego przeglądu wiążą się z wynikami mocniej niż sam wiek.</li></ul><p class="note">Źródło mówi też, że wielu dorosłych nie osiąga wysokiego poziomu głównie dlatego, że brakuje im czasu, energii i wsparcia. Czyli ważne jest ułożenie nauki tak, żeby się dała zmieścić w życiu (10–20 minut dziennie).</p>
+</div></details>
+
+<h2>👥 Uczenie kogoś i uczenie się razem</h2>
+<p class="sub">Najlepiej utrwala się to, co potrafisz wytłumaczyć i użyć w rozmowie.</p>
+<details><summary><span class="n">30</span><b>Ucz kogoś (albo udawaj, że uczysz)</b></summary><div class="body">
+<span class="tag t-ok">Częściowo sprawdzone</span>
+<p>Wytłumacz słówko, regułę albo zdanie drugiej osobie, własnymi słowami i po angielsku, jeśli potrafisz. Gdy nie ma kogo uczyć, tłumacz „wyobrażonemu uczniowi” na głos albo nagraj krótki filmik z lekcją.</p><div class="k">Co mówią badania</div><p>Streszczenie pracy magisterskiej (UCSB, nad tym samym tematem co prace Fiorelli i Mayera): sam fakt, że uczysz się z myślą, że będziesz uczyć, poprawiał wynik od razu. <b>Prawdziwe uczenie kogoś</b> dawało lepszy wynik po tygodniu. Pamiętaj, że to jedno małe badanie nauk, nie o języku. Mam tylko jego abstrakt.</p><div class="k">Jak</div><ul><li>Wybierz 3 słówka lub jedną regułę z dzisiaj.</li><li>Powiedz je tak, jakbyś tłumaczył 10-letniemu dziecku: co znaczy, jak się wymawia, w jakim zdaniu użyjesz.</li><li>Jeśli się zacinasz, to dokładnie tu masz lukę. Wróć do karty i uzupełnij.</li></ul>
+</div></details>
+
+<details><summary><span class="n">31</span><b>Ucz się z kimś: rozmowy w domu</b></summary><div class="body">
+<span class="tag t-mid">Praktyka, nie sprawdzałem tu badań</span>
+<p>Jeśli mieszkasz z osobą, która też się uczy (żona, dziecko, znajomy), ustalcie małe rytuały:</p><ul><li><b>Pytanie dnia:</b> każdy zadaje drugiemu jedno pytanie po angielsku i odpowiada pełnym zdaniem.</li><li><b>Kwadrans po angielsku:</b> przy kolacji albo spacerze. Jak zabraknie słowa, mówisz „how do you say…?” i pytasz drugiego.</li><li><b>Wzajemne odpytywanie:</b> pokazujecie sobie kartki i sprawdzacie wymowę.</li><li><b>Nauczyciel dnia:</b> raz Ty uczysz trzech słówek, raz druga osoba.</li><li><b>Wspólne sytuacje:</b> odegrajcie dialog w sklepie, w restauracji, u lekarza.</li></ul><p class="note">Uwaga: jeśli jedno z Was jest dużo lepsze, nie poprawiajcie się przy każdym błędzie. Dwa poprawki na rozmowę wystarczą, żeby nie odbierać chęci.</p>
+</div></details>
+
+<details><summary><span class="n">32</span><b>Mieszaj ćwiczenia zamiast robić długo jedno</b></summary><div class="body">
+<span class="tag t-ok">Częściowo sprawdzone</span>
+<p>W przeglądzie Dunlosky’ego i in. (2013) ćwiczenie z <b>przeplataniem</b>, czyli mieszaniem różnych typów zadań, oceniono jako umiarkowanie przydatne, podobnie jak samodzielne tłumaczenie sobie, dlaczego coś jest tak, a nie inaczej (self-explanation). Wyżej ocenione były testowanie się i rozłożone powtórki.</p><div class="k">W aplikacji</div><p>Do tego służy tryb „Sesja”, który układa krótkie ćwiczenia różnego typu (karta, quiz, słuchanie, zdanie z luką, gramatyka) w jedną całość na 5–20 minut.</p>
+</div></details>
+
+<h2>🧭 Którą metodę do czego?</h2>
+<p class="sub">Praktyczne podpowiedzi, nie wyniki badań. Żadna metoda nie jest dla każdego i do wszystkiego. Wypróbuj, zobacz, co u Ciebie działa, i zmieniaj.</p>
+<div class="tbl"><b>Części ciała, przedmioty, jedzenie</b><span>Rzeczy, które da się zobaczyć: pałac pamięci (5), nazywanie rzeczy dookoła (11), własna notatka z rysunkiem (22).</span><b>Słowa abstrakcyjne (uczucia, czasowniki)</b><span>Skojarzenia z podobnym brzmieniem (6), zdania i historie (8), własne życie (23).</span><b>Długie słowa</b><span>Dzielenie na kawałki (25) i śmieszna scenka (24).</span><b>Wymowa</b><span>Mów na głos i powtarzaj za nagraniem (9), słuchaj w hałasie (20).</span><b>Gramatyka</b><span>Zdania i historie (8), ten sam temat pod różnymi kątami (21), notatki Cornella (26).</span><b>Długoterminowa pamięć</b><span>Powtórki rozłożone w czasie (1) i testowanie się (2) przy każdej metodzie.</span></div>
+<p class="note">Nie wiem z badań, która metoda wygrywa przy której kategorii. To moje praktyczne dopasowanie. Najlepszy test: weź 10 słówek, połowę ucz jedną metodą, połowę drugą, a po tygodniu sprawdź, które lepiej pamiętasz.</p>
+<p class="sub">Numery w nawiasach to numery metod z tej strony.</p>
+<h2>Prosty plan na tydzień</h2>
+<div class="tbl"><b>Pon</b><span>10 nowych słówek z jednej kategorii. Karty, słuchanie, powtarzanie na głos.</span><b>Wt</b><span>Kartkówka z pisowni tych słówek.</span><b>Czw</b><span>Miks gier z tej kategorii.</span><b>Sob</b><span>Szyk zdania i Opowieść na jednym poziomie.</span><b>Nd</b><span>Pisownia i Wymowa: nagraj się i porównaj ze wzorem.</span></div>
+<p class="sub">10–20 minut dziennie lepsze niż 2 godziny raz w tygodniu.</p>
+
+<h2>Źródła</h2>
+<ul class="src">
+<li><a href="https://alexandria.ucsb.edu/lib/ark:/48907/f3ms3qvb" target="_blank" rel="noopener">The Cognitive Benefits of Learning by Teaching and Teaching Expectancy (UCSB, abstrakt pracy)</a></li>
+<li><a href="https://www.unb.ca/fredericton/cetl/services/teaching-tips/instructional-methods/effective-learning-techniques.html" target="_blank" rel="noopener">Omówienie Dunlosky i in. (2013): oceny przydatności technik (UNB)</a></li>
+<li><a href="https://web.pdx.edu/~jkh/Marinova%20Todd%20et%20al%202000.html" target="_blank" rel="noopener">Marinova-Todd, Marshall, Snow (2000), Three misconceptions about age and L2 learning</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Language_immersion" target="_blank" rel="noopener">Language immersion (Wikipedia), definicje imersji i submersji</a></li>
+<li><a href="https://www.psychologicalscience.org/news/releases/which-study-strategies-make-the-grade.html" target="_blank" rel="noopener">Dunlosky i in. (2013), Improving students' learning with effective learning techniques, omówienie APS</a></li>
+<li><a href="https://www.nature.com/articles/s44159-022-00089-1" target="_blank" rel="noopener">Nature Reviews Psychology (2022): przegląd o rozłożonym uczeniu i przypominaniu</a></li>
+<li><a href="https://www.ucl.ac.uk/news/2017/mar/most-effective-vocabulary-learning-technique-revealed" target="_blank" rel="noopener">UCL (2017): najskuteczniejsza technika nauki słownictwa (Memrise, Radboud University)</a></li>
+<li><a href="https://www.psypost.org/curiosity-helps-learning-memory-study-finds/" target="_blank" rel="noopener">Gruber i in. (2014), Neuron, ciekawość a pamięć, omówienie PsyPost</a></li>
+<li><a href="https://rozrywka.spidersweb.pl/wlam-sie-do-mozgu-kotarski-wywiad" target="_blank" rel="noopener">Wywiad z Radkiem Kotarskim o książce „Włam się do mózgu" (Spider's Web)</a></li>
+</ul>
+<p class="sub">Streszczenia powyżej opieram na tych opisach, a nie na pełnych tekstach badań (część artykułów była zablokowana). Metody 6, 8, 9 oraz 11–26 i 28, 31 oraz sekcje „Jak się nastawić", „Czy to dla każdego?" oraz „Którą metodę do czego?" to praktyka, której tu nie sprawdzałem w badaniach.</p>
+</main>
+<style id="fb26css">
+#fb26b{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(86px + env(safe-area-inset-bottom,0px));z-index:1000;width:50px;height:50px;border-radius:50%;border:0;background:#f2b705;color:#222;font-size:24px;box-shadow:0 8px 18px -6px rgba(0,0,0,.45);cursor:pointer;display:flex;align-items:center;justify-content:center}
+#fb26b b{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;border-radius:10px;background:#d33;color:#fff;font:700 12px/20px system-ui;text-align:center;padding:0 4px}
+#fb26{position:fixed;inset:0;z-index:1100;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}
+#fb26[hidden]{display:none}
+#fb26 .fs{width:min(560px,100%);max-height:92vh;overflow:auto;background:var(--card,#fff);color:var(--fg,#1b1f1c);border-radius:24px 24px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom,0px));font:15px/1.4 system-ui,sans-serif;box-sizing:border-box}
+#fb26 h3{margin:0 0 6px;font-size:20px}#fb26 small,#fb26 .fm{color:var(--mut,#667)}
+#fb26 .fw{font-size:13px;background:rgba(127,127,127,.12);border-radius:12px;padding:8px 10px;margin:8px 0;word-break:break-word}
+#fb26 .fk{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#fb26 .fk button{padding:9px 12px;border-radius:20px;border:2px solid var(--line,#ccd);background:transparent;color:inherit;font:600 14px system-ui;cursor:pointer}
+#fb26 .fk button.on{border-color:#f2b705;background:rgba(242,183,5,.22)}
+#fb26 textarea,#fb26 input[type=text]{width:100%;box-sizing:border-box;border-radius:14px;border:2px solid var(--line,#ccd);background:var(--bg,#fff);color:inherit;font:16px system-ui;padding:12px}
+#fb26 textarea{min-height:96px;resize:vertical}
+#fb26 .fb{display:block;width:100%;margin:8px 0 0;padding:13px;border-radius:14px;border:0;background:#2e8b4a;color:#fff;font:700 16px system-ui;cursor:pointer;text-align:center;text-decoration:none;box-sizing:border-box}
+#fb26 .fb.sec{background:transparent;color:inherit;border:2px solid var(--line,#ccd)}
+#fb26 .fl{margin:10px 0 0;padding:0;list-style:none}#fb26 .fl li{padding:8px 10px;border-radius:12px;background:rgba(127,127,127,.1);margin:6px 0;font-size:14px;display:flex;gap:8px;align-items:flex-start}#fb26 .fl li span{flex:1;min-width:0;word-break:break-word}#fb26 .fl button{border:0;background:none;font-size:16px;cursor:pointer;color:inherit}
+#fb26 .fx{float:right;border:0;background:none;font-size:24px;color:inherit;cursor:pointer}
+#fb26 pre{white-space:pre-wrap;word-break:break-word;font:12.5px/1.4 ui-monospace,monospace;background:rgba(127,127,127,.12);border-radius:12px;padding:10px;max-height:40vh;overflow:auto;margin:8px 0}
+#fb26t{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(150px + env(safe-area-inset-bottom,0px));z-index:1200;background:#222;color:#fff;padding:10px 16px;border-radius:14px;font:14px system-ui;max-width:86vw}
+</style>
+<script id="fb26js">(function(){
+var HUB="index.html",K="dzfb26",NK="dzfb26name",isHub=!!document.getElementById("opt"),last="",kind="bug",root=null,btn=null;
+var KD={bug:"🐞 Błąd",look:"🎨 Wygląd",lang:"🔊 Tłumaczenie / wymowa",idea:"💡 Pomysł",unclear:"😕 Niejasne"};
+function ld(){try{return JSON.parse(localStorage.getItem(K)||"[]")}catch(e){return[]}}
+function sv(a){try{localStorage.setItem(K,JSON.stringify(a))}catch(e){}}
+function nm(){try{var n=localStorage.getItem(NK);if(n)return n;var p=JSON.parse(localStorage.getItem("dz26prof")||"null");return p&&p.name||""}catch(e){return""}}
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function tx(el,n){return((el.getAttribute&&el.getAttribute("aria-label"))||el.textContent||"").replace(/\s+/g," ").trim().slice(0,n||60)}
+document.addEventListener("click",function(e){var t=e.target;if(!t.closest||t.closest("#fb26,#fb26b"))return;var c=t.closest("button,a,[role=button],.tile,.flip,.pc,.fc,input,label,summary,li,h1,h2,h3,p")||t,card=t.closest(".cw,.wg,.lr"),s=tx(c);if(card&&card!==c)s+=" (karta: "+tx(card,40)+")";last=s},true);
+function vis(el){return el&&el.offsetParent!==null}
+function ctx(){var p=[document.title.replace(/ – karty do nauki/,"").replace(/^Drzewko angielsko-hiszpańskie$/,"Menu główne")],seen={};
+ ["#cat h1","#cat h2","#ppn .vname b","#ppn .vh b","#ppn h2","main h1","h1"].forEach(function(q){var e=document.querySelector(q);if(vis(e)){var t=tx(e,50);if(t&&!seen[t]&&p.indexOf(t)<0){seen[t]=1;p.push(t)}}});
+ var h=(location.hash||"").replace("#","").split("-").filter(function(x){return/^(en|es|de)$/.test(x)});if(h.length)p.push("języki: "+h.join("+"));
+ if(vis(document.getElementById("lw")))p.push("widok: lista");
+ return p.join(" › ")}
+function toast(t){var o=document.getElementById("fb26t");if(o)o.remove();o=document.createElement("div");o.id="fb26t";o.textContent=t;document.body.appendChild(o);setTimeout(function(){o.remove()},3200)}
+function pg(){var t=document.title.replace(/ – karty do nauki/,"");return isHub?"Menu główne":t}
+function rid(){return Math.random().toString(16).slice(2,10)}
+function hex(s){var b=new TextEncoder().encode(s),o="";for(var i=0;i<b.length;i++)o+=("0"+b[i].toString(16)).slice(-2);return o}
+function unhex(h){var b=new Uint8Array(h.length/2);for(var i=0;i<b.length;i++)b[i]=parseInt(h.substr(i*2,2),16);return new TextDecoder().decode(b)}
+function pack(a){var out=[],i,tok;for(i=0;i<a.length;i++){var t=out.concat([a[i]]);tok=hex(JSON.stringify(t.map(function(n){return[n.id,n.t,n.who,n.page,n.where,n.el,n.kind,n.text]})));if(tok.length>7000&&out.length)break;out=t}return{n:out,tok:hex(JSON.stringify(out.map(function(n){return[n.id,n.t,n.who,n.page,n.where,n.el,n.kind,n.text]})))}}
+function importHash(){var m=/(?:^|[#-])fbx([0-9a-f]+)/.exec(location.hash||"");if(!m)return;try{var arr=JSON.parse(unhex(m[1])),a=ld(),have={};a.forEach(function(x){have[x.id]=1});var n=0;arr.forEach(function(r){if(have[r[0]])return;a.push({id:r[0],t:r[1],who:r[2],page:r[3],where:r[4],el:r[5],kind:r[6],text:r[7],sent:0,from:1});n++});sv(a);if(n)toast("📝 Odebrano "+n+" uwag ze strony, na której byłeś/aś");try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}refresh()}catch(e){}}
+function rep(a,title){var g={},who={};a.forEach(function(n){var k=(n.page||"?")+" › "+((n.where||"").split(" › ").slice(1,3).join(" › ")||"");(g[k]=g[k]||[]).push(n);who[n.who||"?"]=1});var ks=Object.keys(g).sort(),o="RAPORT UWAG – Drzewo Słów"+(title?" ("+title+")":"")+"\nWygenerowano: "+new Date().toLocaleString("pl-PL")+" · uwag: "+a.length+" · osoby: "+Object.keys(who).join(", ")+"\n",i=0;
+ ks.forEach(function(k){o+="\n=== "+k.replace(/ › $/,"")+" ("+g[k].length+") ===\n";g[k].sort(function(x,y){return x.t-y.t}).forEach(function(n){i++;o+=i+". ["+(KD[n.kind]||n.kind)+"] "+(n.who||"?")+", "+new Date(n.t).toLocaleString("pl-PL",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})+"\n   Gdzie: "+(n.where||"")+"\n   Element: "+(n.el||"–")+"\n   Treść: "+n.text.replace(/\n/g,"\n          ")+"\n"})});if(window.MS26)try{o+="\n"+window.MS26.summary()}catch(e){}return o}
+function copy(t,ok){try{navigator.clipboard.writeText(t).then(function(){toast(ok||"Skopiowano")},function(){toast("Nie udało się skopiować. Zaznacz tekst ręcznie.")})}catch(e){toast("Nie udało się skopiować. Zaznacz tekst ręcznie.")}}
+function dl(t,name){try{claude.use("downloads").then(function(d){if(!d)throw 0;return d.save({filename:name,data:t})}).then(function(){toast("✅ Plik zapisany")},function(){copy(t,"Zapis pliku niedostępny – skopiowano tekst")})}catch(e){copy(t,"Zapis pliku niedostępny – skopiowano tekst")}}
+var DBH=null;function cloud(){if(DBH)return Promise.resolve(DBH);if(!window.claude||!claude.use)return Promise.resolve(null);return claude.use("db").then(function(d){DBH=d;return d}).catch(function(){return null})}
+function sendAll(){var a=ld().filter(function(n){return!n.dbsent});if(!a.length){toast("Wszystko już wysłane");return}cloud().then(function(db){if(!db)throw 0;return Promise.all(a.map(function(n){return db.collection("feedback").doc(n.id).set({id:n.id,t:n.t,who:n.who,page:n.page,where:n.where,el:n.el,kind:n.kind,text:n.text})}))}).then(function(){var all=ld();all.forEach(function(n){n.dbsent=1});sv(all);toast("📤 Wysłano "+a.length+" uwag do autora");refresh()},function(){toast("Nie mogę wysłać (brak dostępu do chmury). Użyj „Skopiuj raport” i wyślij go wiadomością.")})}
+function allCloud(){return cloud().then(function(db){if(!db)throw 0;return db.collection("feedback").get()}).then(function(q){return q.docs.map(function(x){return x.data()})})}
+function build(){if(root)return;root=document.createElement("div");root.id="fb26";root.hidden=true;root.innerHTML='<div class="fs"></div>';document.body.appendChild(root);root.addEventListener("click",function(e){if(e.target===root)close()})}
+function close(){root.hidden=true}
+function open(){build();var a=ld(),mine=a.filter(function(n){return!n.from}),w=ctx(),h="";
+ h+='<button class="fx" data-a="x" aria-label="Zamknij">✕</button><h3>📝 Dodaj uwagę</h3><small>Napisz, co jest nie tak albo co poprawić. Zapamiętam, gdzie jesteś.</small>';
+ h+='<div class="fw"><b>Gdzie:</b> '+esc(w)+'<br><b>Ostatnio dotknięto:</b> '+esc(last||"–")+'</div>';
+ h+='<div class="fk">'+Object.keys(KD).map(function(k){return'<button data-k="'+k+'" class="'+(k===kind?"on":"")+'">'+KD[k]+'</button>'}).join("")+'</div>';
+ h+='<textarea id="fbt" placeholder="Np. klocki źle się schodzą / animacja czasownika wygląda słabo / zła wymowa słowa…"></textarea>';
+ if(!nm())h+='<input type="text" id="fbn" maxlength="30" placeholder="Twoje imię (żeby było wiadomo, od kogo)" style="margin-top:8px">';
+ h+='<button class="fb" data-a="save">💾 Zapisz uwagę</button>';
+ if(mine.length){h+='<h3 style="margin-top:16px">Moje uwagi na tym urządzeniu ('+mine.length+')</h3><ul class="fl">'+mine.slice().reverse().map(function(n){return'<li><span>'+(KD[n.kind]||"")+' <b>'+esc(n.page)+'</b><br>'+esc(n.text).slice(0,140)+'</span><button data-d="'+n.id+'" aria-label="Usuń">🗑</button></li>'}).join("")+'</ul>'}
+ if(isHub){h+='<button class="fb sec" data-a="rep">📄 Pokaż / skopiuj raport z uwag</button>'}
+ else{var p=pack(a.filter(function(n){return!n.sent}));h+='<a class="fb sec" id="fbback" href="'+HUB+(p.n.length?"#fbx"+p.tok:"")+'" target="_blank" rel="noopener">⬅ Menu główne'+(p.n.length?" (przekaż uwagi: "+p.n.length+")":"")+'</a><button class="fb sec" data-a="rep">📄 Skopiuj moje uwagi jako tekst</button>'}
+ h+='<p class="fm" style="margin:10px 0 0;font-size:12.5px">Uwagi zostają w tej przeglądarce. Do autora trafiają dopiero, gdy je wyślesz albo skopiujesz raport.</p><div id="fbo"></div>';
+ root.firstChild.innerHTML=h;root.hidden=false;var t=root.querySelector("#fbt");if(t)setTimeout(function(){try{t.focus()}catch(e){}},50);bind()}
+function bind(){var s=root.firstChild;s.onclick=function(e){var b=e.target.closest("button,a");if(!b)return;
+ if(b.dataset.k){kind=b.dataset.k;s.querySelectorAll(".fk button").forEach(function(x){x.classList.toggle("on",x===b)});return}
+ if(b.dataset.d){sv(ld().filter(function(n){return n.id!==b.dataset.d}));refresh();open();return}
+ if(b.id==="fbback"){var a=ld();a.forEach(function(n){if(!n.from)n.sent=1});setTimeout(function(){sv(a);refresh()},50);return}
+ var act=b.dataset.a;if(act==="x")close();
+ else if(act==="save"){var t=s.querySelector("#fbt").value.trim();if(!t){toast("Wpisz treść uwagi");return}var ni=s.querySelector("#fbn");if(ni&&ni.value.trim())try{localStorage.setItem(NK,ni.value.trim())}catch(e){}
+  var a=ld();a.push({id:rid(),t:Date.now(),who:nm()||"?",page:pg(),where:ctx(),el:last,kind:kind,text:t,sent:0});sv(a);refresh();toast("✅ Zapisano. Dziękuję!");open()}
+ else if(act==="send")sendAll();
+ else if(act==="rep"){var t2=rep(ld().filter(function(n){return!n.from||isHub}),nm());var o=s.querySelector("#fbo");o.innerHTML='<pre></pre><button class="fb" data-a="cp">📋 Kopiuj</button>'+(isHub?'<button class="fb sec" data-a="dl">⬇ Pobierz .txt</button>':"");o.querySelector("pre").textContent=t2;o._t=t2}
+ else if(act==="cp")copy(s.querySelector("#fbo")._t,"Skopiowano raport");
+ else if(act==="dl")dl(s.querySelector("#fbo")._t,"uwagi-drzewo-"+new Date().toISOString().slice(0,10)+".txt")}}
+function refresh(){if(!btn)return;var n=ld().filter(function(x){return!x.sent&&!x.dbsent}).length;btn.innerHTML="📝"+(n?"<b>"+n+"</b>":"");try{var c=document.getElementById("fbcount");if(c)c.textContent=ld().length}catch(e){}}
+window.FB26={open:function(c){last=c||last;open()}};
+function init(){if(btn)return;btn=document.createElement("button");btn.id="fb26b";btn.type="button";btn.setAttribute("aria-label","Dodaj uwagę");btn.onclick=open;document.body.appendChild(btn);refresh();importHash()}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+window.addEventListener("hashchange",importHash);
+/* hub: sekcja w Opcjach (raport wszystkich uwag dla właściciela) */
+if(isHub){function addSec(){var r=document.getElementById("oreset");if(!r||document.getElementById("fbsec"))return;var d=document.createElement("div");d.className="oc";d.id="fbsec";
+ d.innerHTML='<h2>📋 Uwagi testowe</h2><p style="color:var(--mut);margin:0 0 8px;font-size:14px">Żółty przycisk 📝 jest na każdej stronie. Tu zbierasz wszystko w jeden plik tekstowy.</p><p style="margin:0 0 6px">Uwagi na tym urządzeniu: <b id="fbcount">'+ld().length+'</b></p><button type="button" class="bb" id="fbmine">📄 Raport z moich uwag</button><div id="fbres"></div>';
+  r.parentNode.insertBefore(d,r);d.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var o=d.querySelector("#fbres");
+   function show(t){o.innerHTML='<pre></pre><button type="button" class="bb" id="fbcp">📋 Kopiuj</button><button type="button" class="bb" id="fbdl">⬇ Pobierz .txt</button>';o.querySelector("pre").textContent=t;o._t=t}
+   if(b.id==="fbmine"){var a=ld();show(a.length?rep(a,nm()):"Brak uwag.")}
+   else if(b.id==="fball"){o.textContent="Pobieram…";allCloud().then(function(c){var m={};c.forEach(function(n){m[n.id]=n});ld().forEach(function(n){m[n.id]=m[n.id]||n});var a=Object.keys(m).map(function(k){return m[k]});show(a.length?rep(a,"wszyscy"):"Brak uwag.")},function(){o.textContent="Nie mogę pobrać uwag od wszystkich (tylko właściciel strony ma do nich dostęp)."})}
+   else if(b.id==="fbcp")copy(o._t,"Skopiowano raport");else if(b.id==="fbdl")dl(o._t,"uwagi-drzewo-"+new Date().toISOString().slice(0,10)+".txt")})}
+ addSec();new MutationObserver(addSec).observe(document.body,{childList:true,subtree:true})}
+})();</script>
+<script>(function(){
+var A=String.fromCharCode(82,111,98,101,114,116,46,122,105,111,108,107,111,119,115,107,105,45,57,51,64,119,112,46,112,108);
+function url(t){var short=t.length>1500?t.slice(0,1500)+"\n[…raport ucięty – pełny jest w schowku, wklej go tutaj]":t;return "mailto:"+A+"?subject="+encodeURIComponent("Uwagi z testu Drzewa Słów")+"&body="+encodeURIComponent(short)}
+window.DZ_MAILURL=url;
+function add(box){if(!box||box.querySelector(".dzmail"))return;var pre=box.querySelector("pre");if(!pre)return;var b=document.createElement("button");b.type="button";b.className="bb fb sec dzmail";b.textContent="✉️ Wyślij e-mailem";b.onclick=function(){var t=pre.textContent;try{navigator.clipboard.writeText(t)}catch(e){}location.href=url(t)};box.appendChild(b)}
+new MutationObserver(function(){add(document.getElementById("fbo"));add(document.getElementById("fbres"))}).observe(document.documentElement,{childList:true,subtree:true});
+})();</script></body></html>

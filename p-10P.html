@@ -1,0 +1,224 @@
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style><script>(function(){
+window.DZ_STATIC=true;
+var P=(location.pathname.split("/").pop()||"index").replace(/\.html$/,"");
+if(/^p-/.test(P)){var NS={"pt-v1":1,"mn-v1":1,"known-v2":1},S=Storage.prototype,g=S.getItem,s=S.setItem,r=S.removeItem;
+function k(x){return NS[x]?P+":"+x:x}
+S.getItem=function(x){return g.call(this,this===window.localStorage?k(x):x)};
+S.setItem=function(x,v){return s.call(this,this===window.localStorage?k(x):x,v)};
+S.removeItem=function(x){return r.call(this,this===window.localStorage?k(x):x)}}
+function dl(o){return new Promise(function(res,rej){try{var d=o.data,b=d instanceof Blob?d:new Blob([d],{type:o.type||"text/plain;charset=utf-8"}),u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=o.filename||"plik.txt";document.body.appendChild(a);a.click();setTimeout(function(){a.remove();URL.revokeObjectURL(u)},500);res({saved:true})}catch(e){rej({code:"error"})}})}
+function dict(){var SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return null;var rec=null,pc=[],fc=[],sc=[],endCbs=[];
+function st(x,y){sc.forEach(function(f){try{f({state:x,reason:y})}catch(e){}})}
+return{start:function(){return new Promise(function(res,rej){try{rec=new SR();rec.lang=window.DZ_DICT_LANG||"en-US";rec.interimResults=true;rec.continuous=true;
+rec.onresult=function(e){var fin="",part="";for(var i=e.resultIndex;i<e.results.length;i++){var t=e.results[i][0].transcript;if(e.results[i].isFinal)fin+=t;else part+=t}if(part)pc.forEach(function(f){f({text:part})});if(fin)fc.forEach(function(f){f({text:fin})})};
+rec.onstart=function(){st("listening");res()};rec.onend=function(){st("idle","stopped");endCbs.splice(0).forEach(function(f){f()})};
+rec.onerror=function(e){if(e.error==="not-allowed"||e.error==="service-not-allowed")rej({code:"not_granted"})};rec.start()}catch(e){rej({code:"error"})}})},
+stop:function(){return new Promise(function(res){if(!rec){res();return}endCbs.push(res);try{rec.stop()}catch(e){res()}setTimeout(res,1500)})},
+onPartial:function(f){pc.push(f)},onFinal:function(f){fc.push(f)},onState:function(f){sc.push(f)}}}
+var DS=null;
+window.claude=window.claude||{use:function(n){if(n==="downloads")return Promise.resolve({save:dl});if(n==="dictation"){if(!DS)DS=dict();return Promise.resolve(DS)}return Promise.resolve(null)}};
+})();</script></head><body><title>Czasy</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root{--bg:#f5f7f3;--fg:#1d2a26;--mut:#5d6b65;--card:#fff;--line:#d5dcd6;--acc:#2f6f4f;--ok:#2e9e57;--no:#d64545}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#151a1a;--fg:#eceee9;--mut:#a4aea7;--card:#222829;--line:#38413e;--acc:#6fcf94;--ok:#6fcf94;--no:#f08080;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#151a1a;--fg:#eceee9;--mut:#a4aea7;--card:#222829;--line:#38413e;--acc:#6fcf94;--ok:#6fcf94;--no:#f08080;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:16px/1.4 system-ui,sans-serif;padding-block:12px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:560px;margin:0 auto}h1{font-size:24px;margin:4px 0 2px}.sub{color:var(--mut);margin:0 0 14px}
+button{font:inherit;color:var(--fg);background:var(--card);border:2px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;text-align:left;width:100%;box-sizing:border-box}
+.lv{display:grid;gap:10px}.lv button b{display:block}.lv button span{color:var(--mut);font-size:13px}
+.q{font-size:21px;font-weight:600;margin:10px 0 4px;text-wrap:balance}.hint{color:var(--mut);font-size:14px;margin:0 0 12px}
+.opts{display:grid;gap:8px}.opts button.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,var(--card))}.opts button.no{border-color:var(--no);background:color-mix(in srgb,var(--no) 18%,var(--card))}
+.bar{height:6px;border-radius:3px;background:var(--line);margin:8px 0 12px}.bar i{display:block;height:6px;border-radius:3px;background:var(--acc)}
+.top{display:flex;justify-content:space-between;color:var(--mut);font-size:14px}
+.fb{margin-top:12px;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--card)}.fb b{display:block;margin-bottom:4px}
+.go{background:var(--acc);color:#fff;border-color:transparent;text-align:center;margin-top:10px;font-weight:600}
+.row{display:flex;gap:8px;margin-top:10px}.row button{text-align:center}
+a.back{color:var(--mut);font-size:14px}
+</style>
+<main>
+<h1>⏳ Czasy</h1>
+<p class="sub">Dostajesz zdanie po polsku. Wybierz jedną z 6 angielskich wersji. Nie ma podpowiedzi, jaki to czas.</p>
+<div id="app"></div>
+</main>
+<script>
+const D=[
+[1,"Codziennie rano piję kawę.","","I drink coffee every morning.",["I am drinking coffee every morning.","I drank coffee every morning.","I have drunk coffee every morning.","I will drink coffee every morning.","I was drinking coffee every morning."],"Present Simple","Nawyk i rutyna: Present Simple (okolicznik „every morning”)."],
+[1,"Patrz! Pada deszcz.","","Look! It is raining.",["Look! It rains.","Look! It rained.","Look! It has rained.","Look! It will rain.","Look! It would rain."],"Present Continuous","To dzieje się w tej chwili („Patrz!”): Present Continuous."],
+[1,"Wczoraj obejrzałem świetny film.","","I watched a great film yesterday.",["I have watched a great film yesterday.","I was watching a great film yesterday.","I watch a great film yesterday.","I will watch a great film yesterday.","I had watched a great film yesterday."],"Past Simple","Zakończona czynność z konkretnym czasem z przeszłości („yesterday”): Past Simple. Z „yesterday” nie używamy Present Perfect."],
+[1,"Spójrz na te chmury! Będzie padać.","","Look at those clouds! It is going to rain.",["Look at those clouds! It rains.","Look at those clouds! It rained.","Look at those clouds! It has rained.","Look at those clouds! It is raining.","Look at those clouds! It would rain."],"be going to","Przewidywanie na podstawie tego, co widać: be going to."],
+[1,"Mieszkam w Polsce od urodzenia.","","I have lived in Poland since I was born.",["I live in Poland since I was born.","I lived in Poland since I was born.","I am living in Poland since I was born.","I was living in Poland since I was born.","I will live in Poland since I was born."],"Present Perfect","Czynność trwa od przeszłości do teraz, z „since”: Present Perfect."],
+[1,"Ona teraz gotuje obiad.","","She is cooking dinner now.",["She cooks dinner now.","She cooked dinner now.","She has cooked dinner now.","She will cook dinner now.","She was cooking dinner now."],"Present Continuous","„now”: czynność w toku, więc Present Continuous."],
+[1,"On nie lubi kawy.","","He doesn't like coffee.",["He isn't liking coffee.","He didn't like coffee.","He hasn't liked coffee.","He won't like coffee.","He not like coffee."],"Present Simple, przeczenie","„Like” to czasownik stanu: bez -ing. Przeczenie: doesn't + czasownik."],
+[1,"Czy mówisz po hiszpańsku? (pytam ogólnie, czy znasz język)","ogólnie, czy znasz język","Do you speak Spanish?",["Did you speak Spanish?","Have you spoken Spanish?","Will you speak Spanish?","Are you speaking Spanish?","Do you speaking Spanish?"],"Present Simple, pytanie","Pytanie o umiejętność ogólną: Do you + czasownik."],
+[1,"Dwa lata temu zacząłem pracować w sklepie.","","I started working in a shop two years ago.",["I have started working in a shop two years ago.","I start working in a shop two years ago.","I was starting working in a shop two years ago.","I had started working in a shop two years ago.","I am starting working in a shop two years ago."],"Past Simple","„Two years ago” wskazuje konkretny moment w przeszłości: Past Simple."],
+[1,"Kiedy byłem dzieckiem, mieszkałem na wsi.","","When I was a child, I lived in the countryside.",["When I was a child, I have lived in the countryside.","When I was a child, I live in the countryside.","When I was a child, I am living in the countryside.","When I was a child, I will live in the countryside.","When I was a child, I had lived in the countryside."],"Past Simple","Opis przeszłości, która już się skończyła: Past Simple."],
+[1,"Obiecuję, że ci pomogę.","","I promise I will help you.",["I promise I helped you.","I promise I am helping you.","I promise I have helped you.","I promise I was helping you.","I promise I help you."],"will (obietnica)","Obietnica: will."],
+[2,"Nigdy wcześniej tu nie byłem.","","I have never been here before.",["I didn't be here before.","I wasn't never here before.","I haven't never been here before.","I don't never be here before.","I am never being here before."],"Present Perfect","Doświadczenie życiowe („nigdy”): Present Perfect. Po „never” nie dajemy drugiego przeczenia."],
+[2,"Kiedy zadzwonił telefon, gotowałem obiad. (byłem w trakcie gotowania)","byłem w trakcie gotowania","When the phone rang, I was cooking dinner.",["When the phone rang, I cooked dinner.","When the phone rang, I have cooked dinner.","When the phone rang, I cook dinner.","When the phone rang, I am cooking dinner.","When the phone rang, I was cook dinner."],"Past Continuous","Długa czynność w tle przerwana krótkim zdarzeniem: Past Continuous + Past Simple."],
+[2,"Czy kiedykolwiek jadłeś sushi?","","Have you ever eaten sushi?",["Did you ever ate sushi?","Do you ever eat sushi?","Are you ever eating sushi?","Will you ever eat sushi?","Had you ever eaten sushi?"],"Present Perfect, pytanie","Pytanie o doświadczenie życiowe: Have you ever + imiesłów."],
+[2,"Dawniej po szkole grałem w piłkę. (to był nawyk, już go nie mam)","dawny nawyk","I used to play football after school.",["I am used to play football after school.","I use to play football after school.","I was used to play football after school.","I would to play football after school.","I have played football after school."],"used to","Dawny nawyk, którego już nie ma: used to + czasownik."],
+[2,"Nie musisz tego robić. (nie ma takiego obowiązku)","brak obowiązku","You don't have to do it.",["You mustn't do it.","You haven't to do it.","You don't must do it.","You not have to do it.","You can't to do it."],"don't have to","Brak obowiązku: don't have to. „Mustn't” oznacza zakaz."],
+[2,"Nie wolno tu palić.","zakaz","You mustn't smoke here.",["You don't have to smoke here.","You haven't to smoke here.","You mustn't to smoke here.","You don't must smoke here.","You aren't smoke here."],"mustn't","Zakaz: mustn't + czasownik."],
+[2,"Gdzie on mieszka?","","Where does he live?",["Where he lives?","Where is he live?","Where does he lives?","Where do he live?","Where lives he?"],"Present Simple, pytanie","Pytanie z „where”: where + does + podmiot + czasownik (bez -s)."],
+[2,"Jeśli jutro będzie padać, zostanę w domu. (to realna możliwość)","realna możliwość","If it rains tomorrow, I will stay at home.",["If it will rain tomorrow, I will stay at home.","If it rains tomorrow, I would stay at home.","If it rained tomorrow, I would stay at home.","If it will rain tomorrow, I stay at home.","If it is raining tomorrow, I stay at home."],"First Conditional","Realna możliwość: if + Present Simple, will + czasownik. Po „if” nie dajemy „will”."],
+[2,"Czekam na ciebie od godziny! (nadal czekam)","nadal czekam","I have been waiting for you for an hour!",["I wait for you for an hour!","I am waiting for you for an hour!","I waited for you for an hour!","I was waiting for you for an hour!","I will wait for you for an hour!"],"Present Perfect Continuous","Czynność trwa od godziny i nadal trwa: have been + -ing."],
+[2,"Ile masz lat?","","How old are you?",["How old have you?","How many years do you have?","What age are you?","How old do you be?","How much years are you?"],"be (wiek)","Wiek wyrażamy czasownikiem be: How old are you?"],
+[2,"Obudziłem się, gdy ona weszła do pokoju.","","I woke up when she came into the room.",["I was waking up when she came into the room.","I have woken up when she came into the room.","I had woken up when she was coming into the room.","I wake up when she came into the room.","I woke up when she has come into the room."],"Past Simple","Dwa krótkie zdarzenia po sobie: oba w Past Simple."],
+[2,"Czy mógłbyś mi pomóc? (uprzejma prośba)","uprzejma prośba","Could you help me?",["Did you could help me?","Are you could help me?","Would you can help me?","Do you could help me?","Have you could help me?"],"could (prośba)","Uprzejma prośba: Could you + czasownik, bez „do” i bez „to”."],
+[3,"Biegam od dwóch godzin i jestem zmęczony. (nadal biegam)","nadal biegam","I have been running for two hours and I'm tired.",["I run for two hours and I am tired.","I am running for two hours and I am tired.","I ran for two hours and I am tired.","I was running for two hours and I am tired.","I will have run for two hours and I am tired."],"Present Perfect Continuous","Proces trwa do teraz, widać jego skutek: have been + -ing."],
+[3,"Gdy przyszedłem, film już się skończył.","","When I arrived, the film had already finished.",["When I arrived, the film has already finished.","When I arrived, the film was already finishing.","When I arrived, the film is already finished.","When I arrived, the film already has finished.","When I arrived, the film would already finish."],"Past Perfect","Czynność wcześniejsza niż inna z przeszłości: Past Perfect (had + imiesłów)."],
+[3,"Jutro o tej porze będę leciał do Londynu.","","This time tomorrow I will be flying to London.",["This time tomorrow I flew to London.","This time tomorrow I was flying to London.","This time tomorrow I have been flying to London.","This time tomorrow I would fly to London.","This time tomorrow I had flown to London."],"Future Continuous","Czynność w toku o określonej porze w przyszłości: will be + -ing."],
+[3,"Gdybym miał więcej czasu, nauczyłbym się hiszpańskiego. (teraz nie mam czasu)","teraz nie mam czasu","If I had more time, I would learn Spanish.",["If I would have more time, I would learn Spanish.","If I have more time, I will learn Spanish.","If I had more time, I will learn Spanish.","If I had had more time, I would learn Spanish.","If I have more time, I would learn Spanish."],"Second Conditional","Sytuacja nierealna w teraźniejszości: if + Past Simple, would + czasownik."],
+[3,"Ten most został zbudowany w 1850 roku.","","This bridge was built in 1850.",["This bridge was building in 1850.","This bridge built in 1850.","This bridge has been built in 1850.","This bridge is built in 1850.","This bridge had built in 1850."],"Past Simple, strona bierna","Strona bierna w przeszłości: was/were + imiesłów. Rok oznacza Past Simple."],
+[3,"Pracuję tu od 2019 roku.","","I have worked here since 2019.",["I work here since 2019.","I am working here since 2019.","I worked here since 2019.","I was working here since 2019.","I had worked here since 2019."],"Present Perfect","„Since” + punkt w czasie wymaga Present Perfect."],
+[3,"Nie widziałem go od tygodnia. (nadal go nie widzę)","","I haven't seen him for a week.",["I didn't see him for a week.","I don't see him for a week.","I wasn't seeing him for a week.","I hadn't seen him for a week.","I am not seeing him since a week."],"Present Perfect, przeczenie","Czas trwa do teraz: haven't + imiesłów + for."],
+[3,"Wolałbym teraz być na plaży.","","I would rather be on the beach now.",["I would rather to be on the beach now.","I had rather be on the beach now.","I will rather be on the beach now.","I prefer be on the beach now.","I would rather am on the beach now."],"would rather","Preferencja: would rather + czasownik bez „to”."],
+[3,"Zjem obiad, zanim wyjdę.","","I will have lunch before I leave.",["I will have lunch before I will leave.","I will have lunch before I left.","I had lunch before I leave.","I have lunch before I will leave.","I will have lunch before I am leaving."],"Future + Present Simple","Po „before” mówiąc o przyszłości używamy Present Simple, nie „will”."],
+[3,"Czy mógłbyś mi powiedzieć, gdzie jest dworzec? (grzecznie, pośrednio)","pytanie pośrednie","Could you tell me where the station is?",["Could you tell me where is the station?","Could you tell me where does the station is?","Could you tell me where the station be?","Could you say me where the station is?","Could you tell me where the station are?"],"pytanie pośrednie","W pytaniu pośrednim szyk jak w zdaniu oznajmującym: where the station is."],
+[3,"Jeśli jutro nie zadzwonisz, pójdę sam.","","If you don't call tomorrow, I will go alone.",["If you won't call tomorrow, I will go alone.","If you didn't call tomorrow, I will go alone.","If you don't call tomorrow, I would go alone.","If you aren't calling tomorrow, I go alone.","If you wouldn't call tomorrow, I will go alone."],"First Conditional, przeczenie","Po „if” Present Simple (nie „won't”), w drugiej części will."],
+[3,"Gdy wróciłem do domu, dzieci już spały. (były już w łóżkach)","","When I got home, the children were already asleep.",["When I got home, the children had already slept.","When I got home, the children are already asleep.","When I got home, the children already sleep.","When I got home, the children have already been asleep.","When I got home, the children would already be asleep."],"Past Simple + stan","Stan w momencie przyjścia: were asleep. „Sleep” jako czasownik zwykle nie opisuje takiego stanu."],
+[3,"Ten film warto obejrzeć.","","This film is worth watching.",["This film is worth to watch.","This film is worth for watching.","This film is worth watch.","This film is worth of watching.","This film is worth be watched."],"worth + -ing","Po „worth” używamy formy -ing."],
+[4,"Gdybym wtedy wiedział, nigdy bym tego nie kupił. (żałuję przeszłości)","żałuję przeszłości","If I had known then, I would never have bought it.",["If I knew then, I would never buy it.","If I had known then, I wouldn't buy it.","If I would have known then, I wouldn't have bought it.","If I knew then, I wouldn't have bought it.","If I have known then, I will never have bought it."],"Third Conditional","Nierealna przeszłość: if + Past Perfect, would have + imiesłów."],
+[4,"Do końca roku będę tu pracował już dziesięć lat.","","By the end of the year I will have worked here for ten years.",["By the end of the year I will work here for ten years.","By the end of the year I have worked here for ten years.","By the end of the year I am working here for ten years.","By the end of the year I would work here for ten years.","By the end of the year I had worked here for ten years."],"Future Perfect","Czynność zakończona do danego momentu w przyszłości („by”): will have + imiesłów."],
+[4,"Powinienem był ją wtedy posłuchać. (to była moja pomyłka)","krytyka przeszłości","I should have listened to her then.",["I should listen to her then.","I should have listen to her then.","I must have listened to her then.","I had to listen to her then.","I should had listened to her then."],"should have","Krytyka przeszłości: should have + imiesłów."],
+[4,"On musiał zgubić klucze, bo nie ma ich w kieszeni. (wniosek o przeszłości)","wniosek o przeszłości","He must have lost his keys; they aren't in his pocket.",["He had to lose his keys; they aren't in his pocket.","He must lose his keys; they aren't in his pocket.","He should have lost his keys; they aren't in his pocket.","He can have lost his keys; they aren't in his pocket.","He must had lost his keys; they aren't in his pocket."],"must have","Pewny wniosek o przeszłości: must have + imiesłów."],
+[4,"Szkoda, że nie mieszkam bliżej morza.","","I wish I lived closer to the sea.",["I wish I live closer to the sea.","I wish I would live closer to the sea.","I wish I will live closer to the sea.","I wish I have lived closer to the sea.","I wish I am living closer to the sea."],"wish + Past Simple","Żal dotyczący teraźniejszości: wish + Past Simple."],
+[4,"Biegła od godziny, gdy zaczęło padać.","","She had been running for an hour when it started to rain.",["She has been running for an hour when it started to rain.","She had run for an hour when it started to rain.","She ran for an hour when it started to rain.","She is running for an hour when it started to rain.","She would be running for an hour when it started to rain."],"Past Perfect Continuous","Czynność trwała przed momentem w przeszłości: had been + -ing."],
+[4,"Gdybym wczoraj nie pracował do późna, dziś byłbym wypoczęty. (wczoraj przeszłość, dziś teraźniejszość)","mieszany okres warunkowy","If I hadn't worked late yesterday, I would be rested today.",["If I didn't work late yesterday, I would be rested today.","If I wouldn't have worked late yesterday, I would be rested today.","If I hadn't worked late yesterday, I will be rested today.","If I don't work late yesterday, I would be rested today.","If I hadn't worked late yesterday, I would have rested today."],"Mixed Conditional","Przyczyna w przeszłości, skutek teraz: if + Past Perfect, would + czasownik."],
+[4,"Ten dom jest właśnie remontowany.","","This house is being renovated right now.",["This house is renovating right now.","This house has renovated right now.","This house is renovated right now.","This house was being renovating right now.","This house is been renovated right now."],"Present Continuous, strona bierna","Strona bierna w toku: is/are being + imiesłów."],
+[4,"Nie byłem przyzwyczajony do tak zimnej pogody.","","I wasn't used to such cold weather.",["I didn't use to such cold weather.","I wasn't use to such cold weather.","I wasn't used to be such cold weather.","I never used such cold weather.","I hadn't use to such cold weather."],"be used to","Przyzwyczajenie: be used to + rzeczownik lub -ing. To nie to samo co used to + czasownik."],
+[4,"Powiedział, że już to widział. (zasada następstwa czasów)","następstwo czasów","He said he had already seen it.",["He said he has already seen it.","He said he will have seen it.","He said that he is already seeing it.","He said he was already see it.","He said he would already see it."],"Reported Speech","Po czasowniku w przeszłości cofamy czas o krok: Present Perfect → Past Perfect."],
+[4,"Gdyby nie padało, poszlibyśmy na spacer. (teraz pada)","teraz pada","If it weren't raining, we would go for a walk.",["If it isn't raining, we will go for a walk.","If it hadn't rained, we would go for a walk.","If it doesn't rain, we would go for a walk.","If it wouldn't rain, we would go for a walk.","If it weren't raining, we would have gone for a walk."],"Second Conditional","Nierealna teraźniejszość: if + Past Simple, would + czasownik. W „were” po „I/he/she/it” jest forma formalna."],
+[4,"Żałuję, że nie zadzwoniłem do niej wczoraj.","","I wish I had called her yesterday.",["I wish I called her yesterday.","I wish I would call her yesterday.","I wish I have called her yesterday.","I wish I would have called her yesterday.","I wish I was calling her yesterday."],"wish + Past Perfect","Żal dotyczący przeszłości: wish + Past Perfect."],
+[4,"Wiedziałem, że zdążysz na pociąg.","","I knew you would catch the train.",["I knew you will catch the train.","I knew you catch the train.","I knew you caught the train.","I knew you are catching the train.","I knew you have caught the train."],"Future in the Past","Przyszłość widziana z przeszłości: would + czasownik."]
+];
+const LV=[["Łatwy","teraźniejszość, przeszłość, going to, will"],["Średni","przeczenia, pytania, used to, must/mustn't, 1. okres warunkowy"],["Trudny","perfect continuous, past perfect, future continuous, strona bierna, 2. okres warunkowy"],["Mega","3. okres warunkowy, future perfect, wish, should have, mieszane, mowa zależna"]];
+const KEY="tenses-v1";let S={};try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}S.best=S.best||{};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const app=document.getElementById("app");
+function el(h){const d=document.createElement("div");d.innerHTML=h;return d}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+let Q=[],i=0,pts=0,wrong=[],lvl=0,round=1,N=10;
+function menu(){app.innerHTML="";const w=el('<div class="lv"></div>').firstChild;
+ LV.forEach((l,k)=>{const b=document.createElement("button");const cnt=D.filter(x=>x[0]===k+1).length;const bs=S.best[k+1];b.innerHTML='<b>Poziom '+(k+1)+': '+l[0]+'</b><span>'+esc(l[1])+' · '+cnt+' zdań'+(bs!=null?' · rekord '+bs:'')+'</span>';b.onclick=()=>begin(k+1);w.appendChild(b)});
+ const m=document.createElement("button");m.innerHTML='<b>🎲 Mieszany (wszystkie poziomy)</b><span>losowe zdania z każdego poziomu</span>';m.onclick=()=>begin(0);w.appendChild(m);app.appendChild(w)}
+function begin(l){lvl=l;round=1;const pool=D.filter(x=>!l||x[0]===l);Q=shuf(pool).slice(0,N);i=0;pts=0;wrong=[];ask()}
+function ask(){const q=Q[i];const opts=shuf([q[3]].concat(q[4]));
+ app.innerHTML='<div class="top"><span>'+(round>1?'Powtórka błędów ':'Zdanie ')+(i+1)+' / '+Q.length+'</span><span>Punkty: '+pts+'</span></div><div class="bar"><i style="width:'+Math.round(i/Q.length*100)+'%"></i></div><p class="q"></p><p class="hint"></p><div class="opts"></div><div id="fb"></div>';
+ app.querySelector(".q").textContent=q[1];app.querySelector(".hint").textContent=q[2]?"Wskazówka: "+q[2]:"";
+ const o=app.querySelector(".opts");let done=false;
+ opts.forEach(t=>{const b=document.createElement("button");b.textContent=t;b.onclick=()=>{if(done)return;done=true;const good=t===q[3];
+  if(good){if(round===1)pts++;b.classList.add("ok")}else{b.classList.add("no");wrong.push(q);Array.from(o.children).forEach(c=>{if(c.textContent===q[3])c.classList.add("ok")})}
+  say(q[3]);const fb=document.getElementById("fb");fb.innerHTML='<div class="fb"><b></b><span></span></div><button class="go" type="button"></button>';
+  fb.querySelector("b").textContent=(good?"✅ Dobrze! ":"❌ Poprawnie: ")+(good?"":q[3]);
+  fb.querySelector("span").textContent=q[5]+". "+q[6];
+  const g=fb.querySelector(".go");g.textContent=(i+1<Q.length)?"Dalej":"Zobacz wynik";g.onclick=()=>{i++;if(i<Q.length)ask();else end()};g.focus()};o.appendChild(b)})}
+function end(){
+ if(round===1){const k=lvl||"mix";const best=S.best[k]||0;if(pts>best){S.best[k]=pts;save()}}
+ if(wrong.length&&round<4){app.innerHTML='<h2>Wynik: '+pts+' / '+Q.length+'</h2><p>Błędnych: '+wrong.length+'. Spróbuj teraz przypomnieć je sobie jeszcze raz. To właśnie wysiłek przypominania utrwala wiedzę.</p>';
+  const b=document.createElement("button");b.className="go";b.textContent="Powtórz błędy";b.onclick=()=>{Q=shuf(wrong);wrong=[];i=0;round++;ask()};app.appendChild(b);
+  const m=document.createElement("button");m.style.marginTop="8px";m.textContent="Wróć do menu";m.onclick=menu;app.appendChild(m)}
+ else{app.innerHTML='<h2>'+(wrong.length?'Koniec rundy':'🎉 Wszystko poprawnie!')+'</h2><p>Wynik z pierwszej próby: '+pts+' / '+(round===1?Q.length:N)+'.</p>';
+  const b=document.createElement("button");b.className="go";b.textContent="Kolejna runda";b.onclick=()=>begin(lvl);app.appendChild(b);
+  const m=document.createElement("button");m.style.marginTop="8px";m.textContent="Wróć do menu";m.onclick=menu;app.appendChild(m)}}
+menu();
+</script>
+<style id="fb26css">
+#fb26b{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(86px + env(safe-area-inset-bottom,0px));z-index:1000;width:50px;height:50px;border-radius:50%;border:0;background:#f2b705;color:#222;font-size:24px;box-shadow:0 8px 18px -6px rgba(0,0,0,.45);cursor:pointer;display:flex;align-items:center;justify-content:center}
+#fb26b b{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;border-radius:10px;background:#d33;color:#fff;font:700 12px/20px system-ui;text-align:center;padding:0 4px}
+#fb26{position:fixed;inset:0;z-index:1100;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}
+#fb26[hidden]{display:none}
+#fb26 .fs{width:min(560px,100%);max-height:92vh;overflow:auto;background:var(--card,#fff);color:var(--fg,#1b1f1c);border-radius:24px 24px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom,0px));font:15px/1.4 system-ui,sans-serif;box-sizing:border-box}
+#fb26 h3{margin:0 0 6px;font-size:20px}#fb26 small,#fb26 .fm{color:var(--mut,#667)}
+#fb26 .fw{font-size:13px;background:rgba(127,127,127,.12);border-radius:12px;padding:8px 10px;margin:8px 0;word-break:break-word}
+#fb26 .fk{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#fb26 .fk button{padding:9px 12px;border-radius:20px;border:2px solid var(--line,#ccd);background:transparent;color:inherit;font:600 14px system-ui;cursor:pointer}
+#fb26 .fk button.on{border-color:#f2b705;background:rgba(242,183,5,.22)}
+#fb26 textarea,#fb26 input[type=text]{width:100%;box-sizing:border-box;border-radius:14px;border:2px solid var(--line,#ccd);background:var(--bg,#fff);color:inherit;font:16px system-ui;padding:12px}
+#fb26 textarea{min-height:96px;resize:vertical}
+#fb26 .fb{display:block;width:100%;margin:8px 0 0;padding:13px;border-radius:14px;border:0;background:#2e8b4a;color:#fff;font:700 16px system-ui;cursor:pointer;text-align:center;text-decoration:none;box-sizing:border-box}
+#fb26 .fb.sec{background:transparent;color:inherit;border:2px solid var(--line,#ccd)}
+#fb26 .fl{margin:10px 0 0;padding:0;list-style:none}#fb26 .fl li{padding:8px 10px;border-radius:12px;background:rgba(127,127,127,.1);margin:6px 0;font-size:14px;display:flex;gap:8px;align-items:flex-start}#fb26 .fl li span{flex:1;min-width:0;word-break:break-word}#fb26 .fl button{border:0;background:none;font-size:16px;cursor:pointer;color:inherit}
+#fb26 .fx{float:right;border:0;background:none;font-size:24px;color:inherit;cursor:pointer}
+#fb26 pre{white-space:pre-wrap;word-break:break-word;font:12.5px/1.4 ui-monospace,monospace;background:rgba(127,127,127,.12);border-radius:12px;padding:10px;max-height:40vh;overflow:auto;margin:8px 0}
+#fb26t{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(150px + env(safe-area-inset-bottom,0px));z-index:1200;background:#222;color:#fff;padding:10px 16px;border-radius:14px;font:14px system-ui;max-width:86vw}
+</style>
+<script id="fb26js">(function(){
+var HUB="index.html",K="dzfb26",NK="dzfb26name",isHub=!!document.getElementById("opt"),last="",kind="bug",root=null,btn=null;
+var KD={bug:"🐞 Błąd",look:"🎨 Wygląd",lang:"🔊 Tłumaczenie / wymowa",idea:"💡 Pomysł",unclear:"😕 Niejasne"};
+function ld(){try{return JSON.parse(localStorage.getItem(K)||"[]")}catch(e){return[]}}
+function sv(a){try{localStorage.setItem(K,JSON.stringify(a))}catch(e){}}
+function nm(){try{var n=localStorage.getItem(NK);if(n)return n;var p=JSON.parse(localStorage.getItem("dz26prof")||"null");return p&&p.name||""}catch(e){return""}}
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function tx(el,n){return((el.getAttribute&&el.getAttribute("aria-label"))||el.textContent||"").replace(/\s+/g," ").trim().slice(0,n||60)}
+document.addEventListener("click",function(e){var t=e.target;if(!t.closest||t.closest("#fb26,#fb26b"))return;var c=t.closest("button,a,[role=button],.tile,.flip,.pc,.fc,input,label,summary,li,h1,h2,h3,p")||t,card=t.closest(".cw,.wg,.lr"),s=tx(c);if(card&&card!==c)s+=" (karta: "+tx(card,40)+")";last=s},true);
+function vis(el){return el&&el.offsetParent!==null}
+function ctx(){var p=[document.title.replace(/ – karty do nauki/,"").replace(/^Drzewko angielsko-hiszpańskie$/,"Menu główne")],seen={};
+ ["#cat h1","#cat h2","#ppn .vname b","#ppn .vh b","#ppn h2","main h1","h1"].forEach(function(q){var e=document.querySelector(q);if(vis(e)){var t=tx(e,50);if(t&&!seen[t]&&p.indexOf(t)<0){seen[t]=1;p.push(t)}}});
+ var h=(location.hash||"").replace("#","").split("-").filter(function(x){return/^(en|es|de)$/.test(x)});if(h.length)p.push("języki: "+h.join("+"));
+ if(vis(document.getElementById("lw")))p.push("widok: lista");
+ return p.join(" › ")}
+function toast(t){var o=document.getElementById("fb26t");if(o)o.remove();o=document.createElement("div");o.id="fb26t";o.textContent=t;document.body.appendChild(o);setTimeout(function(){o.remove()},3200)}
+function pg(){var t=document.title.replace(/ – karty do nauki/,"");return isHub?"Menu główne":t}
+function rid(){return Math.random().toString(16).slice(2,10)}
+function hex(s){var b=new TextEncoder().encode(s),o="";for(var i=0;i<b.length;i++)o+=("0"+b[i].toString(16)).slice(-2);return o}
+function unhex(h){var b=new Uint8Array(h.length/2);for(var i=0;i<b.length;i++)b[i]=parseInt(h.substr(i*2,2),16);return new TextDecoder().decode(b)}
+function pack(a){var out=[],i,tok;for(i=0;i<a.length;i++){var t=out.concat([a[i]]);tok=hex(JSON.stringify(t.map(function(n){return[n.id,n.t,n.who,n.page,n.where,n.el,n.kind,n.text]})));if(tok.length>7000&&out.length)break;out=t}return{n:out,tok:hex(JSON.stringify(out.map(function(n){return[n.id,n.t,n.who,n.page,n.where,n.el,n.kind,n.text]})))}}
+function importHash(){var m=/(?:^|[#-])fbx([0-9a-f]+)/.exec(location.hash||"");if(!m)return;try{var arr=JSON.parse(unhex(m[1])),a=ld(),have={};a.forEach(function(x){have[x.id]=1});var n=0;arr.forEach(function(r){if(have[r[0]])return;a.push({id:r[0],t:r[1],who:r[2],page:r[3],where:r[4],el:r[5],kind:r[6],text:r[7],sent:0,from:1});n++});sv(a);if(n)toast("📝 Odebrano "+n+" uwag ze strony, na której byłeś/aś");try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}refresh()}catch(e){}}
+function rep(a,title){var g={},who={};a.forEach(function(n){var k=(n.page||"?")+" › "+((n.where||"").split(" › ").slice(1,3).join(" › ")||"");(g[k]=g[k]||[]).push(n);who[n.who||"?"]=1});var ks=Object.keys(g).sort(),o="RAPORT UWAG – Drzewo Słów"+(title?" ("+title+")":"")+"\nWygenerowano: "+new Date().toLocaleString("pl-PL")+" · uwag: "+a.length+" · osoby: "+Object.keys(who).join(", ")+"\n",i=0;
+ ks.forEach(function(k){o+="\n=== "+k.replace(/ › $/,"")+" ("+g[k].length+") ===\n";g[k].sort(function(x,y){return x.t-y.t}).forEach(function(n){i++;o+=i+". ["+(KD[n.kind]||n.kind)+"] "+(n.who||"?")+", "+new Date(n.t).toLocaleString("pl-PL",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})+"\n   Gdzie: "+(n.where||"")+"\n   Element: "+(n.el||"–")+"\n   Treść: "+n.text.replace(/\n/g,"\n          ")+"\n"})});if(window.MS26)try{o+="\n"+window.MS26.summary()}catch(e){}return o}
+function copy(t,ok){try{navigator.clipboard.writeText(t).then(function(){toast(ok||"Skopiowano")},function(){toast("Nie udało się skopiować. Zaznacz tekst ręcznie.")})}catch(e){toast("Nie udało się skopiować. Zaznacz tekst ręcznie.")}}
+function dl(t,name){try{claude.use("downloads").then(function(d){if(!d)throw 0;return d.save({filename:name,data:t})}).then(function(){toast("✅ Plik zapisany")},function(){copy(t,"Zapis pliku niedostępny – skopiowano tekst")})}catch(e){copy(t,"Zapis pliku niedostępny – skopiowano tekst")}}
+var DBH=null;function cloud(){if(DBH)return Promise.resolve(DBH);if(!window.claude||!claude.use)return Promise.resolve(null);return claude.use("db").then(function(d){DBH=d;return d}).catch(function(){return null})}
+function sendAll(){var a=ld().filter(function(n){return!n.dbsent});if(!a.length){toast("Wszystko już wysłane");return}cloud().then(function(db){if(!db)throw 0;return Promise.all(a.map(function(n){return db.collection("feedback").doc(n.id).set({id:n.id,t:n.t,who:n.who,page:n.page,where:n.where,el:n.el,kind:n.kind,text:n.text})}))}).then(function(){var all=ld();all.forEach(function(n){n.dbsent=1});sv(all);toast("📤 Wysłano "+a.length+" uwag do autora");refresh()},function(){toast("Nie mogę wysłać (brak dostępu do chmury). Użyj „Skopiuj raport” i wyślij go wiadomością.")})}
+function allCloud(){return cloud().then(function(db){if(!db)throw 0;return db.collection("feedback").get()}).then(function(q){return q.docs.map(function(x){return x.data()})})}
+function build(){if(root)return;root=document.createElement("div");root.id="fb26";root.hidden=true;root.innerHTML='<div class="fs"></div>';document.body.appendChild(root);root.addEventListener("click",function(e){if(e.target===root)close()})}
+function close(){root.hidden=true}
+function open(){build();var a=ld(),mine=a.filter(function(n){return!n.from}),w=ctx(),h="";
+ h+='<button class="fx" data-a="x" aria-label="Zamknij">✕</button><h3>📝 Dodaj uwagę</h3><small>Napisz, co jest nie tak albo co poprawić. Zapamiętam, gdzie jesteś.</small>';
+ h+='<div class="fw"><b>Gdzie:</b> '+esc(w)+'<br><b>Ostatnio dotknięto:</b> '+esc(last||"–")+'</div>';
+ h+='<div class="fk">'+Object.keys(KD).map(function(k){return'<button data-k="'+k+'" class="'+(k===kind?"on":"")+'">'+KD[k]+'</button>'}).join("")+'</div>';
+ h+='<textarea id="fbt" placeholder="Np. klocki źle się schodzą / animacja czasownika wygląda słabo / zła wymowa słowa…"></textarea>';
+ if(!nm())h+='<input type="text" id="fbn" maxlength="30" placeholder="Twoje imię (żeby było wiadomo, od kogo)" style="margin-top:8px">';
+ h+='<button class="fb" data-a="save">💾 Zapisz uwagę</button>';
+ if(mine.length){h+='<h3 style="margin-top:16px">Moje uwagi na tym urządzeniu ('+mine.length+')</h3><ul class="fl">'+mine.slice().reverse().map(function(n){return'<li><span>'+(KD[n.kind]||"")+' <b>'+esc(n.page)+'</b><br>'+esc(n.text).slice(0,140)+'</span><button data-d="'+n.id+'" aria-label="Usuń">🗑</button></li>'}).join("")+'</ul>'}
+ if(isHub){h+='<button class="fb sec" data-a="rep">📄 Pokaż / skopiuj raport z uwag</button>'}
+ else{var p=pack(a.filter(function(n){return!n.sent}));h+='<a class="fb sec" id="fbback" href="'+HUB+(p.n.length?"#fbx"+p.tok:"")+'" target="_blank" rel="noopener">⬅ Menu główne'+(p.n.length?" (przekaż uwagi: "+p.n.length+")":"")+'</a><button class="fb sec" data-a="rep">📄 Skopiuj moje uwagi jako tekst</button>'}
+ h+='<p class="fm" style="margin:10px 0 0;font-size:12.5px">Uwagi zostają w tej przeglądarce. Do autora trafiają dopiero, gdy je wyślesz albo skopiujesz raport.</p><div id="fbo"></div>';
+ root.firstChild.innerHTML=h;root.hidden=false;var t=root.querySelector("#fbt");if(t)setTimeout(function(){try{t.focus()}catch(e){}},50);bind()}
+function bind(){var s=root.firstChild;s.onclick=function(e){var b=e.target.closest("button,a");if(!b)return;
+ if(b.dataset.k){kind=b.dataset.k;s.querySelectorAll(".fk button").forEach(function(x){x.classList.toggle("on",x===b)});return}
+ if(b.dataset.d){sv(ld().filter(function(n){return n.id!==b.dataset.d}));refresh();open();return}
+ if(b.id==="fbback"){var a=ld();a.forEach(function(n){if(!n.from)n.sent=1});setTimeout(function(){sv(a);refresh()},50);return}
+ var act=b.dataset.a;if(act==="x")close();
+ else if(act==="save"){var t=s.querySelector("#fbt").value.trim();if(!t){toast("Wpisz treść uwagi");return}var ni=s.querySelector("#fbn");if(ni&&ni.value.trim())try{localStorage.setItem(NK,ni.value.trim())}catch(e){}
+  var a=ld();a.push({id:rid(),t:Date.now(),who:nm()||"?",page:pg(),where:ctx(),el:last,kind:kind,text:t,sent:0});sv(a);refresh();toast("✅ Zapisano. Dziękuję!");open()}
+ else if(act==="send")sendAll();
+ else if(act==="rep"){var t2=rep(ld().filter(function(n){return!n.from||isHub}),nm());var o=s.querySelector("#fbo");o.innerHTML='<pre></pre><button class="fb" data-a="cp">📋 Kopiuj</button>'+(isHub?'<button class="fb sec" data-a="dl">⬇ Pobierz .txt</button>':"");o.querySelector("pre").textContent=t2;o._t=t2}
+ else if(act==="cp")copy(s.querySelector("#fbo")._t,"Skopiowano raport");
+ else if(act==="dl")dl(s.querySelector("#fbo")._t,"uwagi-drzewo-"+new Date().toISOString().slice(0,10)+".txt")}}
+function refresh(){if(!btn)return;var n=ld().filter(function(x){return!x.sent&&!x.dbsent}).length;btn.innerHTML="📝"+(n?"<b>"+n+"</b>":"");try{var c=document.getElementById("fbcount");if(c)c.textContent=ld().length}catch(e){}}
+window.FB26={open:function(c){last=c||last;open()}};
+function init(){if(btn)return;btn=document.createElement("button");btn.id="fb26b";btn.type="button";btn.setAttribute("aria-label","Dodaj uwagę");btn.onclick=open;document.body.appendChild(btn);refresh();importHash()}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+window.addEventListener("hashchange",importHash);
+/* hub: sekcja w Opcjach (raport wszystkich uwag dla właściciela) */
+if(isHub){function addSec(){var r=document.getElementById("oreset");if(!r||document.getElementById("fbsec"))return;var d=document.createElement("div");d.className="oc";d.id="fbsec";
+ d.innerHTML='<h2>📋 Uwagi testowe</h2><p style="color:var(--mut);margin:0 0 8px;font-size:14px">Żółty przycisk 📝 jest na każdej stronie. Tu zbierasz wszystko w jeden plik tekstowy.</p><p style="margin:0 0 6px">Uwagi na tym urządzeniu: <b id="fbcount">'+ld().length+'</b></p><button type="button" class="bb" id="fbmine">📄 Raport z moich uwag</button><div id="fbres"></div>';
+  r.parentNode.insertBefore(d,r);d.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var o=d.querySelector("#fbres");
+   function show(t){o.innerHTML='<pre></pre><button type="button" class="bb" id="fbcp">📋 Kopiuj</button><button type="button" class="bb" id="fbdl">⬇ Pobierz .txt</button>';o.querySelector("pre").textContent=t;o._t=t}
+   if(b.id==="fbmine"){var a=ld();show(a.length?rep(a,nm()):"Brak uwag.")}
+   else if(b.id==="fball"){o.textContent="Pobieram…";allCloud().then(function(c){var m={};c.forEach(function(n){m[n.id]=n});ld().forEach(function(n){m[n.id]=m[n.id]||n});var a=Object.keys(m).map(function(k){return m[k]});show(a.length?rep(a,"wszyscy"):"Brak uwag.")},function(){o.textContent="Nie mogę pobrać uwag od wszystkich (tylko właściciel strony ma do nich dostęp)."})}
+   else if(b.id==="fbcp")copy(o._t,"Skopiowano raport");else if(b.id==="fbdl")dl(o._t,"uwagi-drzewo-"+new Date().toISOString().slice(0,10)+".txt")})}
+ addSec();new MutationObserver(addSec).observe(document.body,{childList:true,subtree:true})}
+})();</script>
+<script>(function(){
+var A=String.fromCharCode(82,111,98,101,114,116,46,122,105,111,108,107,111,119,115,107,105,45,57,51,64,119,112,46,112,108);
+function url(t){var short=t.length>1500?t.slice(0,1500)+"\n[…raport ucięty – pełny jest w schowku, wklej go tutaj]":t;return "mailto:"+A+"?subject="+encodeURIComponent("Uwagi z testu Drzewa Słów")+"&body="+encodeURIComponent(short)}
+window.DZ_MAILURL=url;
+function add(box){if(!box||box.querySelector(".dzmail"))return;var pre=box.querySelector("pre");if(!pre)return;var b=document.createElement("button");b.type="button";b.className="bb fb sec dzmail";b.textContent="✉️ Wyślij e-mailem";b.onclick=function(){var t=pre.textContent;try{navigator.clipboard.writeText(t)}catch(e){}location.href=url(t)};box.appendChild(b)}
+new MutationObserver(function(){add(document.getElementById("fbo"));add(document.getElementById("fbres"))}).observe(document.documentElement,{childList:true,subtree:true});
+})();</script></body></html>

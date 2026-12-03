@@ -1,0 +1,216 @@
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style><script>(function(){
+window.DZ_STATIC=true;
+var P=(location.pathname.split("/").pop()||"index").replace(/\.html$/,"");
+if(/^p-/.test(P)){var NS={"pt-v1":1,"mn-v1":1,"known-v2":1},S=Storage.prototype,g=S.getItem,s=S.setItem,r=S.removeItem;
+function k(x){return NS[x]?P+":"+x:x}
+S.getItem=function(x){return g.call(this,this===window.localStorage?k(x):x)};
+S.setItem=function(x,v){return s.call(this,this===window.localStorage?k(x):x,v)};
+S.removeItem=function(x){return r.call(this,this===window.localStorage?k(x):x)}}
+function dl(o){return new Promise(function(res,rej){try{var d=o.data,b=d instanceof Blob?d:new Blob([d],{type:o.type||"text/plain;charset=utf-8"}),u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=o.filename||"plik.txt";document.body.appendChild(a);a.click();setTimeout(function(){a.remove();URL.revokeObjectURL(u)},500);res({saved:true})}catch(e){rej({code:"error"})}})}
+function dict(){var SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return null;var rec=null,pc=[],fc=[],sc=[],endCbs=[];
+function st(x,y){sc.forEach(function(f){try{f({state:x,reason:y})}catch(e){}})}
+return{start:function(){return new Promise(function(res,rej){try{rec=new SR();rec.lang=window.DZ_DICT_LANG||"en-US";rec.interimResults=true;rec.continuous=true;
+rec.onresult=function(e){var fin="",part="";for(var i=e.resultIndex;i<e.results.length;i++){var t=e.results[i][0].transcript;if(e.results[i].isFinal)fin+=t;else part+=t}if(part)pc.forEach(function(f){f({text:part})});if(fin)fc.forEach(function(f){f({text:fin})})};
+rec.onstart=function(){st("listening");res()};rec.onend=function(){st("idle","stopped");endCbs.splice(0).forEach(function(f){f()})};
+rec.onerror=function(e){if(e.error==="not-allowed"||e.error==="service-not-allowed")rej({code:"not_granted"})};rec.start()}catch(e){rej({code:"error"})}})},
+stop:function(){return new Promise(function(res){if(!rec){res();return}endCbs.push(res);try{rec.stop()}catch(e){res()}setTimeout(res,1500)})},
+onPartial:function(f){pc.push(f)},onFinal:function(f){fc.push(f)},onState:function(f){sc.push(f)}}}
+var DS=null;
+window.claude=window.claude||{use:function(n){if(n==="downloads")return Promise.resolve({save:dl});if(n==="dictation"){if(!DS)DS=dict();return Promise.resolve(DS)}return Promise.resolve(null)}};
+})();</script></head><body><title>Hałas</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root{--bg:#f5f7f3;--fg:#1d2a26;--mut:#5d6b65;--card:#fff;--line:#d5dcd6;--acc:#2f6f4f;--ok:#2e9e57;--no:#d64545;--warn:#8a6d00;--warnbg:#fff3c4}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#151a1a;--fg:#eceee9;--mut:#a4aea7;--card:#222829;--line:#38413e;--acc:#6fcf94;--ok:#6fcf94;--no:#f08080;--warn:#e6b422;--warnbg:#4a4320;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#151a1a;--fg:#eceee9;--mut:#a4aea7;--card:#222829;--line:#38413e;--acc:#6fcf94;--ok:#6fcf94;--no:#f08080;--warn:#e6b422;--warnbg:#4a4320;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:16px/1.45 system-ui,sans-serif;padding-block:12px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:560px;margin:0 auto}h1{font-size:24px;margin:4px 0 2px}.sub{color:var(--mut);margin:0 0 12px}
+.warn{background:var(--warnbg);color:var(--warn);border-radius:12px;padding:10px 12px;margin:0 0 12px;font-size:14px}
+label{display:block;margin:10px 0 4px;font-weight:600;font-size:14px}
+select,button{font:inherit;color:var(--fg);background:var(--card);border:2px solid var(--line);border-radius:12px;padding:11px 12px;width:100%;box-sizing:border-box;cursor:pointer}
+button{text-align:left}.go{background:var(--acc);color:#fff;border-color:transparent;text-align:center;font-weight:600;margin-top:14px}
+.top{display:flex;justify-content:space-between;color:var(--mut);font-size:14px}.bar{height:6px;border-radius:3px;background:var(--line);margin:8px 0 12px}.bar i{display:block;height:6px;border-radius:3px;background:var(--acc)}
+.big{font-size:54px;text-align:center;margin:10px 0}.opts{display:grid;gap:8px;margin-top:10px}
+.opts button.ok{border-color:var(--ok)}.opts button.no{border-color:var(--no)}
+.row{display:flex;gap:8px;margin-top:10px}.row button{text-align:center}
+.fb{margin-top:12px;padding:12px;border:2px solid var(--line);border-radius:12px;background:var(--card)}
+.tips{margin-top:18px}.tips summary{cursor:pointer;font-weight:600}
+</style>
+<main>
+<h1>🌪️ Hałas</h1>
+<p class="sub">Słuchasz po angielsku, gdy w tle jest zakłócenie. W prawdziwym życiu rzadko jest cicho.</p>
+<div class="warn">⚠️ Ustaw umiarkowaną głośność telefonu. Szum zaczyna się razem z mową. Mocny poziom jest głośny, więc słuchawki ustaw ciszej niż zwykle.</div>
+<div id="app"></div>
+<details class="tips"><summary>🎵 Piosenki, podcasty i rozmowy: jak ćwiczyć dalej</summary>
+<p><b>Piosenki:</b> wybierz wolną balladę. Najpierw posłuchaj bez tekstu i zapisz, co złapałeś. Potem przeczytaj oficjalny tekst (np. w serwisie, w którym słuchasz piosenki) i posłuchaj jeszcze raz. Na końcu śpiewaj z nagraniem. Tekstów piosenek nie umieszczam w aplikacji ze względu na prawa autorskie.</p>
+<p><b>Podcasty:</b> szukaj audycji dla uczących się, np. BBC Learning English albo VOA Learning English. Mają wolniejsze tempo i transkrypcje.</p>
+<p><b>Rozmowy:</b> dialogi w tej grze to dwa głosy po kolei. Prawdziwy gwar to kilka osób naraz, a tego telefon nie potrafi zagrać jednocześnie, więc gwar w tle jest tylko szumem imitującym rozmowy.</p></details>
+</main>
+<script>
+const W=[[["ship","statek"],["sheep","owca"],["chip","frytka"],["sleep","spać"]],[["bit","trochę"],["beat","bić, rytm"],["bait","przynęta"],["bet","zakład"]],[["full","pełny"],["fool","głupiec"],["fall","spadać"],["food","jedzenie"]],[["live","mieszkać"],["leave","wychodzić"],["love","kochać"],["life","życie"]],[["think","myśleć"],["sink","zlew"],["thing","rzecz"],["thick","gruby"]],[["three","trzy"],["tree","drzewo"],["free","wolny"],["thin","cienki"]],[["very","bardzo"],["berry","jagoda"],["vary","zmieniać się"],["ferry","prom"]],[["right","prawy"],["light","światło"],["write","pisać"],["white","biały"]],[["bad","zły"],["bed","łóżko"],["bat","nietoperz"],["bud","pąk"]],[["cat","kot"],["cut","ciąć"],["cap","czapka"],["cot","łóżeczko"]],[["walk","iść"],["work","praca"],["wake","budzić się"],["week","tydzień"]],[["hair","włosy"],["hear","słyszeć"],["here","tutaj"],["her","jej"]],[["beach","plaża"],["peach","brzoskwinia"],["bench","ławka"],["beech","buk"]],[["coat","płaszcz"],["caught","złapał"],["cold","zimny"],["court","sąd"]],[["price","cena"],["prize","nagroda"],["praise","pochwała"],["prime","główny"]],[["fifteen","piętnaście"],["fifty","pięćdziesiąt"],["sixteen","szesnaście"],["sixty","sześćdziesiąt"]],[["thirteen","trzynaście"],["thirty","trzydzieści"],["third","trzeci"],["thirsty","spragniony"]],[["sit","siedzieć"],["set","ustawić"],["seat","miejsce"],["sat","siedział"]]];
+const S=[["Could you open the window, please?","Czy mógłbyś otworzyć okno?",["Could you close the window, please?","Could you open the door, please?","Would you open the window, please?"]],
+["I'm looking for a cheap hotel near the station.","Szukam taniego hotelu blisko dworca.",["I'm looking for a cheap hotel near the airport.","I'm looking for a nice hotel near the station.","I'm looking for a cheap motel near the station."]],
+["The bus leaves at half past seven.","Autobus odjeżdża wpół do ósmej.",["The bus leaves at half past eleven.","The bus leaves at a quarter past seven.","The bus arrives at half past seven."]],
+["Can I pay by card or only in cash?","Czy mogę zapłacić kartą, czy tylko gotówką?",["Can I pay in cash or only by card?","Can I pay by card or only in advance?","Can I pay by cheque or only in cash?"]],
+["We've run out of this size, but we have a bigger one.","Skończył nam się ten rozmiar, ale mamy większy.",["We've run out of this size, but we have a smaller one.","We've run out of this colour, but we have a bigger one.","We've run out of this size, but we have another one."]],
+["He said he would call me back in ten minutes.","Powiedział, że oddzwoni za dziesięć minut.",["He said he would call me back in two minutes.","He said he would call me back in fifteen minutes.","He said he called me back in ten minutes."]],
+["It's too expensive; do you have anything cheaper?","Za drogo; macie coś tańszego?",["It's too expensive; do you have anything cleaner?","It's too expensive; do you have anything closer?","It's too early; do you have anything cheaper?"]],
+["I haven't seen her since last Friday.","Nie widziałem jej od zeszłego piątku.",["I haven't seen her since last Thursday.","I haven't seen him since last Friday.","I haven't seen her since last Sunday."]],
+["Turn left at the traffic lights, then go straight on.","Skręć w lewo na światłach, potem prosto.",["Turn right at the traffic lights, then go straight on.","Turn left at the traffic lights, then turn right.","Turn left at the roundabout, then go straight on."]],
+["We're closed on Sundays and public holidays.","Jesteśmy zamknięci w niedziele i święta.",["We're open on Sundays and public holidays.","We're closed on Saturdays and public holidays.","We're closed on Sundays and school holidays."]],
+["I'd like a table for four at seven thirty.","Poproszę stolik dla czterech osób na 19:30.",["I'd like a table for five at seven thirty.","I'd like a table for four at seven fifteen.","I'd like a table for four at eight thirty."]],
+["The delivery will arrive between nine and noon.","Dostawa przyjedzie między dziewiątą a południem.",["The delivery will arrive between five and noon.","The delivery will arrive between nine and one.","The delivery will leave between nine and noon."]],
+["She's been working here for about fifteen years.","Pracuje tu od około piętnastu lat.",["She's been working here for about fifty years.","She's been working here for about sixteen years.","She's been living here for about fifteen years."]],
+["If it rains tomorrow, we'll stay at home.","Jeśli jutro będzie padać, zostaniemy w domu.",["If it rained tomorrow, we'd stay at home.","If it rains tomorrow, we'll go to the lake.","If it rains today, we'll stay at home."]]];
+const Dg=[[["Hi, do you have a table for two?","Sorry, we're full until eight, but you can wait at the bar.","How long is the wait?","About twenty minutes."],"How long is the wait?","About twenty minutes",["Until eight o'clock","About forty minutes","Ten minutes"]],
+[["Excuse me, where can I find the drill bits?","Aisle six, next to the screwdrivers.","Is that the one with the red sign?","No, the blue one, on your left."],"Where are the drill bits?","Aisle six, on the left, blue sign",["Aisle six, on the right, red sign","Aisle sixteen, on the left, blue sign","Aisle three, on the left, blue sign"]],
+[["My order hasn't arrived yet.","Let me check. It was sent on Monday.","But it's Friday!","I'm so sorry, I'll send a new one today."],"What will the shop do?","Send a new one today",["Refund the money today","Send a new one on Monday","Call the customer back tomorrow"]],
+[["Are you coming to the party on Saturday?","I'd love to, but I'm working until nine.","That's fine, it starts at ten.","Great, then I'll be there."],"Will he come to the party?","Yes, after work",["No, he works late","Yes, but only until nine","He doesn't know"]],
+[["Can I try this jacket in a bigger size?","Sure. We only have it in grey and black.","Grey, please.","The fitting rooms are at the back."],"Which colour does the customer want?","Grey",["Black","Blue","Both colours"]],
+[["How much is a single ticket to the airport?","Four pounds fifty, or seven for a return.","I'll take a return, please.","Here you are."],"How much does the customer pay?","Seven pounds",["Four pounds fifty","Seventeen pounds","Fourteen pounds"]],
+[["Did you hear? The meeting has been moved to Thursday.","Thursday? I thought it was Wednesday.","It was, but the manager is away.","Okay, thanks for telling me."],"Why was the meeting moved?","The manager is away",["The room is busy","It was a holiday","He is on holiday"]],
+[["Is this seat free?","Yes, go ahead.","Thanks. Are you going to the end?","No, I get off at the next stop."],"Where does the second person get off?","At the next stop",["At the end of the line","In two stops","At the airport"]]];
+const AC={us:"en-US",uk:"en-GB",au:"en-AU",in:"en-IN"};
+const $=id=>document.getElementById(id);const app=$("app");
+function sh(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+let ac=null,master=null,srcs=[],voices=[];
+function loadV(){try{voices=speechSynthesis.getVoices()||[]}catch(e){voices=[]}}loadV();try{speechSynthesis.onvoiceschanged=loadV}catch(e){}
+function buf(kind){const sr=ac.sampleRate,n=sr*4,b=ac.createBuffer(1,n,sr),d=b.getChannelData(0);let b0=0,b1=0,b2=0,l=0;
+ for(let i=0;i<n;i++){const w=Math.random()*2-1;
+  if(kind==="pink"){b0=.99765*b0+w*.0990460;b1=.96300*b1+w*.2965164;b2=.57000*b2+w*1.0526913;d[i]=(b0+b1+b2+w*.1848)*.2}
+  else if(kind==="brown"){l=(l+.02*w)/1.02;d[i]=l*3.5}else d[i]=w*.5}
+ return b}
+function stopNoise(){srcs.forEach(s=>{try{s.stop()}catch(e){}});srcs=[];if(master){try{master.disconnect()}catch(e){}}}
+function layer(kind,f,type,q,lfo){const s=ac.createBufferSource();s.buffer=buf(kind);s.loop=true;const fl=ac.createBiquadFilter();fl.type=type;fl.frequency.value=f;if(q)fl.Q.value=q;const g=ac.createGain();g.gain.value=lfo?.5:1;s.connect(fl);fl.connect(g);
+ if(lfo){const o=ac.createOscillator(),og=ac.createGain();o.frequency.value=lfo;og.gain.value=.45;o.connect(og);og.connect(g.gain);o.start();srcs.push(o)}
+ g.connect(master);s.start();srcs.push(s)}
+function startNoise(type,lvl){stopNoise();if(!lvl)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==="suspended")ac.resume();
+ master=ac.createGain();master.gain.value=[0,.12,.3,.6][lvl];master.connect(ac.destination);
+ if(type==="cafe"){layer("pink",1200,"bandpass",.6,3.1);layer("pink",700,"bandpass",.8,4.7);layer("pink",2200,"bandpass",.7,5.9);layer("brown",300,"lowpass",0,0)}
+ else if(type==="street"){layer("brown",500,"lowpass",0,0.25);layer("pink",1500,"lowpass",0,0.6)}
+ else if(type==="rain"){layer("white",2500,"highpass",0,0)}
+ else layer("pink",4000,"lowpass",0,0)}catch(e){}}
+function pick(acc){const l=acc==="rnd"?AC[["us","uk","au","in"][Math.random()*4|0]]:AC[acc];const v=voices.filter(x=>x.lang.replace("_","-")===l);return {l,v}}
+function speakLines(lines,cfg,two){return new Promise(res=>{if(!window.speechSynthesis){res();return}let i=0;const P=pick(cfg.acc);const vs=P.v;
+ function next(){if(i>=lines.length){setTimeout(res,700);return}const u=new SpeechSynthesisUtterance(lines[i]);u.lang=P.l;u.rate=cfg.rate;
+  if(vs.length){u.voice=vs[(two&&i%2&&vs.length>1)?1:0]}if(two){u.pitch=i%2?1.25:.85}
+  const t=setTimeout(()=>{i++;next()},12000+lines[i].length*120);u.onend=()=>{clearTimeout(t);i++;setTimeout(next,350)};u.onerror=()=>{clearTimeout(t);i++;next()};speechSynthesis.speak(u)}
+ try{speechSynthesis.cancel()}catch(e){}setTimeout(next,600)})}
+const cfg={stage:"w",lvl:"1",type:"cafe",acc:"us",rate:.95};let Q=[],qi=0,pts=0,cur=1,streak=0,wr=0,replays=0,busy=false;
+function sel(id,lab,opts,val){return '<label for="'+id+'">'+lab+'</label><select id="'+id+'">'+opts.map(o=>'<option value="'+o[0]+'"'+(o[0]==val?" selected":"")+'>'+o[1]+'</option>').join("")+'</select>'}
+function menu(){stopNoise();app.innerHTML=sel("c-st","Etap",[["w","1. Pojedyncze słowa (podobnie brzmiące)"],["s","2. Krótkie zdania"],["d","3. Dialogi: dwa głosy"]].map(x=>[x[0],x[1]]),cfg.stage)+sel("c-lv","Poziom zakłóceń",[["0","Brak (cicho)"],["1","Lekki"],["2","Średni"],["3","Mocny"],["a","Automatyczny (rośnie, gdy Ci idzie)"]],cfg.lvl)+sel("c-ty","Rodzaj hałasu",[["cafe","Kawiarnia (gwar)"],["street","Ulica"],["rain","Deszcz"],["hiss","Szum"]],cfg.type)+sel("c-ac","Akcent",[["us","Amerykański"],["uk","Brytyjski"],["au","Australijski"],["in","Indyjski"],["rnd","Losowy"]],cfg.acc)+sel("c-ra","Tempo mowy",[["0.75","Wolno"],["0.95","Normalnie"],["1.2","Szybko"]],String(cfg.rate))+'<button class="go" id="start">Start (10 pytań)</button><p class="sub" style="margin-top:10px">Jeśli nie słyszysz głosu angielskiego, zainstaluj go w ustawieniach telefonu (zamiana tekstu na mowę).</p>';
+ $("start").onclick=()=>{cfg.stage=$("c-st").value;cfg.lvl=$("c-lv").value;cfg.type=$("c-ty").value;cfg.acc=$("c-ac").value;cfg.rate=+$("c-ra").value;begin()}}
+function mk(){const t=cfg.stage;if(t==="w"){const g=sh(W)[0],idx=Math.random()*4|0,tg=g[idx];return {k:"w",say:[tg[0]],ans:tg[0],opts:sh(g.map(x=>x[0])),pl:tg[1],q:"Które słowo słyszysz?"}}
+ if(t==="s"){const s=sh(S)[0];return {k:"s",say:[s[0]],ans:s[0],opts:sh([s[0]].concat(s[2])),pl:s[1],q:"Które zdanie słyszysz?"}}
+ const d=sh(Dg)[0];return {k:"d",say:d[0],ans:d[2],opts:sh([d[2]].concat(d[3])),pl:d[0].join(" / "),q:"Pytanie: "+d[1],two:1}}
+function begin(){Q=[];for(let i=0;i<10;i++)Q.push(mk());qi=0;pts=0;streak=0;wr=0;cur=cfg.lvl==="a"?1:+cfg.lvl;ask()}
+function ask(){const q=Q[qi];replays=0;busy=false;
+ app.innerHTML='<div class="top"><span>Pytanie '+(qi+1)+' / 10</span><span>Zakłócenia: '+["brak","lekkie","średnie","mocne"][cur]+' · punkty '+pts+'</span></div><div class="bar"><i style="width:'+qi*10+'%"></i></div><div class="big">🎧</div><p style="text-align:center">'+esc(q.q)+'</p><div class="row"><button id="play">▶️ Odtwórz</button><button id="again" disabled>🔁 Jeszcze raz (2)</button></div><div class="opts" id="opts"></div><div id="fb"></div>';
+ const o=$("opts");q.opts.forEach(t=>{const b=document.createElement("button");b.textContent=t;b.disabled=true;b.onclick=()=>answer(b,t,q);o.appendChild(b)});
+ async function play(){if(busy)return;busy=true;$("play").disabled=true;$("again").disabled=true;startNoise(cfg.type,cur);await speakLines(q.say,cfg,q.two);busy=false;[...o.children].forEach(b=>b.disabled=false);if(replays<2){$("again").disabled=false}}
+ $("play").onclick=()=>{if(!$("play").dataset.d){$("play").dataset.d=1;play()}};
+ $("again").onclick=()=>{if(replays<2&&!busy){replays++;$("again").textContent="🔁 Jeszcze raz ("+(2-replays)+")";play()}}}
+function answer(b,t,q){stopNoise();try{speechSynthesis.cancel()}catch(e){}const good=t===q.ans;const bs=[...document.querySelectorAll("#opts button")];bs.forEach(x=>{x.disabled=true;if(x.textContent===q.ans)x.classList.add("ok")});
+ if(good){pts++;streak++;wr=0;if(cfg.lvl==="a"&&streak>=3&&cur<3){cur++;streak=0}}else{b.classList.add("no");streak=0;wr++;if(cfg.lvl==="a"&&wr>=2&&cur>1){cur--;wr=0}}
+ $("fb").innerHTML='<div class="fb"><b>'+(good?"✅ Dobrze!":"❌ Poprawnie: "+esc(q.ans))+'</b><br><span>'+esc(q.k==="d"?q.say.join(" · "):q.say[0])+'</span><br><span style="color:var(--mut)">'+esc(q.pl)+'</span></div><button class="go" id="nx">'+(qi<9?"Dalej":"Wynik")+'</button>';
+ $("nx").onclick=()=>{qi++;qi<10?ask():fin()}}
+function fin(){stopNoise();app.innerHTML='<h2>Wynik: '+pts+' / 10</h2><p>'+(pts>=9?"Świetnie! Podnieś poziom zakłóceń albo przejdź do następnego etapu.":pts>=6?"Dobrze. Spróbuj jeszcze raz na tym poziomie i zobacz, czy rośnie.":"Spokojnie. Zmniejsz zakłócenia albo tempo i ćwicz dalej. Słuch w hałasie wymaga czasu.")+'</p><button class="go" id="re">Jeszcze raz</button><button id="mn" style="margin-top:8px">Zmień ustawienia</button>';$("re").onclick=begin;$("mn").onclick=menu}
+menu();
+</script>
+<style id="fb26css">
+#fb26b{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(86px + env(safe-area-inset-bottom,0px));z-index:1000;width:50px;height:50px;border-radius:50%;border:0;background:#f2b705;color:#222;font-size:24px;box-shadow:0 8px 18px -6px rgba(0,0,0,.45);cursor:pointer;display:flex;align-items:center;justify-content:center}
+#fb26b b{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;border-radius:10px;background:#d33;color:#fff;font:700 12px/20px system-ui;text-align:center;padding:0 4px}
+#fb26{position:fixed;inset:0;z-index:1100;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}
+#fb26[hidden]{display:none}
+#fb26 .fs{width:min(560px,100%);max-height:92vh;overflow:auto;background:var(--card,#fff);color:var(--fg,#1b1f1c);border-radius:24px 24px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom,0px));font:15px/1.4 system-ui,sans-serif;box-sizing:border-box}
+#fb26 h3{margin:0 0 6px;font-size:20px}#fb26 small,#fb26 .fm{color:var(--mut,#667)}
+#fb26 .fw{font-size:13px;background:rgba(127,127,127,.12);border-radius:12px;padding:8px 10px;margin:8px 0;word-break:break-word}
+#fb26 .fk{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#fb26 .fk button{padding:9px 12px;border-radius:20px;border:2px solid var(--line,#ccd);background:transparent;color:inherit;font:600 14px system-ui;cursor:pointer}
+#fb26 .fk button.on{border-color:#f2b705;background:rgba(242,183,5,.22)}
+#fb26 textarea,#fb26 input[type=text]{width:100%;box-sizing:border-box;border-radius:14px;border:2px solid var(--line,#ccd);background:var(--bg,#fff);color:inherit;font:16px system-ui;padding:12px}
+#fb26 textarea{min-height:96px;resize:vertical}
+#fb26 .fb{display:block;width:100%;margin:8px 0 0;padding:13px;border-radius:14px;border:0;background:#2e8b4a;color:#fff;font:700 16px system-ui;cursor:pointer;text-align:center;text-decoration:none;box-sizing:border-box}
+#fb26 .fb.sec{background:transparent;color:inherit;border:2px solid var(--line,#ccd)}
+#fb26 .fl{margin:10px 0 0;padding:0;list-style:none}#fb26 .fl li{padding:8px 10px;border-radius:12px;background:rgba(127,127,127,.1);margin:6px 0;font-size:14px;display:flex;gap:8px;align-items:flex-start}#fb26 .fl li span{flex:1;min-width:0;word-break:break-word}#fb26 .fl button{border:0;background:none;font-size:16px;cursor:pointer;color:inherit}
+#fb26 .fx{float:right;border:0;background:none;font-size:24px;color:inherit;cursor:pointer}
+#fb26 pre{white-space:pre-wrap;word-break:break-word;font:12.5px/1.4 ui-monospace,monospace;background:rgba(127,127,127,.12);border-radius:12px;padding:10px;max-height:40vh;overflow:auto;margin:8px 0}
+#fb26t{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(150px + env(safe-area-inset-bottom,0px));z-index:1200;background:#222;color:#fff;padding:10px 16px;border-radius:14px;font:14px system-ui;max-width:86vw}
+</style>
+<script id="fb26js">(function(){
+var HUB="index.html",K="dzfb26",NK="dzfb26name",isHub=!!document.getElementById("opt"),last="",kind="bug",root=null,btn=null;
+var KD={bug:"🐞 Błąd",look:"🎨 Wygląd",lang:"🔊 Tłumaczenie / wymowa",idea:"💡 Pomysł",unclear:"😕 Niejasne"};
+function ld(){try{return JSON.parse(localStorage.getItem(K)||"[]")}catch(e){return[]}}
+function sv(a){try{localStorage.setItem(K,JSON.stringify(a))}catch(e){}}
+function nm(){try{var n=localStorage.getItem(NK);if(n)return n;var p=JSON.parse(localStorage.getItem("dz26prof")||"null");return p&&p.name||""}catch(e){return""}}
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function tx(el,n){return((el.getAttribute&&el.getAttribute("aria-label"))||el.textContent||"").replace(/\s+/g," ").trim().slice(0,n||60)}
+document.addEventListener("click",function(e){var t=e.target;if(!t.closest||t.closest("#fb26,#fb26b"))return;var c=t.closest("button,a,[role=button],.tile,.flip,.pc,.fc,input,label,summary,li,h1,h2,h3,p")||t,card=t.closest(".cw,.wg,.lr"),s=tx(c);if(card&&card!==c)s+=" (karta: "+tx(card,40)+")";last=s},true);
+function vis(el){return el&&el.offsetParent!==null}
+function ctx(){var p=[document.title.replace(/ – karty do nauki/,"").replace(/^Drzewko angielsko-hiszpańskie$/,"Menu główne")],seen={};
+ ["#cat h1","#cat h2","#ppn .vname b","#ppn .vh b","#ppn h2","main h1","h1"].forEach(function(q){var e=document.querySelector(q);if(vis(e)){var t=tx(e,50);if(t&&!seen[t]&&p.indexOf(t)<0){seen[t]=1;p.push(t)}}});
+ var h=(location.hash||"").replace("#","").split("-").filter(function(x){return/^(en|es|de)$/.test(x)});if(h.length)p.push("języki: "+h.join("+"));
+ if(vis(document.getElementById("lw")))p.push("widok: lista");
+ return p.join(" › ")}
+function toast(t){var o=document.getElementById("fb26t");if(o)o.remove();o=document.createElement("div");o.id="fb26t";o.textContent=t;document.body.appendChild(o);setTimeout(function(){o.remove()},3200)}
+function pg(){var t=document.title.replace(/ – karty do nauki/,"");return isHub?"Menu główne":t}
+function rid(){return Math.random().toString(16).slice(2,10)}
+function hex(s){var b=new TextEncoder().encode(s),o="";for(var i=0;i<b.length;i++)o+=("0"+b[i].toString(16)).slice(-2);return o}
+function unhex(h){var b=new Uint8Array(h.length/2);for(var i=0;i<b.length;i++)b[i]=parseInt(h.substr(i*2,2),16);return new TextDecoder().decode(b)}
+function pack(a){var out=[],i,tok;for(i=0;i<a.length;i++){var t=out.concat([a[i]]);tok=hex(JSON.stringify(t.map(function(n){return[n.id,n.t,n.who,n.page,n.where,n.el,n.kind,n.text]})));if(tok.length>7000&&out.length)break;out=t}return{n:out,tok:hex(JSON.stringify(out.map(function(n){return[n.id,n.t,n.who,n.page,n.where,n.el,n.kind,n.text]})))}}
+function importHash(){var m=/(?:^|[#-])fbx([0-9a-f]+)/.exec(location.hash||"");if(!m)return;try{var arr=JSON.parse(unhex(m[1])),a=ld(),have={};a.forEach(function(x){have[x.id]=1});var n=0;arr.forEach(function(r){if(have[r[0]])return;a.push({id:r[0],t:r[1],who:r[2],page:r[3],where:r[4],el:r[5],kind:r[6],text:r[7],sent:0,from:1});n++});sv(a);if(n)toast("📝 Odebrano "+n+" uwag ze strony, na której byłeś/aś");try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}refresh()}catch(e){}}
+function rep(a,title){var g={},who={};a.forEach(function(n){var k=(n.page||"?")+" › "+((n.where||"").split(" › ").slice(1,3).join(" › ")||"");(g[k]=g[k]||[]).push(n);who[n.who||"?"]=1});var ks=Object.keys(g).sort(),o="RAPORT UWAG – Drzewo Słów"+(title?" ("+title+")":"")+"\nWygenerowano: "+new Date().toLocaleString("pl-PL")+" · uwag: "+a.length+" · osoby: "+Object.keys(who).join(", ")+"\n",i=0;
+ ks.forEach(function(k){o+="\n=== "+k.replace(/ › $/,"")+" ("+g[k].length+") ===\n";g[k].sort(function(x,y){return x.t-y.t}).forEach(function(n){i++;o+=i+". ["+(KD[n.kind]||n.kind)+"] "+(n.who||"?")+", "+new Date(n.t).toLocaleString("pl-PL",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})+"\n   Gdzie: "+(n.where||"")+"\n   Element: "+(n.el||"–")+"\n   Treść: "+n.text.replace(/\n/g,"\n          ")+"\n"})});if(window.MS26)try{o+="\n"+window.MS26.summary()}catch(e){}return o}
+function copy(t,ok){try{navigator.clipboard.writeText(t).then(function(){toast(ok||"Skopiowano")},function(){toast("Nie udało się skopiować. Zaznacz tekst ręcznie.")})}catch(e){toast("Nie udało się skopiować. Zaznacz tekst ręcznie.")}}
+function dl(t,name){try{claude.use("downloads").then(function(d){if(!d)throw 0;return d.save({filename:name,data:t})}).then(function(){toast("✅ Plik zapisany")},function(){copy(t,"Zapis pliku niedostępny – skopiowano tekst")})}catch(e){copy(t,"Zapis pliku niedostępny – skopiowano tekst")}}
+var DBH=null;function cloud(){if(DBH)return Promise.resolve(DBH);if(!window.claude||!claude.use)return Promise.resolve(null);return claude.use("db").then(function(d){DBH=d;return d}).catch(function(){return null})}
+function sendAll(){var a=ld().filter(function(n){return!n.dbsent});if(!a.length){toast("Wszystko już wysłane");return}cloud().then(function(db){if(!db)throw 0;return Promise.all(a.map(function(n){return db.collection("feedback").doc(n.id).set({id:n.id,t:n.t,who:n.who,page:n.page,where:n.where,el:n.el,kind:n.kind,text:n.text})}))}).then(function(){var all=ld();all.forEach(function(n){n.dbsent=1});sv(all);toast("📤 Wysłano "+a.length+" uwag do autora");refresh()},function(){toast("Nie mogę wysłać (brak dostępu do chmury). Użyj „Skopiuj raport” i wyślij go wiadomością.")})}
+function allCloud(){return cloud().then(function(db){if(!db)throw 0;return db.collection("feedback").get()}).then(function(q){return q.docs.map(function(x){return x.data()})})}
+function build(){if(root)return;root=document.createElement("div");root.id="fb26";root.hidden=true;root.innerHTML='<div class="fs"></div>';document.body.appendChild(root);root.addEventListener("click",function(e){if(e.target===root)close()})}
+function close(){root.hidden=true}
+function open(){build();var a=ld(),mine=a.filter(function(n){return!n.from}),w=ctx(),h="";
+ h+='<button class="fx" data-a="x" aria-label="Zamknij">✕</button><h3>📝 Dodaj uwagę</h3><small>Napisz, co jest nie tak albo co poprawić. Zapamiętam, gdzie jesteś.</small>';
+ h+='<div class="fw"><b>Gdzie:</b> '+esc(w)+'<br><b>Ostatnio dotknięto:</b> '+esc(last||"–")+'</div>';
+ h+='<div class="fk">'+Object.keys(KD).map(function(k){return'<button data-k="'+k+'" class="'+(k===kind?"on":"")+'">'+KD[k]+'</button>'}).join("")+'</div>';
+ h+='<textarea id="fbt" placeholder="Np. klocki źle się schodzą / animacja czasownika wygląda słabo / zła wymowa słowa…"></textarea>';
+ if(!nm())h+='<input type="text" id="fbn" maxlength="30" placeholder="Twoje imię (żeby było wiadomo, od kogo)" style="margin-top:8px">';
+ h+='<button class="fb" data-a="save">💾 Zapisz uwagę</button>';
+ if(mine.length){h+='<h3 style="margin-top:16px">Moje uwagi na tym urządzeniu ('+mine.length+')</h3><ul class="fl">'+mine.slice().reverse().map(function(n){return'<li><span>'+(KD[n.kind]||"")+' <b>'+esc(n.page)+'</b><br>'+esc(n.text).slice(0,140)+'</span><button data-d="'+n.id+'" aria-label="Usuń">🗑</button></li>'}).join("")+'</ul>'}
+ if(isHub){h+='<button class="fb sec" data-a="rep">📄 Pokaż / skopiuj raport z uwag</button>'}
+ else{var p=pack(a.filter(function(n){return!n.sent}));h+='<a class="fb sec" id="fbback" href="'+HUB+(p.n.length?"#fbx"+p.tok:"")+'" target="_blank" rel="noopener">⬅ Menu główne'+(p.n.length?" (przekaż uwagi: "+p.n.length+")":"")+'</a><button class="fb sec" data-a="rep">📄 Skopiuj moje uwagi jako tekst</button>'}
+ h+='<p class="fm" style="margin:10px 0 0;font-size:12.5px">Uwagi zostają w tej przeglądarce. Do autora trafiają dopiero, gdy je wyślesz albo skopiujesz raport.</p><div id="fbo"></div>';
+ root.firstChild.innerHTML=h;root.hidden=false;var t=root.querySelector("#fbt");if(t)setTimeout(function(){try{t.focus()}catch(e){}},50);bind()}
+function bind(){var s=root.firstChild;s.onclick=function(e){var b=e.target.closest("button,a");if(!b)return;
+ if(b.dataset.k){kind=b.dataset.k;s.querySelectorAll(".fk button").forEach(function(x){x.classList.toggle("on",x===b)});return}
+ if(b.dataset.d){sv(ld().filter(function(n){return n.id!==b.dataset.d}));refresh();open();return}
+ if(b.id==="fbback"){var a=ld();a.forEach(function(n){if(!n.from)n.sent=1});setTimeout(function(){sv(a);refresh()},50);return}
+ var act=b.dataset.a;if(act==="x")close();
+ else if(act==="save"){var t=s.querySelector("#fbt").value.trim();if(!t){toast("Wpisz treść uwagi");return}var ni=s.querySelector("#fbn");if(ni&&ni.value.trim())try{localStorage.setItem(NK,ni.value.trim())}catch(e){}
+  var a=ld();a.push({id:rid(),t:Date.now(),who:nm()||"?",page:pg(),where:ctx(),el:last,kind:kind,text:t,sent:0});sv(a);refresh();toast("✅ Zapisano. Dziękuję!");open()}
+ else if(act==="send")sendAll();
+ else if(act==="rep"){var t2=rep(ld().filter(function(n){return!n.from||isHub}),nm());var o=s.querySelector("#fbo");o.innerHTML='<pre></pre><button class="fb" data-a="cp">📋 Kopiuj</button>'+(isHub?'<button class="fb sec" data-a="dl">⬇ Pobierz .txt</button>':"");o.querySelector("pre").textContent=t2;o._t=t2}
+ else if(act==="cp")copy(s.querySelector("#fbo")._t,"Skopiowano raport");
+ else if(act==="dl")dl(s.querySelector("#fbo")._t,"uwagi-drzewo-"+new Date().toISOString().slice(0,10)+".txt")}}
+function refresh(){if(!btn)return;var n=ld().filter(function(x){return!x.sent&&!x.dbsent}).length;btn.innerHTML="📝"+(n?"<b>"+n+"</b>":"");try{var c=document.getElementById("fbcount");if(c)c.textContent=ld().length}catch(e){}}
+window.FB26={open:function(c){last=c||last;open()}};
+function init(){if(btn)return;btn=document.createElement("button");btn.id="fb26b";btn.type="button";btn.setAttribute("aria-label","Dodaj uwagę");btn.onclick=open;document.body.appendChild(btn);refresh();importHash()}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+window.addEventListener("hashchange",importHash);
+/* hub: sekcja w Opcjach (raport wszystkich uwag dla właściciela) */
+if(isHub){function addSec(){var r=document.getElementById("oreset");if(!r||document.getElementById("fbsec"))return;var d=document.createElement("div");d.className="oc";d.id="fbsec";
+ d.innerHTML='<h2>📋 Uwagi testowe</h2><p style="color:var(--mut);margin:0 0 8px;font-size:14px">Żółty przycisk 📝 jest na każdej stronie. Tu zbierasz wszystko w jeden plik tekstowy.</p><p style="margin:0 0 6px">Uwagi na tym urządzeniu: <b id="fbcount">'+ld().length+'</b></p><button type="button" class="bb" id="fbmine">📄 Raport z moich uwag</button><div id="fbres"></div>';
+  r.parentNode.insertBefore(d,r);d.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var o=d.querySelector("#fbres");
+   function show(t){o.innerHTML='<pre></pre><button type="button" class="bb" id="fbcp">📋 Kopiuj</button><button type="button" class="bb" id="fbdl">⬇ Pobierz .txt</button>';o.querySelector("pre").textContent=t;o._t=t}
+   if(b.id==="fbmine"){var a=ld();show(a.length?rep(a,nm()):"Brak uwag.")}
+   else if(b.id==="fball"){o.textContent="Pobieram…";allCloud().then(function(c){var m={};c.forEach(function(n){m[n.id]=n});ld().forEach(function(n){m[n.id]=m[n.id]||n});var a=Object.keys(m).map(function(k){return m[k]});show(a.length?rep(a,"wszyscy"):"Brak uwag.")},function(){o.textContent="Nie mogę pobrać uwag od wszystkich (tylko właściciel strony ma do nich dostęp)."})}
+   else if(b.id==="fbcp")copy(o._t,"Skopiowano raport");else if(b.id==="fbdl")dl(o._t,"uwagi-drzewo-"+new Date().toISOString().slice(0,10)+".txt")})}
+ addSec();new MutationObserver(addSec).observe(document.body,{childList:true,subtree:true})}
+})();</script>
+<script>(function(){
+var A=String.fromCharCode(82,111,98,101,114,116,46,122,105,111,108,107,111,119,115,107,105,45,57,51,64,119,112,46,112,108);
+function url(t){var short=t.length>1500?t.slice(0,1500)+"\n[…raport ucięty – pełny jest w schowku, wklej go tutaj]":t;return "mailto:"+A+"?subject="+encodeURIComponent("Uwagi z testu Drzewa Słów")+"&body="+encodeURIComponent(short)}
+window.DZ_MAILURL=url;
+function add(box){if(!box||box.querySelector(".dzmail"))return;var pre=box.querySelector("pre");if(!pre)return;var b=document.createElement("button");b.type="button";b.className="bb fb sec dzmail";b.textContent="✉️ Wyślij e-mailem";b.onclick=function(){var t=pre.textContent;try{navigator.clipboard.writeText(t)}catch(e){}location.href=url(t)};box.appendChild(b)}
+new MutationObserver(function(){add(document.getElementById("fbo"));add(document.getElementById("fbres"))}).observe(document.documentElement,{childList:true,subtree:true});
+})();</script></body></html>
